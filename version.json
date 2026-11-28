@@ -1,6 +1,10 @@
 {
-  "version": "4.4.1",
+  "version": "4.4.2",
   "releases": [
+    {
+      "version": "4.4.2",
+      "summary": "Mina kort visar faktiskt FPTS-utfall för spelade omgångar. Lagbygge jämför även det faktiska utfallet för huvudlaget och reservförslaget."
+    },
     {
       "version": "4.4.1",
       "summary": "Nya användare får en kort introduktion när appen öppnas första gången. Introduktionen går alltid att läsa igen under Mer → Om appen."
