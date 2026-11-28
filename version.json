@@ -1,6 +1,10 @@
 {
-  "version": "4.4.2",
+  "version": "4.4.3",
   "releases": [
+    {
+      "version": "4.4.3",
+      "summary": "Jämför upp till tre lagkort under Top 50. Se nästa motståndare, FPTS-prognos, vinstchans, räddningar och insläppta mål sida vid sida."
+    },
     {
       "version": "4.4.2",
       "summary": "Mina kort visar faktiskt FPTS-utfall för spelade omgångar. Lagbygge jämför även det faktiska utfallet för huvudlaget och reservförslaget."
