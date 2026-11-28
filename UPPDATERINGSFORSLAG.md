@@ -35,7 +35,11 @@ Förslagen prioriterar trygg hantering av kortsamlingen på iPhone och bättre s
 4. [x] **Se prognosens träffsäkerhet över tid.** Samla färdigspelade omgångar i en historik och visa vilka spelare eller lagkort som oftast hamnar över eller under prognosen. Infört i **4.2.2**.
 5. [x] **Få en påminnelse före första nedsläpp.** Visa en notis i **Lagbygge** när första matchstart närmar sig och ett sparat val har osäker spelstatus eller bekräftad frånvaro. Infört i appen i **4.2.3**.
 
-## Nästa tio uppdateringsförslag
+## Högsta prioritet
+
+- [x] **Justera prognosen i Lagbygge.** Se över hur kommande motstånd påverkar prognosen och minska den viktningen något. Se också över hur tacklingar och täckta skott vägs in, så att spelare som bidrar mycket i de kategorierna värderas bättre. Jämför hur ändringen påverkar både prognoserna och vilka spelare Lagbygge föreslår. Infört i **4.3.4**.
+
+## Övriga uppdateringsförslag
 
 1. [ ] **Omgångsplaneraren (kandidat för 5.0).** Föreslå uppställningar för tre kommande omgångar utifrån ägda kort, Fantasy Stars-positioner, motstånd, form och spelstatus. Låt användaren låsa val och jämföra **Maxa nästa omgång** med **Maxa totalen över tre omgångar**. Be om uttryckligt godkännande före ett släpp som 5.0.0.
 2. [x] **Samla ändrad spelstatus i Scout.** Lägg till **Statusändringar** med filter för ägda och bevakade spelare. Visa beskedets publiceringstid och om det gäller skada, osäker spelstatus eller möjlig comeback. Infört i **4.3.0**.
@@ -48,4 +52,4 @@ Förslagen prioriterar trygg hantering av kortsamlingen på iPhone och bättre s
 9. [ ] **Visa när uppgifterna senast kontrollerades.** Ge schema, statistik och spelstatus egna tidsstämplar under **Mer**. Visa i Lagbygge hur många matcher i omgången som har en inläst NHL-rapport.
 10. [ ] **Matchnotiser på iPhone.** När arbetet med pushnotiser återupptas, låt användaren välja att få ett besked om en spelare i det sparade huvudlaget blir osäker eller bekräftat borta nära nedsläpp.
 
-Föreslagen startordning är **2, 4 och 5**. De förbättrar arbetet inför nästa omgång och kan återanvändas i Omgångsplaneraren.
+Efter prognosjusteringen är den föreslagna ordningen **3 → 9 → 6**.
