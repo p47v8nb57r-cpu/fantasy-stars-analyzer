@@ -1,6 +1,10 @@
 {
-  "version": "4.3.6",
+  "version": "4.3.7",
   "releases": [
+    {
+      "version": "4.3.7",
+      "summary": "Samma comeback-viktning används nu för spelarform i Top 50, Scout, Bevakning, Form, Mina kort och Lagbygge."
+    },
     {
       "version": "4.3.6",
       "summary": "Efter längre matchfrånvaro använder Lagbygge endast formmatcher efter återkomsten. Formens vikt ökar i takt med att spelaren får fler färska matcher."

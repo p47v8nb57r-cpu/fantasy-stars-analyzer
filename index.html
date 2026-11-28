@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-title" content="FSA 4.3.6"><title>Fantasy Stars Analyzer 4.3.6</title>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-title" content="FSA 4.3.7"><title>Fantasy Stars Analyzer 4.3.7</title>
 <style>
 :root{font-family:system-ui,-apple-system,sans-serif;color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0c1020;color:#eef0ff}header{padding:24px 17px;background:linear-gradient(120deg,#182345,#43206b)}h1{margin:0;font-size:1.7rem}.wrap{max-width:900px;margin:auto;padding:14px 14px 110px}.panel{background:#171e34;border:1px solid #354060;border-radius:17px;padding:16px;margin-bottom:15px}h2{font-size:1.16rem;margin:0 0 12px}h3{font-size:1rem;margin:15px 0 8px}button,input,select{font:inherit}button{border:0;border-radius:10px;background:#354066;color:#fff;padding:10px 13px;cursor:pointer}button.primary,.active{background:#9d2dd0}button.danger{background:#713046}button:disabled{opacity:.55}input,select{width:100%;min-width:0;background:#10172a;border:1px solid #475475;color:white;border-radius:9px;padding:11px}input:read-only{background:#202944;color:#c6d9ef}label{display:block;color:#c6c9df;font-size:.9rem;margin:8px 0 5px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.full{grid-column:1/-1}.tabs,.actions{display:flex;gap:7px;flex-wrap:wrap}.tabs{margin:12px 0}.note,.muted{color:#b9bfd8;font-size:.87rem;line-height:1.5}.status{margin:12px 0;color:#b8f0d1}.error{color:#ffb1b1}.player{border-top:1px solid #36405d;padding:13px 0;display:flex;justify-content:space-between;gap:12px}.player:first-child{border-top:0}.player strong{font-size:1rem}.score{font-size:1.4rem;font-weight:750;color:#a6f5c6;text-align:right;white-space:nowrap}.score small{display:block;font-size:.7rem;font-weight:400;color:#b9bfd8}.actions{justify-content:flex-end;margin-top:7px}.actions button{padding:7px 9px;font-size:.8rem}.check{display:flex;align-items:center;gap:8px}.check input{width:auto}.check label{margin:0}.pill{display:inline-block;background:#293553;border-radius:6px;padding:2px 6px;font-size:.75rem;margin-left:5px}.hide{display:none}.foot{padding:8px 0 20px}.rank{min-width:31px;font-size:1.05rem;font-weight:800;color:#e7c2ff}.top-player{align-items:center}.top-player .details{flex:1;min-width:0}.top-player .score{min-width:75px}.top-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.app-view{display:none}.app-view.current{display:block}.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:20;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;background:#12192d;border-top:1px solid #455171;padding:8px max(5px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left));box-shadow:0 -6px 22px #0005}.bottom-nav button{min-width:0;padding:9px 1px 7px;background:transparent;color:#b9bfd8;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:10px;font-size:.63rem;line-height:1.15}.bottom-nav button .nav-icon{font-size:1.3rem;line-height:1.2}.bottom-nav button.selected{background:#51246f;color:white}.form-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:15px 0}.metric{background:#222c49;border-radius:12px;padding:12px 7px;text-align:center}.metric strong{display:block;font-size:1.35rem;color:#a6f5c6}.metric small{display:block;font-size:.72rem;color:#c1c6df;margin-top:5px}.chart-wrap{background:#10172a;border:1px solid #354060;border-radius:13px;padding:12px 8px;margin:14px 0}.chart-wrap svg{width:100%;height:auto;display:block}.game-row{display:grid;grid-template-columns:75px 1fr 65px;gap:8px;align-items:center;border-top:1px solid #36405d;padding:12px 0}.game-row strong{color:#a6f5c6;text-align:right}.form-up{color:#a6f5c6}.form-down{color:#ffb1b1}.form-neutral{color:#c1c6df}.form-player{background:#222c49;border-radius:12px;padding:14px;margin-top:12px}.card-item{background:#202944;border:1px solid #3c4868;border-radius:13px;padding:13px;margin:10px 0}.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.card-head strong{font-size:1.05rem}.card-meta{margin-top:5px;color:#bdc7df;font-size:.84rem}.card-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}.card-stat{background:#111a30;border-radius:9px;padding:9px}.card-stat strong{display:block;color:#a6f5c6;font-size:1.1rem}.card-stat small{font-size:.72rem;color:#b9bfd8}.card-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.card-actions button{font-size:.8rem;padding:8px 10px}.card-count{font-size:1.7rem;font-weight:800;color:#a6f5c6}.section-line{border-top:1px solid #36405d;margin:19px 0}.team-pill{display:inline-block;background:#253e57;color:#b7e2ff;border:1px solid #42617c;border-radius:6px;padding:2px 7px;font-size:.76rem;font-weight:700}.team-note{font-size:.76rem;color:#a6f5c6;margin-top:4px}.position-note{color:#e7c2ff;font-size:.76rem;margin-top:4px}.position-editor{background:#222c49;border:1px solid #465378;border-radius:12px;padding:13px;margin:12px 0}.position-editor .actions{justify-content:flex-start}.position-editor button{font-size:.83rem}.inline-position{margin-top:5px}.inline-position button{padding:4px 7px;font-size:.74rem;background:#47315f}@media(max-width:480px){.grid{grid-template-columns:1fr}.score{font-size:1.2rem}.top-player{gap:8px}.rank{min-width:25px}.form-summary{gap:5px}.metric{padding:10px 4px}.metric strong{font-size:1.12rem}}@media(min-width:900px){.bottom-nav{max-width:900px;left:50%;transform:translateX(-50%);border-left:1px solid #455171;border-right:1px solid #455171;border-radius:14px 14px 0 0}}
 .player-availability{display:block;margin-top:4px;font-size:.82rem;font-weight:700;overflow-wrap:anywhere;color:#ffdc91}
@@ -105,6 +105,10 @@
 </dialog>
 <script id="appReleases" type="application/json">
 [
+  {
+    "version": "4.3.7",
+    "summary": "Samma comeback-viktning används nu för spelarform i Top 50, Scout, Bevakning, Form, Mina kort och Lagbygge."
+  },
   {
     "version": "4.3.6",
     "summary": "Efter längre matchfrånvaro använder Lagbygge endast formmatcher efter återkomsten. Formens vikt ökar i takt med att spelaren får fler färska matcher."
@@ -457,7 +461,7 @@ function tabs(id,selected){$(id).innerHTML=['ALL',...POSITIONS,...(id==='topTabs
 function playerButtons(p,owned){return `<div class="actions"><button data-form="${esc(p.id)}">📈 Form</button><button data-position="${esc(p.id)}">🎯 Position</button><button data-add="${esc(p.id)}">${owned?'Redigera kort':'Mitt kort'}</button></div>`;}
 function rankingMetric(player,sort,level){
   if(sort==='level')return calc(player,level);
-  if(sort==='form')return formAverage(player,level);
+  if(sort==='form')return playerForm(player,level).value;
   if(sort==='base')return calc(player,levelWeights.base);
   if(sort==='full')return calc(player,weights);
   if(sort==='points')return player.goals+player.assists;
@@ -468,7 +472,7 @@ function comparePlayers(a,b,sort,level){
   return order||a.name.localeCompare(b.name,'sv');
 }
 const topScoreLabels={points:'Poäng',goals:'Mål',assists:'Assist',shots:'Skott',hits:'Tacklingar',blocks:'Täckta skott'};
-function renderTop(){tabs('topTabs',topPosition);const teams=topPosition==='TEAMS';$('topPlayerControls').hidden=teams;$('topTeamControls').hidden=!teams;if(teams){renderTopTeams();return;}const sort=$('topSort').value,level=levelWeights[$('topLevel').value]||levelWeights.gold,min=Number($('topMin').value);$('topLevel').disabled=!['level','name','form'].includes(sort);const ranked=nhl.filter(p=>(topPosition==='ALL'||effectivePosition(p)===topPosition)&&p.games>=min&&(sort!=='form'||p.last5.length>0)).sort((a,b)=>comparePlayers(a,b,sort,level)).slice(0,50);$('topCount').textContent=nhl.length?`Visar ${ranked.length} spelare · ${topPosition==='ALL'?'Alla positioner':topPosition} · Minst ${min} matcher`:'Väntar på NHL-statistik…';$('topResults').innerHTML=ranked.map((p,i)=>`<div class="player top-player"><div class="rank">${i+1}.</div><div class="details"><div class="player-heading portrait-in-list">${playerPortrait(p)}<div><strong>${esc(p.name)}</strong>${own(p)?'<span class="pill">✓ Mitt kort</span>':''}${playerAvailabilityBadge(p)}<div class="muted"><span class="team-pill">${esc(displayTeam(p))}</span> · ${esc(effectivePosition(p))} · ${p.games} matcher</div>${positionBadge(p)}<div class="muted">${p.goals} M · ${p.assists} A · ${p.shots} S · ${p.hits} T · ${p.blocks} B</div></div></div>${playerButtons(p,!!own(p))}</div><div class="score">${fmt(rankingMetric(p,sort==='name'?'level':sort,level))}<small>${sort==='form'?'Form-FPTS/match · '+p.last5.length+'/5':topScoreLabels[sort]||'FPTS/match'}</small></div></div>`).join('')||(nhl.length?'<p class="muted">Inga spelare uppfyller filtret.</p>':'<p class="muted">Topplistan visas när statistiken har lästs in.</p>');}
+function renderTop(){tabs('topTabs',topPosition);const teams=topPosition==='TEAMS';$('topPlayerControls').hidden=teams;$('topTeamControls').hidden=!teams;if(teams){renderTopTeams();return;}const sort=$('topSort').value,level=levelWeights[$('topLevel').value]||levelWeights.gold,min=Number($('topMin').value);$('topLevel').disabled=!['level','name','form'].includes(sort);const ranked=nhl.filter(p=>(topPosition==='ALL'||effectivePosition(p)===topPosition)&&p.games>=min&&(sort!=='form'||playerForm(p,level).value!==null)).sort((a,b)=>comparePlayers(a,b,sort,level)).slice(0,50);$('topCount').textContent=nhl.length?`Visar ${ranked.length} spelare · ${topPosition==='ALL'?'Alla positioner':topPosition} · Minst ${min} matcher`:'Väntar på NHL-statistik…';$('topResults').innerHTML=ranked.map((p,i)=>`<div class="player top-player"><div class="rank">${i+1}.</div><div class="details"><div class="player-heading portrait-in-list">${playerPortrait(p)}<div><strong>${esc(p.name)}</strong>${own(p)?'<span class="pill">✓ Mitt kort</span>':''}${playerAvailabilityBadge(p)}<div class="muted"><span class="team-pill">${esc(displayTeam(p))}</span> · ${esc(effectivePosition(p))} · ${p.games} matcher</div>${positionBadge(p)}<div class="muted">${p.goals} M · ${p.assists} A · ${p.shots} S · ${p.hits} T · ${p.blocks} B</div></div></div>${playerButtons(p,!!own(p))}</div><div class="score">${fmt(rankingMetric(p,sort==='name'?'level':sort,level))}<small>${sort==='form'?'Form-FPTS/match · '+esc(formContext(playerForm(p,level))):topScoreLabels[sort]||'FPTS/match'}</small></div></div>`).join('')||(nhl.length?'<p class="muted">Inga spelare uppfyller filtret.</p>':'<p class="muted">Topplistan visas när statistiken har lästs in.</p>');}
 function render(){renderTop();tabs('tabs',position);const q=normalizeName($('query').value),view=$('view').value,sort=$('sort').value;const rows=nhl.filter(p=>(position==='ALL'||effectivePosition(p)===position)&&(!q||normalizeName(p.name).includes(q)||normalizeName(displayTeam(p)).includes(q))&&(view==='all'||(view==='owned'?!!own(p):!own(p))));rows.sort((a,b)=>comparePlayers(a,b,sort));$('count').textContent=rows.length+' spelare hittade'+(nhl.length?' av '+nhl.length+' i statistiken':'');$('results').innerHTML=rows.slice(0,limit).map(p=>`<div class="player"><div><div class="player-heading portrait-in-list">${playerPortrait(p)}<div><strong>${esc(p.name)}</strong>${own(p)?'<span class="pill">✓ Mitt kort</span>':''}${playerAvailabilityBadge(p)}<div class="muted"><span class="team-pill">${esc(displayTeam(p))}</span> · ${esc(effectivePosition(p))} · ${p.games} matcher</div>${positionBadge(p)}<div class="muted">${p.goals} mål · ${p.assists} assist · ${p.goals+p.assists} poäng · ${p.shots} skott · ${p.hits} tacklingar · ${p.blocks} block</div>${own(p)?.level?`<div class="muted">Mitt kort: ${esc(own(p).level)}</div>`:''}</div></div></div><div><div class="score">${fmt(calc(p,weights))}<small>Sim. FPTS/match</small></div>${scoutPlayerButtons(p,!!own(p))}</div></div>`).join('')||'<p class="muted">Inga spelare matchar sökningen.</p>';$('more').classList.toggle('hide',rows.length<=limit);renderScoutTools();}
 const teamCardWeights={win:3,ppg:1,shg:2,against:-4,shutout:5,saves:1};
 const teamCardScore=stats=>Object.entries(teamCardWeights).reduce((sum,[field,weight])=>sum+stats[field]*weight,0);
@@ -586,26 +590,33 @@ function lineupComeback(player){
   }
   return null;
 }
-function lineupScore(player,opponent,weights,data){
+function playerForm(player,weights=levelWeights.gold,games=player?.last5??[]){
   const season=calc(player,weights);
   const inactive=longMatchAbsence(player);
-  const comeback=inactive?null:lineupComeback(player);
-  const recent=inactive?[]:comeback?player.last5.filter(game=>game.date>=comeback.returned):player.last5;
-  const formSample={last5:recent};
-  const form=formAverage(formSample,weights);
-  const formGames=recent.length;
-  const formWeight=form===null?0:0.6*Math.min(formGames,5)/5;
+  const comeback=player&&!inactive?lineupComeback(player):null;
+  const sample=inactive?[]:comeback?games.filter(game=>game.date>=comeback.returned):games;
+  const form=formAverage({last5:sample},weights);
+  const weight=0.6*Math.min(sample.length,5)/5;
+  const blended=season===null?null:season*(1-weight)+(form??0)*weight;
+  return {season,form,sample,weight,blended,comeback,value:comeback?blended:form};
+}
+function formContext(form){
+  if(form.comeback)return `Efter comeback · ${form.comeback.played} spelade · formvikt ${Math.round(form.weight*100)} %`;
+  return `${form.sample.length}/5 matcher`;
+}
+function lineupScore(player,opponent,weights,data){
+  const {season,form,sample,weight:formWeight,blended:base,comeback,value:formValue}=playerForm(player,weights);
+  const formGames=sample.length;
   const allowed=data.goalsAgainstPerGame?.[opponent];
   const league=data.leagueGoalsAgainstPerGame;
   const matchup=Number.isFinite(allowed)&&league>0?(allowed/league-1)*2/3:0;
   const factor=1+Math.max(-0.10,Math.min(0.10,matchup));
   const physicalWeights={g:0,a:0,s:0,h:weights.h,b:weights.b};
   const blend=(average,recent)=>average*(1-formWeight)+(recent??0)*formWeight;
-  const base=blend(season,form);
-  const physical=blend(calc(player,physicalWeights),formWeight?formAverage(formSample,physicalWeights):null);
+  const physical=blend(calc(player,physicalWeights),formWeight?formAverage({last5:sample},physicalWeights):null);
   const physicalBonus=physical*0.10;
   const score=(base-physical)*factor+physical+physicalBonus;
-  return {season,form,formGames,formWeight,comeback,factor,physicalBonus,score};
+  return {season,form,formValue,formGames,formWeight,comeback,factor,physicalBonus,score};
 }
 const fitsSlot=(row,slot)=>slot==='Flex'||row.pos===slot;
 const lineupEntry=row=>row?{id:String(row.player.id),name:row.player.name}:null;
@@ -989,14 +1000,14 @@ function renderLineup(){
         ${playerAvailabilityBadge(player??entry,evidence)}
         ${lockButton}${replacement}</div></div>`;
     }
-    const {player,pos,source,opponent,venue,start,season:seasonAverage,form,formGames,formWeight,comeback,factor,physicalBonus,score}=pick;
+    const {player,pos,source,opponent,venue,start,season:seasonAverage,formValue,formGames,formWeight,comeback,factor,physicalBonus,score}=pick;
     const adjustment=Math.round((factor-1)*100);
     const old=saved?.slots.find(row=>String(row?.id)===String(player.id));
     const changed=Number.isFinite(old?.score)&&fmt(old.score)!==fmt(score);
     return `<div class="player"><div><strong>${slot} · ${esc(player.name)}</strong>${slot==='Flex'?` <span class="pill">${esc(pos)}</span>`:''}
       <div class="muted">${esc(player.team)} mot ${esc(opponent)} · ${venue} · ${esc(lineupClock.format(new Date(start)))} svensk tid</div>
       ${playerAvailabilityBadge(player,playerAvailabilityForMatch(player,reports.get(pick.gameId)))}
-      <div class="muted">Säsong: ${fmt(seasonAverage)} FPTS/match · Form: ${form===null?'–':fmt(form)+' FPTS/match'} (${formGames}/5) · Motstånd på mål, assist och skott ${adjustment>0?'+':''}${adjustment} %</div>
+      <div class="muted">Säsong: ${fmt(seasonAverage)} FPTS/match · Form: ${formValue===null?'–':fmt(formValue)+' FPTS/match'} (${formGames}/5) · Motstånd på mål, assist och skott ${adjustment>0?'+':''}${adjustment} %</div>
       <div class="muted">Extra vikt för tacklingar och täckta skott: +${fmt(physicalBonus)} FPTS</div>
       ${comeback?`<div class="muted">Efter comeback · ${comeback.played} ${comeback.played===1?'spelad match':'spelade matcher'} · Formvikt ${Math.round(formWeight*100)} %</div>`:''}
       ${changed?`<div class="muted">Ändrad prognos sedan sparning: ${fmt(old.score)} → ${fmt(score)} FPTS</div>`:''}
@@ -1261,8 +1272,8 @@ function scoutMatchLabel(match){
   return match?`${match.opponent} · ${match.venue} · ${lineupClock.format(new Date(match.start))} svensk tid`:'Ingen kommande match i schemat';
 }
 function scoutFormLabel(player,weights){
-  const form=formAverage(player,weights);
-  return form===null?'–':`${fmt(form)} · ${player.last5.length}/5 matcher`;
+  const form=playerForm(player,weights);
+  return form.value===null?'–':`${fmt(form.value)} · ${formContext(form)}`;
 }
 function renderScoutStatusChanges(){
   const filter=$('scoutStatusFilter').value;
@@ -1318,8 +1329,8 @@ function renderScoutTools(){
       <tr><th scope="row">Val</th>${compared.map(p=>`<td><button type="button" data-scout-compare="${esc(p.id)}">Ta bort</button></td>`).join('')}</tr></tbody></table></div>`:'');
   const watched=[...watchlist.values()].map(entry=>{
     const p=byId(entry.id),matches=fixtures.get(p?.team)??[];
-    const form=formAverage(p,weights),season=calc(p,weights);
-    const lift=form!==null&&season!==null?form-season:null;
+    const {value,season}=playerForm(p,weights);
+    const lift=value!==null&&season!==null?value-season:null;
     return {entry,p,matches,lift};
   });
   const sort=$('watchSort').value;
@@ -1397,7 +1408,8 @@ function renderFormTeam(){
   const ranked=nhl.filter(player=>player.team===select.value&&player.id!=null&&
     !availabilityExcludesPlayer(nextPlayerAvailability(player))).map(player=>{
     const games=player.last5.filter(game=>recentIds.size?recentIds.has(String(game.gameId)):Date.parse(game.date)>=cutoff);
-    return {player,games:games.length,pos:effectivePosition(player),score:formAverage({last5:games},weights)};
+    const form=playerForm(player,weights,games);
+    return {player,form,pos:effectivePosition(player),score:form.sample.length?form.value:null};
   }).filter(row=>row.pos&&Number.isFinite(row.score))
     .sort((a,b)=>b.score-a.score||a.player.name.localeCompare(b.player.name,'sv'));
   const byId=new Map(ranked.map(row=>[String(row.player.id),row]));
@@ -1405,9 +1417,9 @@ function renderFormTeam(){
     const slot=lineupSlots[index],label=slot==='D'?`Back ${index+1}`:slot;
     const row=byId.get(entry?.id);
     if(!row)return `<div class="player"><div><strong>${label}</strong><div class="muted">Ingen spelare med formdata</div></div></div>`;
-    const {player,score,pos,games}=row;
+    const {player,score,pos,form}=row;
     return `<div class="player"><div><strong>${label} · ${esc(player.name)}</strong>
-      <div class="muted">${slot==='Flex'?esc(pos)+' · ':''}${games}/5 matcher</div>
+      <div class="muted">${slot==='Flex'?esc(pos)+' · ':''}${esc(formContext(form))}</div>
       ${playerAvailabilityBadge(player)}
       <button type="button" data-form="${esc(player.id)}">Visa formkurva</button></div>
       <div class="score">${fmt(score)}<small>FPTS/match</small></div></div>`;
@@ -1416,9 +1428,9 @@ function renderFormTeam(){
 function getFormLeader(players,weights){
   let leader=null;
   for(const player of players){
-    if(player.games<5||player.last5?.length!==5||longMatchAbsence(player)||availabilityExcludesPlayer(nextPlayerAvailability(player)))continue;
-    const recent=formAverage(player,weights);
-    const season=calc(player,weights);
+    if(player.games<5||availabilityExcludesPlayer(nextPlayerAvailability(player)))continue;
+    const {sample,value:recent,season}=playerForm(player,weights);
+    if(sample.length!==5)continue;
     const gain=recent-season;
     if(gain<=0)continue;
     if(!leader||gain>leader.gain||(gain===leader.gain&&player.name.localeCompare(leader.player.name,'sv')<0)){
@@ -1467,7 +1479,14 @@ function formSampleNote(games){
   if(games>=5)return '';
   return `<p class="note"><strong>${games} av 5 kompletta matcher.</strong> Formsnittet bygger på de kompletta matchuppgifterna.</p>`;
 }
-function renderForm(){const id=$('formPlayer').value,target=$('formResults');if(!id){target.innerHTML='<p class="muted">Välj en spelare för att visa formkurvan.</p>';return;}const p=byId(id);if(!p){target.innerHTML='<p class="muted">Spelaren hittades inte.</p>';return;}const games=p.last5||[],header=`<div class="form-player"><div class="player-heading">${playerPortrait(p)}<div><strong>${esc(p.name)}</strong>${playerAvailabilityBadge(p)}<div class="muted"><span class="team-pill">${esc(displayTeam(p))}</span> · ${esc(effectivePosition(p))} · ${p.games} NHL-matcher</div>${positionBadge(p)}${own(p)?'<span class="pill">✓ Mitt kort</span>':''}</div></div></div>${positionEditor(p)}`;const sampleNote=formSampleNote(games.length);if(!games.length){const last=playerLastPlayed(p);target.innerHTML=header+(last?`<p class="note">Senast spelat ${esc(last)}</p>`:'')+sampleNote;return;}const level=$('formLevel').value,w=levelWeights[level]||levelWeights.gold,scores=games.map(g=>gameFpts(g,w)),formAvg=scores.reduce((a,b)=>a+b,0)/scores.length,seasonAvg=calc(p,w),difference=formAvg-seasonAvg,percent=seasonAvg>0?difference/seasonAvg*100:null,trendClass=difference>0.05?'form-up':difference<-.05?'form-down':'form-neutral',trendText=difference>0.05?'🔥 Över säsongssnittet':difference<-.05?'📉 Under säsongssnittet':'➖ I nivå med säsongssnittet';target.innerHTML=header+sampleNote+`<div class="form-summary"><div class="metric"><strong>${fmt(formAvg)}</strong><small>Senaste ${games.length}</small></div><div class="metric"><strong>${fmt(seasonAvg)}</strong><small>Säsongssnitt</small></div><div class="metric"><strong class="${trendClass}">${percent===null?'–':(percent>0?'+':'')+fmt(percent)+'%'}</strong><small>Formskillnad</small></div></div><p class="${trendClass}"><strong>${trendText}</strong></p><h3>📈 FPTS per match</h3>${makeChart(games,w,seasonAvg)}<div class="grid"><div class="metric"><strong>${fmt(Math.max(...scores))}</strong><small>Bästa matchen</small></div><div class="metric"><strong>${fmt(Math.min(...scores))}</strong><small>Svagaste matchen</small></div></div><h3>🏒 De senaste matcherna</h3><div class="note">M = mål · A = assist · S = skott · T = tacklingar · B = block</div>${games.slice().reverse().map(g=>`<div class="game-row"><div><strong>${esc(g.date.slice(5))}</strong><div class="muted">${g.homeAway==='H'?'Hemma':g.homeAway==='R'?'Borta':'Match'}</div></div><div><strong>${esc(g.opponent||'Okänd')}</strong><div class="muted">${g.goals} M · ${g.assists} A · ${g.shots} S · ${g.hits} T · ${g.blocks} B</div></div><strong>${fmt(gameFpts(g,w))}</strong></div>`).join('')}<p class="note">Formkurvan bygger på tillgängliga matchrapporter och förutsäger inte nästa matchs resultat.</p>`;}
+function renderForm(){const id=$('formPlayer').value,target=$('formResults');if(!id){target.innerHTML='<p class="muted">Välj en spelare för att visa formkurvan.</p>';return;}const p=byId(id);if(!p){target.innerHTML='<p class="muted">Spelaren hittades inte.</p>';return;}const games=p.last5||[],header=`<div class="form-player"><div class="player-heading">${playerPortrait(p)}<div><strong>${esc(p.name)}</strong>${playerAvailabilityBadge(p)}<div class="muted"><span class="team-pill">${esc(displayTeam(p))}</span> · ${esc(effectivePosition(p))} · ${p.games} NHL-matcher</div>${positionBadge(p)}${own(p)?'<span class="pill">✓ Mitt kort</span>':''}</div></div></div>${positionEditor(p)}`;const sampleNote=formSampleNote(games.length),w=levelWeights[$('formLevel').value]||levelWeights.gold,current=playerForm(p,w);
+if(!games.length){
+  const last=playerLastPlayed(p);
+  target.innerHTML=header+(last?`<p class="note">Senast spelat ${esc(last)}</p>`:'')+
+    (current.comeback?`<p class="note">Aktuell form ${fmt(current.value)} FPTS/match · ${esc(formContext(current))}</p>`:'')+sampleNote;
+  return;
+}
+const scores=games.map(g=>gameFpts(g,w)),formAvg=current.value,seasonAvg=current.season,difference=formAvg===null?null:formAvg-seasonAvg,percent=difference!==null&&seasonAvg>0?difference/seasonAvg*100:null,trendClass=difference>0.05?'form-up':difference<-.05?'form-down':'form-neutral',trendText=difference===null?'Aktuell form saknas':difference>0.05?'🔥 Över säsongssnittet':difference<-.05?'📉 Under säsongssnittet':'➖ I nivå med säsongssnittet';target.innerHTML=header+sampleNote+`${current.comeback?`<p class="note">${esc(formContext(current))}</p>`:''}<div class="form-summary"><div class="metric"><strong>${fmt(formAvg)}</strong><small>Aktuell form</small></div><div class="metric"><strong>${fmt(seasonAvg)}</strong><small>Säsongssnitt</small></div><div class="metric"><strong class="${trendClass}">${percent===null?'–':(percent>0?'+':'')+fmt(percent)+'%'}</strong><small>Formskillnad</small></div></div><p class="${trendClass}"><strong>${trendText}</strong></p><h3>📈 Historiska FPTS per match</h3>${makeChart(games,w,seasonAvg)}<div class="grid"><div class="metric"><strong>${fmt(Math.max(...scores))}</strong><small>Bästa matchen</small></div><div class="metric"><strong>${fmt(Math.min(...scores))}</strong><small>Svagaste matchen</small></div></div><h3>🏒 De senaste matcherna</h3><div class="note">M = mål · A = assist · S = skott · T = tacklingar · B = block</div>${games.slice().reverse().map(g=>`<div class="game-row"><div><strong>${esc(g.date.slice(5))}</strong><div class="muted">${g.homeAway==='H'?'Hemma':g.homeAway==='R'?'Borta':'Match'}</div></div><div><strong>${esc(g.opponent||'Okänd')}</strong><div class="muted">${g.goals} M · ${g.assists} A · ${g.shots} S · ${g.hits} T · ${g.blocks} B</div></div><strong>${fmt(gameFpts(g,w))}</strong></div>`).join('')}<p class="note">Formkurvan bygger på tillgängliga matchrapporter och förutsäger inte nästa matchs resultat.</p>`;}
 function renderCardCoverage(owned,now){
   const target=$('cardCoverage');
   const rounds=new Map();
@@ -1521,13 +1540,13 @@ function renderCards(){
     const report=lineupGameReport(match?.gameId);
     const evidence=playerAvailabilityForMatch(nhlPlayer,report);
     return {c,index:cards.indexOf(c),nhlPlayer,match,evidence,score:cardScore(c),
-      form:formAverage(nhlPlayer),pos:effectivePosition(c)};
+      form:playerForm(nhlPlayer),pos:effectivePosition(c)};
   }).filter(item=>(pos==='ALL'||item.pos===pos)&&
     (!onlyNext||(!item.c.sample&&item.match&&!availabilityExcludesPlayer(item.evidence)&&(!longMatchAbsence(item.nhlPlayer)||item.evidence?.projected))));
   rows.sort((a,b)=>{
     if(sort==='name')return a.c.name.localeCompare(b.c.name,'sv');
     if(sort==='position')return a.pos.localeCompare(b.pos,'sv')||a.c.name.localeCompare(b.c.name,'sv');
-    if(sort==='form')return (b.form??-1)-(a.form??-1)||a.c.name.localeCompare(b.c.name,'sv');
+    if(sort==='form')return (b.form.value??-1)-(a.form.value??-1)||a.c.name.localeCompare(b.c.name,'sv');
     if(['goals','assists','points'].includes(sort)){const metric=item=>item.nhlPlayer?(sort==='points'?item.nhlPlayer.goals+item.nhlPlayer.assists:item.nhlPlayer[sort]):-1;return metric(b)-metric(a)||a.c.name.localeCompare(b.c.name,'sv');}
     return (b.score??-1)-(a.score??-1)||a.c.name.localeCompare(b.c.name,'sv');
   });
@@ -1542,7 +1561,7 @@ function renderCards(){
   $('cardList').innerHTML=rows.map(({c,index,nhlPlayer,score,form,pos,match,evidence})=>{
     const ownScore=c.fpts!==null&&c.fpts!==undefined&&c.fpts!=='',scoreLabel=ownScore?'Mitt FPTS':'Sim. full guld';
     const team=cardTeam(c,nhlPlayer);
-    return `<article class="card-item"><div class="card-head"><div class="player-heading">${playerPortrait(nhlPlayer||c)}<div><strong>${esc(c.name)}</strong>${playerAvailabilityBadge(nhlPlayer??c,evidence??undefined)}<div class="card-meta"><span class="team-pill">${esc(team.label)}</span> · ${esc(pos||'–')}</div>${team.source?`<div class="team-note">${esc(team.source)}</div>`:''}${positionBadge(c)}${c.level?`<span class="pill">${esc(c.level)}</span>`:''}</div></div><span class="pill">${c.sample?'Exempelkort':'✓ Äger'}</span></div>${match?`<p class="note">${esc(scoutMatchLabel(match))}</p>`:''}<div class="card-stats"><div class="card-stat"><strong>${fmt(score)}</strong><small>${scoreLabel}</small></div><div class="card-stat"><strong>${fmt(form)}</strong><small>Form senaste 5, sim. guld</small></div></div><div class="card-actions"><button type="button" data-card-edit="${index}">✏️ Redigera</button>${nhlPlayer?`<button type="button" data-card-form="${esc(nhlPlayer.id)}">📈 Form</button><button type="button" data-position="${esc(nhlPlayer.id)}">🎯 Position</button>`:''}<button type="button" class="danger" data-card-delete="${index}">🗑 Ta bort</button></div></article>`;
+    return `<article class="card-item"><div class="card-head"><div class="player-heading">${playerPortrait(nhlPlayer||c)}<div><strong>${esc(c.name)}</strong>${playerAvailabilityBadge(nhlPlayer??c,evidence??undefined)}<div class="card-meta"><span class="team-pill">${esc(team.label)}</span> · ${esc(pos||'–')}</div>${team.source?`<div class="team-note">${esc(team.source)}</div>`:''}${positionBadge(c)}${c.level?`<span class="pill">${esc(c.level)}</span>`:''}</div></div><span class="pill">${c.sample?'Exempelkort':'✓ Äger'}</span></div>${match?`<p class="note">${esc(scoutMatchLabel(match))}</p>`:''}<div class="card-stats"><div class="card-stat"><strong>${fmt(score)}</strong><small>${scoreLabel}</small></div><div class="card-stat"><strong>${fmt(form.value)}</strong><small>Form, sim. guld${form.comeback?' · '+esc(formContext(form)):''}</small></div></div><div class="card-actions"><button type="button" data-card-edit="${index}">✏️ Redigera</button>${nhlPlayer?`<button type="button" data-card-form="${esc(nhlPlayer.id)}">📈 Form</button><button type="button" data-position="${esc(nhlPlayer.id)}">🎯 Position</button>`:''}<button type="button" class="danger" data-card-delete="${index}">🗑 Ta bort</button></div></article>`;
   }).join('');
 }
 function renderOverrides(){const entries=Object.entries(overrides).sort(([a],[b])=>a.localeCompare(b,'sv'));$('overrideList').innerHTML=entries.length?entries.map(([key,pos])=>{const p=key.startsWith('nhl:')?byId(key.slice(4)):findNhl(key),c=cards.find(c=>cardKey(c)===key),name=p?.name||c?.name||key;return `<div class="player"><div><strong>${esc(name)}</strong>${playerAvailabilityBadge(p??c)}<div class="muted">${esc(p?.pos||'NHL-position okänd')} → <strong>${esc(pos)}</strong></div></div><button data-reset-position="${esc(key)}">Återställ</button></div>`;}).join(''):'<p class="muted">Inga manuella positionsändringar ännu.</p>';}
