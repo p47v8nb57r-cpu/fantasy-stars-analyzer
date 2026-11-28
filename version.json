@@ -1,6 +1,10 @@
 {
-  "version": "4.3.5",
+  "version": "4.3.6",
   "releases": [
+    {
+      "version": "4.3.6",
+      "summary": "Efter längre matchfrånvaro använder Lagbygge endast formmatcher efter återkomsten. Formens vikt ökar i takt med att spelaren får fler färska matcher."
+    },
     {
       "version": "4.3.5",
       "summary": "Mer läser nu versionsbeskedet från en separat fil. Den röda pricken finns kvar när en uppdatering har hittats, även om en senare kontroll misslyckas."

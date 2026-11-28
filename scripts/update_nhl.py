@@ -358,6 +358,7 @@ def build_form(players, season):
         form = []
         games = game_logs.get(pid, [])
         player["lastPlayed"] = games[0]["gameDate"] if games else None
+        player["recentGameDates"] = [game["gameDate"] for game in reversed(games)]
 
         for game in games:
             game_id = str(game["gameId"])

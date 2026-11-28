@@ -43,7 +43,7 @@ Förslagen prioriterar trygg hantering av kortsamlingen på iPhone och bättre s
 
 1. [ ] **Omgångsplaneraren (kandidat för 5.0).** Föreslå uppställningar för tre kommande omgångar utifrån ägda kort, Fantasy Stars-positioner, motstånd, form och spelstatus. Låt användaren låsa val och jämföra **Maxa nästa omgång** med **Maxa totalen över tre omgångar**. Be om uttryckligt godkännande före ett släpp som 5.0.0.
 2. [x] **Samla ändrad spelstatus i Scout.** Lägg till **Statusändringar** med filter för ägda och bevakade spelare. Visa beskedets publiceringstid och om det gäller skada, osäker spelstatus eller möjlig comeback. Infört i **4.3.0**.
-3. [ ] **Ge form mindre vikt efter comeback.** Väg in säsongssnittet mer efter längre frånvaro och visa hur många matcher spelaren har spelat sedan återkomsten.
+3. [x] **Ge form mindre vikt efter comeback.** Väg in säsongssnittet mer efter längre frånvaro och visa hur många matcher spelaren har spelat sedan återkomsten. Infört i **4.3.6**.
 4. [x] **Jämför två spelare för samma lagplats.** Öppna jämförelsen från **Ersättare** i Lagbygge och visa prognos, motstånd, spelstatus och matchstart. Infört i **4.3.2**.
 5. [x] **Visa luckor i kortsamlingen.** Visa hur många tillgängliga ägda kort som finns per position för var och en av de tre kommande omgångarna. Infört i **4.3.3**.
 6. [ ] **Sortera Scout efter kommande matchprogram.** Visa antalet kommande matcher och hur motståndarna rankas defensivt. Behåll form som ett eget mått.
@@ -52,4 +52,4 @@ Förslagen prioriterar trygg hantering av kortsamlingen på iPhone och bättre s
 9. [ ] **Visa när uppgifterna senast kontrollerades.** Ge schema, statistik och spelstatus egna tidsstämplar under **Mer**. Visa i Lagbygge hur många matcher i omgången som har en inläst NHL-rapport.
 10. [ ] **Matchnotiser på iPhone.** När arbetet med pushnotiser återupptas, låt användaren välja att få ett besked om en spelare i det sparade huvudlaget blir osäker eller bekräftat borta nära nedsläpp.
 
-Efter prognosjusteringen är den föreslagna ordningen **3 → 9 → 6**.
+Nästa föreslagna ordning är **9 → 6**.
