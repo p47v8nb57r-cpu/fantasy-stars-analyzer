@@ -1,6 +1,10 @@
 {
-  "version": "4.4.0",
+  "version": "4.4.1",
   "releases": [
+    {
+      "version": "4.4.1",
+      "summary": "Nya användare får en kort introduktion när appen öppnas första gången. Introduktionen går alltid att läsa igen under Mer → Om appen."
+    },
     {
       "version": "4.4.0",
       "summary": "Mer länkar till hela uppdateringshistoriken på en separat sida som öppnas i webbläsaren."
