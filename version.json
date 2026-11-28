@@ -1,0 +1,113 @@
+{
+  "version": "4.3.5",
+  "releases": [
+    {
+      "version": "4.3.5",
+      "summary": "Mer läser nu versionsbeskedet från en separat fil. Den röda pricken finns kvar när en uppdatering har hittats, även om en senare kontroll misslyckas."
+    },
+    {
+      "version": "4.3.4",
+      "summary": "Lagbygge ger kommande motstånd mindre vikt och värderar tacklingar och täckta skott högre i spelarprognosen."
+    },
+    {
+      "version": "4.3.3",
+      "summary": "Mina kort visar vilka positioner du kan fylla med ägda kort i de tre kommande omgångarna och var det saknas kort."
+    },
+    {
+      "version": "4.3.2",
+      "summary": "Jämför två spelare för samma plats via Ersättare i Lagbygge. Se prognos, motstånd, matchstart och spelstatus sida vid sida."
+    },
+    {
+      "version": "4.3.1",
+      "summary": "En färsk skaderapport från en spelad match kan hålla en spelare utanför formlaget tills nyare uppgifter visar en möjlig comeback eller en spelad match."
+    },
+    {
+      "version": "4.3.0",
+      "summary": "Scout samlar aktuella NHL-besked om skada, osäker spelstatus och möjlig comeback. Filtrera på ägda eller bevakade spelare och se rapportens tid och källa."
+    },
+    {
+      "version": "4.2.9",
+      "summary": "Senaste match kan nu hämtas från NHL:s officiella matchprotokoll när spelarens matchlogg saknas. Spelstatus och formlag har kontrollerats för hela spelarfilen."
+    },
+    {
+      "version": "4.2.8",
+      "summary": "Spelare med längre matchfrånvaro märks även utan en färsk skaderapport. Formlaget bygger på lagets senaste matcher, och NHL:s preliminära laguppställning kan visa en möjlig comeback."
+    },
+    {
+      "version": "4.2.7",
+      "summary": "Den röda pricken på Mer kontrolleras även när appen står öppen, när du återvänder till den och när du öppnar Mer."
+    },
+    {
+      "version": "4.2.6",
+      "summary": "Välj ett NHL-lag under Form för att se två backar, en RW, en C, en LW och en Flex med bäst aktuell form."
+    },
+    {
+      "version": "4.2.5",
+      "summary": "Top 50, Scout, Form, Mina kort och Lagbygge visar rapporterad skada, osäker spelstatus och bekräftad frånvaro vid spelaren."
+    },
+    {
+      "version": "4.2.4",
+      "summary": "Tidigare versioner under Mer visar de tio senaste versionerna före den installerade."
+    },
+    {
+      "version": "4.2.3",
+      "summary": "Lagbygge visar en påminnelse sista timmen före omgångens första match om en spelare i det sparade huvudlaget är osäker eller bekräftat borta."
+    },
+    {
+      "version": "4.2.2",
+      "summary": "Prognoshistorik i Lagbygge visar sparade prognoser mot bekräftade utfall och hur ofta varje spelare och lagkort hamnar över eller under sin prognos."
+    },
+    {
+      "version": "4.2.1",
+      "summary": "I Lagbygge kan du spara ett reservförslag för samma omgång och jämföra spelare, lagkort och sparad prognos med huvudlaget."
+    },
+    {
+      "version": "4.2.0",
+      "summary": "Versionsnumret går vidare till 4.2.0. Efter en nia ökar nästa siffra till vänster och siffran till höger börjar om på noll."
+    },
+    {
+      "version": "4.1.10",
+      "summary": "Lagbygge kan nu föreslå utespelare från hela NHL eller bara från dina ägda kort."
+    },
+    {
+      "version": "4.1.9",
+      "summary": "Mina kort visar nästa omgångs motståndare, matchstart och rapporterad spelstatus. Filtret Spelar i nästa omgång visar dina sparade kort med kommande match och hoppar över bekräftad frånvaro."
+    },
+    {
+      "version": "4.1.8",
+      "summary": "Versionsnumret ligger nu bredvid ANALYZER i loggan med samma lilla textstorlek som tidigare."
+    },
+    {
+      "version": "4.1.7",
+      "summary": "Den installerade appversionen visas i liten text under ANALYZER i loggan."
+    },
+    {
+      "version": "4.1.6",
+      "summary": "En liten röd prick på Mer visar att en ny appversion finns. Där kan du läsa vad som är nytt före omladdning."
+    },
+    {
+      "version": "4.1.5",
+      "summary": "Flikarna och spelarvyn i Form har egna länkar. Du kan gå bakåt och framåt i historiken och svepa tillbaka från vänsterkanten i hemskärmsappen."
+    },
+    {
+      "version": "4.1.4",
+      "summary": "Appnamnet i det lila sidhuvudet har fått en ordlogotyp."
+    },
+    {
+      "version": "4.1.3",
+      "summary": "Det lila sidhuvudet visar bara appnamnet. Versionsinformation och uppdateringsnotiser finns under Mer."
+    },
+    {
+      "version": "4.1.2",
+      "summary": "JSON-säkerhetskopian tar med sparade lag. Före import ser du vilka uppställningar som läggs till, har ändrats eller tas bort om du väljer Ersätt."
+    },
+    {
+      "version": "4.1.1",
+      "summary": "Bevakningslistan i Scout visar upp till tre kommande matcher per spelare, med motståndare, hemma eller borta och matchstart i svensk tid."
+    },
+    {
+      "version": "4.1",
+      "summary": "Mer visar vad som är nytt innan du laddar om appen. Lagbygge visar också osäker spelstatus och bekräftad frånvaro med länkar till NHL:s matchrapporter."
+    }
+  ]
+}
