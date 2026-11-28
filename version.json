@@ -1,6 +1,10 @@
 {
-  "version": "4.3.9",
+  "version": "4.4.0",
   "releases": [
+    {
+      "version": "4.4.0",
+      "summary": "Mer länkar till hela uppdateringshistoriken på en separat sida som öppnas i webbläsaren."
+    },
     {
       "version": "4.3.9",
       "summary": "Scout kan sortera på matchprogram för de närmaste sju dagarna. Varje match visar motståndets defensiva ranking. Form finns som egen sortering."
