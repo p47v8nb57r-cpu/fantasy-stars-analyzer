@@ -1,6 +1,10 @@
 {
-  "version": "4.3.7",
+  "version": "4.3.8",
   "releases": [
+    {
+      "version": "4.3.8",
+      "summary": "Under Mer visas separata tider för NHL-statistik, matchschema och spelstatus. Lagbygge visar hur många kommande matcher i omgången som har en NHL-rapport."
+    },
     {
       "version": "4.3.7",
       "summary": "Samma comeback-viktning används nu för spelarform i Top 50, Scout, Bevakning, Form, Mina kort och Lagbygge."

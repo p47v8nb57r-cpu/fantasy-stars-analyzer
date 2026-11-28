@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-title" content="FSA 4.3.7"><title>Fantasy Stars Analyzer 4.3.7</title>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-title" content="FSA 4.3.8"><title>Fantasy Stars Analyzer 4.3.8</title>
 <style>
 :root{font-family:system-ui,-apple-system,sans-serif;color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0c1020;color:#eef0ff}header{padding:24px 17px;background:linear-gradient(120deg,#182345,#43206b)}h1{margin:0;font-size:1.7rem}.wrap{max-width:900px;margin:auto;padding:14px 14px 110px}.panel{background:#171e34;border:1px solid #354060;border-radius:17px;padding:16px;margin-bottom:15px}h2{font-size:1.16rem;margin:0 0 12px}h3{font-size:1rem;margin:15px 0 8px}button,input,select{font:inherit}button{border:0;border-radius:10px;background:#354066;color:#fff;padding:10px 13px;cursor:pointer}button.primary,.active{background:#9d2dd0}button.danger{background:#713046}button:disabled{opacity:.55}input,select{width:100%;min-width:0;background:#10172a;border:1px solid #475475;color:white;border-radius:9px;padding:11px}input:read-only{background:#202944;color:#c6d9ef}label{display:block;color:#c6c9df;font-size:.9rem;margin:8px 0 5px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.full{grid-column:1/-1}.tabs,.actions{display:flex;gap:7px;flex-wrap:wrap}.tabs{margin:12px 0}.note,.muted{color:#b9bfd8;font-size:.87rem;line-height:1.5}.status{margin:12px 0;color:#b8f0d1}.error{color:#ffb1b1}.player{border-top:1px solid #36405d;padding:13px 0;display:flex;justify-content:space-between;gap:12px}.player:first-child{border-top:0}.player strong{font-size:1rem}.score{font-size:1.4rem;font-weight:750;color:#a6f5c6;text-align:right;white-space:nowrap}.score small{display:block;font-size:.7rem;font-weight:400;color:#b9bfd8}.actions{justify-content:flex-end;margin-top:7px}.actions button{padding:7px 9px;font-size:.8rem}.check{display:flex;align-items:center;gap:8px}.check input{width:auto}.check label{margin:0}.pill{display:inline-block;background:#293553;border-radius:6px;padding:2px 6px;font-size:.75rem;margin-left:5px}.hide{display:none}.foot{padding:8px 0 20px}.rank{min-width:31px;font-size:1.05rem;font-weight:800;color:#e7c2ff}.top-player{align-items:center}.top-player .details{flex:1;min-width:0}.top-player .score{min-width:75px}.top-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.app-view{display:none}.app-view.current{display:block}.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:20;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;background:#12192d;border-top:1px solid #455171;padding:8px max(5px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left));box-shadow:0 -6px 22px #0005}.bottom-nav button{min-width:0;padding:9px 1px 7px;background:transparent;color:#b9bfd8;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:10px;font-size:.63rem;line-height:1.15}.bottom-nav button .nav-icon{font-size:1.3rem;line-height:1.2}.bottom-nav button.selected{background:#51246f;color:white}.form-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:15px 0}.metric{background:#222c49;border-radius:12px;padding:12px 7px;text-align:center}.metric strong{display:block;font-size:1.35rem;color:#a6f5c6}.metric small{display:block;font-size:.72rem;color:#c1c6df;margin-top:5px}.chart-wrap{background:#10172a;border:1px solid #354060;border-radius:13px;padding:12px 8px;margin:14px 0}.chart-wrap svg{width:100%;height:auto;display:block}.game-row{display:grid;grid-template-columns:75px 1fr 65px;gap:8px;align-items:center;border-top:1px solid #36405d;padding:12px 0}.game-row strong{color:#a6f5c6;text-align:right}.form-up{color:#a6f5c6}.form-down{color:#ffb1b1}.form-neutral{color:#c1c6df}.form-player{background:#222c49;border-radius:12px;padding:14px;margin-top:12px}.card-item{background:#202944;border:1px solid #3c4868;border-radius:13px;padding:13px;margin:10px 0}.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.card-head strong{font-size:1.05rem}.card-meta{margin-top:5px;color:#bdc7df;font-size:.84rem}.card-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}.card-stat{background:#111a30;border-radius:9px;padding:9px}.card-stat strong{display:block;color:#a6f5c6;font-size:1.1rem}.card-stat small{font-size:.72rem;color:#b9bfd8}.card-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.card-actions button{font-size:.8rem;padding:8px 10px}.card-count{font-size:1.7rem;font-weight:800;color:#a6f5c6}.section-line{border-top:1px solid #36405d;margin:19px 0}.team-pill{display:inline-block;background:#253e57;color:#b7e2ff;border:1px solid #42617c;border-radius:6px;padding:2px 7px;font-size:.76rem;font-weight:700}.team-note{font-size:.76rem;color:#a6f5c6;margin-top:4px}.position-note{color:#e7c2ff;font-size:.76rem;margin-top:4px}.position-editor{background:#222c49;border:1px solid #465378;border-radius:12px;padding:13px;margin:12px 0}.position-editor .actions{justify-content:flex-start}.position-editor button{font-size:.83rem}.inline-position{margin-top:5px}.inline-position button{padding:4px 7px;font-size:.74rem;background:#47315f}@media(max-width:480px){.grid{grid-template-columns:1fr}.score{font-size:1.2rem}.top-player{gap:8px}.rank{min-width:25px}.form-summary{gap:5px}.metric{padding:10px 4px}.metric strong{font-size:1.12rem}}@media(min-width:900px){.bottom-nav{max-width:900px;left:50%;transform:translateX(-50%);border-left:1px solid #455171;border-right:1px solid #455171;border-radius:14px 14px 0 0}}
 .player-availability{display:block;margin-top:4px;font-size:.82rem;font-weight:700;overflow-wrap:anywhere;color:#ffdc91}
@@ -85,7 +85,7 @@
 <p id="appVersionCheckError" class="note" role="status" hidden></p>
 <button id="refreshAppVersion" type="button">Ladda om appen</button>
 <p class="note" id="installedAppRelease"></p>
-<details id="appReleaseHistory" hidden><summary>Tidigare versioner</summary><div id="pastAppReleases"></div></details><div class="section-line"></div><h2>💾 Säkerhetskopia</h2>
+<details id="appReleaseHistory" hidden><summary>Tidigare versioner</summary><div id="pastAppReleases"></div></details><div class="section-line"></div><h2>NHL-underlag</h2><div id="nhlFreshness" aria-live="polite"></div><div class="section-line"></div><h2>💾 Säkerhetskopia</h2>
 <p class="note"><strong>Den här installationen:</strong> <span id="backupCardCount"></span><br><strong>Senaste export:</strong> <span id="backupLastExport"></span></p>
 <p class="note">Vid byte av hemskärmsikon, exportera från den gamla appen och öppna JSON-filen med Importera i den nya. Behåll den gamla ikonen tills den nya visar rätt samling.</p>
 <button id="export" type="button">Exportera JSON</button>
@@ -105,6 +105,10 @@
 </dialog>
 <script id="appReleases" type="application/json">
 [
+  {
+    "version": "4.3.8",
+    "summary": "Under Mer visas separata tider för NHL-statistik, matchschema och spelstatus. Lagbygge visar hur många kommande matcher i omgången som har en NHL-rapport."
+  },
   {
     "version": "4.3.7",
     "summary": "Samma comeback-viktning används nu för spelarform i Top 50, Scout, Bevakning, Form, Mina kort och Lagbygge."
@@ -235,7 +239,7 @@ try{watchlist=readWatchlist();}catch(err){console.warn('Bevakningslistan kunde i
 const BACKUP_EXPORT_KEY='fantasy-stars-last-backup-export-v1';
 const POSITIONS=['LW','RW','C','D'];
 const seed=[{name:'Brady Tkachuk',pos:'LW',team:'OTT',fpts:39.9,owned:true,level:'Full guld'},{name:'Cutter Gauthier',pos:'LW',team:'ANA',fpts:33.4,owned:true,level:'Full guld'}];
-let nhlUpdated='';
+let nhlUpdated='',nhlDataSeason='';
 let lineupData=null;
 let teamCards=[];
 let portraitIds=new Set();
@@ -333,7 +337,7 @@ function resetPosition(key){
 }
 function positionBadge(p){return isOverridden(p)?'<span class="position-note">✏️ Fantasy Stars-position</span>':'';}
 function positionEditor(p){const actual=effectivePosition(p),original=p.pos||'Okänd';return `<div class="position-editor"><strong>🎯 Fantasy Stars-position</strong><div class="muted">NHL-position: ${esc(original)} · Analyzer: <strong>${esc(actual||'–')}</strong></div><div class="grid"><div><label for="positionChoice">Välj position</label><select id="positionChoice">${POSITIONS.map(pos=>`<option value="${pos}" ${pos===actual?'selected':''}>${pos}</option>`).join('')}</select></div><div><label>&nbsp;</label><button type="button" class="primary" data-save-position="${esc(p.id)}">Spara position</button></div></div><div class="actions"><button type="button" data-reset-position="${esc(keyOf(p))}" ${actual===original?'disabled':''}>Återställ NHL-position</button></div></div>`;}
-function refreshAll(){render();renderLineup();renderFormTeam();renderFormLeader();populateFormPlayers(activeRoute?.player||$('formPlayer').value);renderCards();renderOverrides();if($('name').value.trim()){const p=editorPlayer();if(p)$('pos').value=effectivePosition(p);} }
+function refreshAll(){render();renderLineup();renderFormTeam();renderFormLeader();renderNhlFreshness();populateFormPlayers(activeRoute?.player||$('formPlayer').value);renderCards();renderOverrides();if($('name').value.trim()){const p=editorPlayer();if(p)$('pos').value=effectivePosition(p);} }
 const appViews=['top','scout','form','cards','lineup','more'];
 let activeRoute=null;
 function readRoute(){
@@ -362,7 +366,7 @@ function renderRoute(route){
   if(view==='scout')render();
   if(view==='cards')renderCards();
   if(view==='lineup'){renderLineup();loadLineupResults();}
-  if(view==='more'){renderOverrides();renderBackupSummary();checkAppVersion(true);}
+  if(view==='more'){renderOverrides();renderBackupSummary();renderNhlFreshness();checkAppVersion(true);}
   window.scrollTo({top:0,behavior:'instant'});
 }
 function showView(view,player=''){
@@ -456,7 +460,7 @@ function populateCardPlayerChoice(){
 }
 function fillTeamFromNhl(){const p=editorPlayer();if(p?.team){$('team').value=p.team;$('team').readOnly=true;$('team').title='Laget hämtas från NHL-statistiken';}else{if($('team').readOnly)$('team').value='';$('team').readOnly=false;$('team').title='';}}
 function status(msg,error=false){$('status').textContent=msg;$('status').className=error?'status error':'status';}
-async function load(){status('Hämtar spelarlista…');$('load').disabled=true;try{const [res]=await Promise.all([fetch('data/nhl-'+$('season').value+'.json?ts='+Date.now(),{cache:'no-store'}),loadPortraits()]);if(!res.ok)throw Error('HTTP '+res.status);const raw=await res.json();const parsed=normalize(raw);if(!parsed.length)throw Error('Inga spelare med matcher hittades.');nhl=parsed;lineupData=raw.lineup||null;teamCards=Array.isArray(raw.teamCards)?raw.teamCards:[];try{linkSavedPlayers();}catch(err){console.warn('Kunde inte spara spelarkopplingar',err);}nhlUpdated=raw.updated||raw.updatedAt||raw.generated_at||'';const teams=nhl.filter(p=>p.team).length;status('✓ '+nhl.length+' NHL-spelare inlästa · '+teams+' med lagtillhörighet'+(nhlUpdated?' · Uppdaterad '+nhlUpdated:''));refreshAll();if($('name').value.trim()){populateCardPlayerChoice();fillTeamFromNhl();}}catch(err){status('Kunde inte läsa NHL-statistiken: '+err.message,true);refreshAll();}finally{$('load').disabled=false;}}
+async function load(){status('Hämtar spelarlista…');$('load').disabled=true;try{const [res]=await Promise.all([fetch('data/nhl-'+$('season').value+'.json?ts='+Date.now(),{cache:'no-store'}),loadPortraits()]);if(!res.ok)throw Error('HTTP '+res.status);const raw=await res.json();const parsed=normalize(raw);if(!parsed.length)throw Error('Inga spelare med matcher hittades.');nhl=parsed;lineupData=raw.lineup||null;teamCards=Array.isArray(raw.teamCards)?raw.teamCards:[];try{linkSavedPlayers();}catch(err){console.warn('Kunde inte spara spelarkopplingar',err);}nhlUpdated=raw.updated||raw.updatedAt||raw.generated_at||'';nhlDataSeason=String(raw.season??$('season').value);const teams=nhl.filter(p=>p.team).length;status('✓ '+nhl.length+' NHL-spelare inlästa · '+teams+' med lagtillhörighet'+(nhlUpdated?' · Uppdaterad '+nhlUpdated:''));refreshAll();if($('name').value.trim()){populateCardPlayerChoice();fillTeamFromNhl();}}catch(err){status('Kunde inte läsa NHL-statistiken: '+err.message,true);refreshAll();}finally{$('load').disabled=false;}}
 function tabs(id,selected){$(id).innerHTML=['ALL',...POSITIONS,...(id==='topTabs'?['TEAMS']:[])].map(p=>`<button type="button" data-pos="${p}" class="${selected===p?'active':''}">${p==='ALL'?'Alla':p==='TEAMS'?'Lagkort':p}</button>`).join('');}
 function playerButtons(p,owned){return `<div class="actions"><button data-form="${esc(p.id)}">📈 Form</button><button data-position="${esc(p.id)}">🎯 Position</button><button data-add="${esc(p.id)}">${owned?'Redigera kort':'Mitt kort'}</button></div>`;}
 function rankingMetric(player,sort,level){
@@ -707,7 +711,7 @@ function toggleLineupLock(slot){
   renderLineup();
 }
 function renderRoundSchedule(games,now){
-  const updated=Date.parse(lineupData?.updated);
+  const updated=Date.parse(lineupData?.scheduleCheckedAt??lineupData?.updated);
   const first=games[0],started=games.filter(game=>gameProgress(game,now)).length;
   $('lineupSchedule').innerHTML=`<p class="note">${first?`${games.length} matcher · Första matchstart ${esc(lineupClock.format(new Date(first.start)))} svensk tid`:'Omgångens matcher saknas i schemat'}
     ${started?` · ${started} med passerad starttid`:''}
@@ -786,6 +790,22 @@ function playerAvailabilityBadge(player,evidence=nextPlayerAvailability(player))
     ${absence?' · Senast spelat '+esc(absence):''}
     ${evidence?.source?` · <a href="${esc(evidence.source)}" target="_blank" rel="noopener">NHL-rapport</a>`:''}</span>`;
 }
+const nhlTimestamp=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Stockholm',dateStyle:'short',timeStyle:'short'});
+function nhlTime(value){
+  const date=new Date(value??'');
+  return Number.isFinite(date.getTime())?`<time datetime="${date.toISOString()}">${esc(nhlTimestamp.format(date))} svensk tid</time>`:'Tid saknas';
+}
+function renderNhlFreshness(){
+  const active=nhlDataSeason===$('season').value;
+  const schedule=active?lineupData:null;
+  const latestReport=Object.values(schedule?.availability??{}).filter(report=>validNhlReport(report?.source))
+    .map(report=>Date.parse(report.updated??report.published)).filter(Number.isFinite).reduce((latest,time)=>Math.max(latest,time),-Infinity);
+  const lastCheck=schedule?.availabilityCheckedAt;
+  $('nhlFreshness').innerHTML=`<p class="note"><strong>Spelarstatistik uppdaterad</strong><br>${nhlTime(active?nhlUpdated:null)}</p>
+    <p class="note"><strong>Matchschema hämtat</strong><br>${nhlTime(schedule?.scheduleCheckedAt??schedule?.updated)}</p>
+    <p class="note"><strong>Spelstatus kontrollerad</strong><br>${nhlTime(lastCheck)}
+    ${!lastCheck&&Number.isFinite(latestReport)?`<br>Senaste inlästa NHL-rapport ${nhlTime(latestReport)}`:''}</p>`;
+}
 function renderLineupAvailability(games){
   const reports=new Map();
   for(const game of games){
@@ -794,14 +814,15 @@ function renderLineupAvailability(games){
     reports.set(game.id,report);
   }
   if(!games.length)return reports;
+  const coverage=`<p class="note"><strong>NHL-rapporter för kommande matcher</strong> · ${reports.size} av ${games.length}</p>`;
   if(!reports.size){
-    $('lineupAvailability').innerHTML='<p class="note">Ingen NHL-rapport om spelstatus finns inläst för omgångens kommande matcher.</p>';
+    $('lineupAvailability').innerHTML=coverage;
     return reports;
   }
   const summary=[...reports.values()].flatMap(report=>Object.values(report.players));
   const out=summary.filter(status=>status.state==='out').length;
   const uncertain=summary.filter(status=>status.state==='uncertain').length;
-  $('lineupAvailability').innerHTML=`<details class="note"><summary>Spelstatus · ${reports.size} av ${games.length} matcher med NHL-rapport · ${out} bekräftat borta · ${uncertain} osäkra</summary>
+  $('lineupAvailability').innerHTML=coverage+`<details class="note"><summary>Spelstatus · ${out} bekräftat borta · ${uncertain} osäkra</summary>
     ${games.filter(game=>reports.has(game.id)).map(game=>{
       const report=reports.get(game.id);
       const updated=Date.parse(report.updated);

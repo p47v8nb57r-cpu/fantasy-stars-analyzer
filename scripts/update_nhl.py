@@ -496,6 +496,7 @@ def matchup_preview(match, game):
 
 def get_lineup_data(season, standings, players=()):
     schedule = fetch_json(f"{WEB_BASE}/schedule/now")
+    schedule_checked_at = datetime.now(timezone.utc).isoformat()
     days = schedule.get("gameWeek")
     if not isinstance(days, list):
         raise ValueError("NHL schedule has no gameWeek")
@@ -548,9 +549,11 @@ def get_lineup_data(season, standings, players=()):
             total_goals += allowed
 
     availability, recent_injuries = {}, {}
+    availability_checked_at = None
     if players:
         try:
             availability, recent_injuries = forecast_availability(previews.values(), players, HEADERS)
+            availability_checked_at = datetime.now(timezone.utc).isoformat()
         except (ValueError, TypeError) as exc:
             print(f"::warning::NHL availability reports could not be read: {exc}", flush=True)
     print(f"NHL availability: {len(availability)} match previews", flush=True)
@@ -558,6 +561,8 @@ def get_lineup_data(season, standings, players=()):
         "updated": datetime.now(timezone.utc).isoformat(),
         "games": games,
         "scoutGames": scout_games,
+        "scheduleCheckedAt": schedule_checked_at,
+        "availabilityCheckedAt": availability_checked_at,
         "availability": availability,
         "recentInjuries": recent_injuries,
         "goalsAgainstPerGame": defense,

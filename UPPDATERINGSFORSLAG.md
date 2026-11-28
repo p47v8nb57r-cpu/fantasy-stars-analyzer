@@ -49,7 +49,7 @@ Förslagen prioriterar trygg hantering av kortsamlingen på iPhone och bättre s
 6. [ ] **Sortera Scout efter kommande matchprogram.** Visa antalet kommande matcher och hur motståndarna rankas defensivt. Behåll form som ett eget mått.
 7. [ ] **Jämför lagkort sida vid sida.** Visa upp till tre lagkort med nästa motståndare och prognosens delar, till exempel räddningar, insläppta mål och vinstchans.
 8. [ ] **Följ dina spelares faktiska FPTS efter omgången.** Visa vilka kort i samlingen som gav högst utfall och jämför det sparade huvudlagets utfall med reservförslagets.
-9. [ ] **Visa när uppgifterna senast kontrollerades.** Ge schema, statistik och spelstatus egna tidsstämplar under **Mer**. Visa i Lagbygge hur många matcher i omgången som har en inläst NHL-rapport.
+9. [x] **Visa när uppgifterna senast kontrollerades.** Ge schema, statistik och spelstatus egna tidsstämplar under **Mer**. Visa i Lagbygge hur många matcher i omgången som har en inläst NHL-rapport. Infört i **4.3.8**.
 10. [ ] **Matchnotiser på iPhone.** När arbetet med pushnotiser återupptas, låt användaren välja att få ett besked om en spelare i det sparade huvudlaget blir osäker eller bekräftat borta nära nedsläpp.
 
-Nästa föreslagna ordning är **9 → 6**.
+Nästa föreslagna punkt är **6**.
