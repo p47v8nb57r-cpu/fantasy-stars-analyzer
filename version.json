@@ -1,6 +1,10 @@
 {
-  "version": "4.4.5",
+  "version": "4.4.6",
   "releases": [
+    {
+      "version": "4.4.6",
+      "summary": "Omgångsplaneraren väljer nu bästa tillgängliga uppställning separat för varje omgång. Du kan låsa val per omgång."
+    },
     {
       "version": "4.4.5",
       "summary": "Omgångsplaneraren i Lagbygge jämför högsta prognos i nästa omgång med högsta totalen över tre omgångar. Använd dina ägda spelarkort och lås val mellan förslagen."
