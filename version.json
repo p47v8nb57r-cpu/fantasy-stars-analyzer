@@ -1,6 +1,10 @@
 {
-  "version": "4.5.2",
+  "version": "4.5.3",
   "releases": [
+    {
+      "version": "4.5.3",
+      "summary": "Lagbygge sparar en prognos för huvudlaget när appen är öppen under sista timmen före nedsläpp och visar den bredvid sparad prognos och utfall."
+    },
     {
       "version": "4.5.2",
       "summary": "Faktiskt FPTS-utfall i Mina kort följer automatiskt den senaste kompletta omgången. Matchutfall hämtas oftare."
