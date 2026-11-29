@@ -1,6 +1,10 @@
 {
-  "version": "4.5.3",
+  "version": "4.5.4",
   "releases": [
+    {
+      "version": "4.5.4",
+      "summary": "Appen heter FSA när den läggs till på iPhones hemskärm."
+    },
     {
       "version": "4.5.3",
       "summary": "Lagbygge sparar en prognos för huvudlaget när appen är öppen under sista timmen före nedsläpp och visar den bredvid sparad prognos och utfall."
