@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-title" content="FSA 4.4.4"><title>Fantasy Stars Analyzer 4.4.4</title>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-title" content="FSA 4.4.5"><title>Fantasy Stars Analyzer 4.4.5</title>
 <style>
 :root{font-family:system-ui,-apple-system,sans-serif;color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0c1020;color:#eef0ff}header{padding:24px 17px;background:linear-gradient(120deg,#182345,#43206b)}h1{margin:0;font-size:1.7rem}.wrap{max-width:900px;margin:auto;padding:14px 14px 110px}.panel{background:#171e34;border:1px solid #354060;border-radius:17px;padding:16px;margin-bottom:15px}h2{font-size:1.16rem;margin:0 0 12px}h3{font-size:1rem;margin:15px 0 8px}button,input,select{font:inherit}button{border:0;border-radius:10px;background:#354066;color:#fff;padding:10px 13px;cursor:pointer}button.primary,.active{background:#9d2dd0}button.danger{background:#713046}button:disabled{opacity:.55}input,select{width:100%;min-width:0;background:#10172a;border:1px solid #475475;color:white;border-radius:9px;padding:11px}input:read-only{background:#202944;color:#c6d9ef}label{display:block;color:#c6c9df;font-size:.9rem;margin:8px 0 5px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.full{grid-column:1/-1}.tabs,.actions{display:flex;gap:7px;flex-wrap:wrap}.tabs{margin:12px 0}.note,.muted{color:#b9bfd8;font-size:.87rem;line-height:1.5}.status{margin:12px 0;color:#b8f0d1}.error{color:#ffb1b1}.player{border-top:1px solid #36405d;padding:13px 0;display:flex;justify-content:space-between;gap:12px}.player:first-child{border-top:0}.player strong{font-size:1rem}.score{font-size:1.4rem;font-weight:750;color:#a6f5c6;text-align:right;white-space:nowrap}.score small{display:block;font-size:.7rem;font-weight:400;color:#b9bfd8}.actions{justify-content:flex-end;margin-top:7px}.actions button{padding:7px 9px;font-size:.8rem}.check{display:flex;align-items:center;gap:8px}.check input{width:auto}.check label{margin:0}.pill{display:inline-block;background:#293553;border-radius:6px;padding:2px 6px;font-size:.75rem;margin-left:5px}.hide{display:none}.foot{padding:8px 0 20px}.rank{min-width:31px;font-size:1.05rem;font-weight:800;color:#e7c2ff}.top-player{align-items:center}.top-player .details{flex:1;min-width:0}.top-player .score{min-width:75px}.top-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.app-view{display:none}.app-view.current{display:block}.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:20;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;background:#12192d;border-top:1px solid #455171;padding:8px max(5px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left));box-shadow:0 -6px 22px #0005}.bottom-nav button{min-width:0;padding:9px 1px 7px;background:transparent;color:#b9bfd8;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:10px;font-size:.63rem;line-height:1.15}.bottom-nav button .nav-icon{font-size:1.3rem;line-height:1.2}.bottom-nav button.selected{background:#51246f;color:white}.form-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:15px 0}.metric{background:#222c49;border-radius:12px;padding:12px 7px;text-align:center}.metric strong{display:block;font-size:1.35rem;color:#a6f5c6}.metric small{display:block;font-size:.72rem;color:#c1c6df;margin-top:5px}.chart-wrap{background:#10172a;border:1px solid #354060;border-radius:13px;padding:12px 8px;margin:14px 0}.chart-wrap svg{width:100%;height:auto;display:block}.game-row{display:grid;grid-template-columns:75px 1fr 65px;gap:8px;align-items:center;border-top:1px solid #36405d;padding:12px 0}.game-row strong{color:#a6f5c6;text-align:right}.form-up{color:#a6f5c6}.form-down{color:#ffb1b1}.form-neutral{color:#c1c6df}.form-player{background:#222c49;border-radius:12px;padding:14px;margin-top:12px}.card-item{background:#202944;border:1px solid #3c4868;border-radius:13px;padding:13px;margin:10px 0}.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.card-head strong{font-size:1.05rem}.card-meta{margin-top:5px;color:#bdc7df;font-size:.84rem}.card-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}.card-stat{background:#111a30;border-radius:9px;padding:9px}.card-stat strong{display:block;color:#a6f5c6;font-size:1.1rem}.card-stat small{font-size:.72rem;color:#b9bfd8}.card-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.card-actions button{font-size:.8rem;padding:8px 10px}.card-count{font-size:1.7rem;font-weight:800;color:#a6f5c6}.section-line{border-top:1px solid #36405d;margin:19px 0}.team-pill{display:inline-block;background:#253e57;color:#b7e2ff;border:1px solid #42617c;border-radius:6px;padding:2px 7px;font-size:.76rem;font-weight:700}.team-note{font-size:.76rem;color:#a6f5c6;margin-top:4px}.position-note{color:#e7c2ff;font-size:.76rem;margin-top:4px}.position-editor{background:#222c49;border:1px solid #465378;border-radius:12px;padding:13px;margin:12px 0}.position-editor .actions{justify-content:flex-start}.position-editor button{font-size:.83rem}.inline-position{margin-top:5px}.inline-position button{padding:4px 7px;font-size:.74rem;background:#47315f}@media(max-width:480px){.grid{grid-template-columns:1fr}.score{font-size:1.2rem}.top-player{gap:8px}.rank{min-width:25px}.form-summary{gap:5px}.metric{padding:10px 4px}.metric strong{font-size:1.12rem}}@media(min-width:900px){.bottom-nav{max-width:900px;left:50%;transform:translateX(-50%);border-left:1px solid #455171;border-right:1px solid #455171;border-radius:14px 14px 0 0}}
 .player-availability{display:block;margin-top:4px;font-size:.82rem;font-weight:700;overflow-wrap:anywhere;color:#ffdc91}
@@ -72,6 +72,17 @@
 <p id="lineupStatus" class="note" role="status"></p>
 <div class="actions" id="lineupActions" hidden><button type="button" id="lineupSave" class="primary">Spara laget</button><button type="button" id="lineupSaveReserve" hidden>Spara som reservförslag</button><button type="button" id="lineupNew">Nytt förslag</button><button type="button" id="lineupRestore" hidden>Visa sparat lag</button></div>
 <p id="lineupMessage" class="note" role="status"></p>
+<details id="roundPlanner" class="form-player">
+  <summary>Omgångsplaneraren</summary>
+  <p class="note">Varje förslag använder samma uppställning i upp till tre omgångar. Välj om laget ska ge högst prognos i nästa omgång eller över alla tre. Platser utan en tillgänglig match ger 0 FPTS i den omgången. Utespelarna hämtas från dina ägda kort och använder träningsnivån ovan.</p>
+  <label for="roundPlannerMode">Mål för förslaget</label>
+  <select id="roundPlannerMode">
+    <option value="next">Maxa nästa omgång</option>
+    <option value="total">Maxa totalen över tre omgångar</option>
+  </select>
+  <p id="roundPlannerStatus" class="note" role="status"></p>
+  <div id="roundPlannerResults"></div>
+</details>
 <section id="savedLineupResults" class="form-player" aria-labelledby="savedOutcomeTitle" hidden>
   <h3 id="savedOutcomeTitle">Utfall för sparat lag</h3><div id="savedLineupOutcome"></div>
 </section>
@@ -126,6 +137,10 @@
 </dialog>
 <script id="appReleases" type="application/json">
 [
+  {
+    "version": "4.4.5",
+    "summary": "Omgångsplaneraren i Lagbygge jämför högsta prognos i nästa omgång med högsta totalen över tre omgångar. Använd dina ägda spelarkort och lås val mellan förslagen."
+  },
   {
     "version": "4.4.4",
     "summary": "Lagkort får nu 5 FPTS per vinst. Colorado–San Jose den 28 november 2026 räknas till 20 FPTS."
@@ -615,7 +630,7 @@ function teamLineupCandidates(matchups){
   }
   return ranked.sort((a,b)=>b.score-a.score||a.team.name.localeCompare(b.team.name,'sv'));
 }
-function renderLineupTeam(pick,entry,saved,alternatives,started,locked){
+function renderLineupTeam(pick,entry,saved,alternatives,started,locked,showLock=true){
   const {code,name}=entry??{};
   const score=pick?.score;
   const changed=Number.isFinite(saved?.score)&&saved.code===code&&Number.isFinite(score)&&fmt(saved.score)!==fmt(score);
@@ -624,7 +639,7 @@ function renderLineupTeam(pick,entry,saved,alternatives,started,locked){
       <div class="muted">Prognos: ${fmt(pick.projection.saves)} räddningar · ${fmt(pick.projection.against)} insläppta mål · ${fmt(pick.projection.win*100)} % vinstchans</div>`
       :`<div class="muted">${code?(started.has(code)?'Matchen har startat eller starttiden har passerat':'Ingen verifierad kommande match för det sparade lagkortet'):'Lagkortsunderlag saknas för omgången'}</div>`}
     ${changed?`<div class="muted">Ändrad lagkortsprognos: ${fmt(saved.score)} → ${fmt(score)} FPTS</div>`:''}
-    ${entry?lineupLockButton('team',locked,name):''}
+    ${entry&&showLock?lineupLockButton('team',locked,name):''}
     ${!locked&&alternatives.length?`<details><summary>Ersättare (${alternatives.length})</summary><div class="actions">${alternatives.map(row=>
       `<button type="button" data-lineup-team="${esc(row.team.code)}">${esc(row.team.name)} · ${fmt(row.score)} FPTS</button>`).join('')}</div></details>`:''}</div>
     ${pick?`<div class="score">${fmt(score)}<small>Prognos FPTS</small></div>`:''}</div>`;
@@ -986,6 +1001,22 @@ function renderLineupReplacementComparison(rows,index){
     <div data-lineup-compare-results aria-live="polite">${lineupComparisonTable(rows.slice(0,2))}</div>
   </details>`;
 }
+function ownedLineupIds(){
+  return new Set(cards.filter(card=>card?.owned&&!card.sample)
+    .map(card=>findNhl(card)?.id).filter(id=>id!=null).map(String));
+}
+function rankLineupPlayers(matchups,reports,weights,ownedIds){
+  const ranked=[];
+  for(const player of nhl){
+    const game=matchups.get(player.team);
+    if(!game||player.id==null||player.games<=0||(ownedIds&&!ownedIds.has(String(player.id))))continue;
+    const evidence=playerAvailabilityForMatch(player,reports.get(game.gameId));
+    if(availabilityExcludesPlayer(evidence)||(longMatchAbsence(player)&&!evidence?.projected))continue;
+    const position=positionChoiceFor(player);
+    if(position.pos)ranked.push({player,availability:evidence?.status,...position,...game,...lineupScore(player,game.opponent,weights,lineupData)});
+  }
+  return ranked.sort((a,b)=>b.score-a.score||a.player.name.localeCompare(b.player.name,'sv'));
+}
 function renderLineup(){
   const select=$('lineupDate'),status=$('lineupStatus'),results=$('lineupResults');
   const season=$('season').value,previous=select.value,now=Date.now();
@@ -1004,6 +1035,7 @@ function renderLineup(){
   $('lineupAvailability').innerHTML='';
   results.innerHTML='';
   if(!dates.length){
+    renderRoundPlanner(now);
     renderLineupReminder(now);
     activeLineup=null;
     renderSavedLineupResults();
@@ -1016,13 +1048,13 @@ function renderLineup(){
   const key=season+':'+select.value,saved=savedLineups[key];
   const ownedOnly=$('lineupPool').value==='owned';
   const draftKey=ownedOnly?ownedLineupDraftKey(key):key;
-  const ownedIds=ownedOnly?new Set(cards.filter(card=>card?.owned&&!card.sample)
-    .map(card=>findNhl(card)?.id).filter(id=>id!=null).map(String)):null;
+  const ownedIds=ownedOnly?ownedLineupIds():null;
   const draftLocks=getLineupLocks(draftKey,saved);
   const locks=ownedOnly?{...draftLocks,slots:new Map([...draftLocks.slots].filter(([,entry])=>ownedIds.has(String(entry.id))))}:draftLocks;
   const levelSelect=$('lineupLevel');
   if(activeLineup?.key!==key&&saved&&!lineupDrafts.has(draftKey))levelSelect.value=saved.level;
   const level=levelWeights[levelSelect.value]?levelSelect.value:'gold';
+  renderRoundPlanner(now);
   const round=games.filter(game=>game.date===select.value);
   renderRoundSchedule(round,now);
   const upcoming=round.filter(game=>!gameProgress(game,now));
@@ -1034,17 +1066,7 @@ function renderLineup(){
   const teamPick=rankedTeams.find(row=>row.team.code===selectedTeam);
   const teamEntry=teamPick?{code:teamPick.team.code,name:teamPick.team.name,score:teamPick.score,gameId:teamPick.gameId??(saved?.team?.code===teamPick.team.code?saved.team.gameId:null)??null}:
     locks.team??(saved?.team&&saved.team.code===selectedTeam?saved.team:null);
-  const ranked=[];
-  for(const player of nhl){
-    const game=matchups.get(player.team);
-    if(!game||player.id==null||player.games<=0||(ownedOnly&&!ownedIds.has(String(player.id))))continue;
-    const evidence=playerAvailabilityForMatch(player,reports.get(game.gameId));
-    const availability=evidence?.status;
-    if(availabilityExcludesPlayer(evidence)||(longMatchAbsence(player)&&!evidence?.projected))continue;
-    const position=positionChoiceFor(player);
-    if(position.pos)ranked.push({player,availability,...position,...game,...lineupScore(player,game.opponent,levelWeights[level],lineupData)});
-  }
-  ranked.sort((a,b)=>b.score-a.score||a.player.name.localeCompare(b.player.name,'sv'));
+  const ranked=rankLineupPlayers(matchups,reports,levelWeights[level],ownedIds);
   const previousSlots=lineupDrafts.get(draftKey)||saved?.slots;
   const ownedSlots=new Map(locks.slots);
   if(ownedOnly&&previousSlots){
@@ -1382,6 +1404,104 @@ function extendedLineupGames(){
     unique.set(game.id??[game.start,game.home,game.away].join(':'),game);
   }
   return lineupGames({games:[...unique.values()]});
+}
+function plannerRounds(games,now){
+  const rounds=new Map();
+  for(const game of games){
+    if(gameProgress(game,now))continue;
+    if(!rounds.has(game.date)){
+      if(rounds.size===3)break;
+      rounds.set(game.date,[]);
+    }
+    rounds.get(game.date).push(game);
+  }
+  return rounds;
+}
+function plannerRanking(rounds,mode){
+  const ranked=new Map();
+  for(const round of mode==='next'?rounds.slice(0,1):rounds){
+    for(const [id,row] of round){
+      const previous=ranked.get(id)?.score??0;
+      ranked.set(id,{...row,score:previous+row.score});
+    }
+  }
+  return [...ranked.values()].sort((a,b)=>b.score-a.score);
+}
+function makeRoundPlan(rounds,mode,locks){
+  const entries=pickLineup(plannerRanking(rounds.map(round=>round.players),mode),locks.slots);
+  const team=locks.team??plannerRanking(rounds.map(round=>round.teams),mode)[0]?.team;
+  const scores=rounds.map(round=>entries.reduce((sum,entry)=>sum+(round.players.get(entry?.id)?.score??0),round.teams.get(team?.code)?.score??0));
+  return {entries,team,scores,total:scores.reduce((sum,score)=>sum+score,0)};
+}
+const roundPlannerLocks={slots:new Map(),team:null};
+let activeRoundPlan=null;
+function renderRoundPlanner(now=Date.now()){
+  if(!$('roundPlanner').open)return;
+  activeRoundPlan=null;
+  const status=$('roundPlannerStatus'),results=$('roundPlannerResults');
+  const ownedIds=ownedLineupIds();
+  const groups=plannerRounds(extendedLineupGames(),now);
+  if(!ownedIds.size||!groups.size){
+    status.textContent=groups.size?'Lägg till ägda spelarkort i Mina kort för att få ett förslag.':'Inga kommande omgångar finns i NHL-schemat.';
+    results.innerHTML='';
+    return;
+  }
+  const weights=levelWeights[$('lineupLevel').value]??levelWeights.gold;
+  const rounds=[...groups].map(([date,games])=>{
+    const matchups=makeMatchups(games);
+    const reports=new Map(games.map(game=>[game.id,lineupGameReport(game.id)]));
+    const players=rankLineupPlayers(matchups,reports,weights,ownedIds);
+    return {date,matchups,reports,players:new Map(players.map(row=>[String(row.player.id),row])),
+      teams:new Map(teamLineupCandidates(matchups).map(row=>[row.team.code,row]))};
+  });
+  for(const [index,entry] of roundPlannerLocks.slots){
+    const player=byId(entry.id);
+    if(!ownedIds.has(entry.id)||!fitsSlot({pos:player?positionChoiceFor(player).pos:''},lineupSlots[index]))roundPlannerLocks.slots.delete(index);
+  }
+  const next=makeRoundPlan(rounds,'next',roundPlannerLocks);
+  const total=makeRoundPlan(rounds,'total',roundPlannerLocks);
+  const plan=$('roundPlannerMode').value==='total'?total:next;
+  activeRoundPlan=plan;
+  status.textContent=groups.size===3?'':`Schemat innehåller ${groups.size} av 3 kommande omgångar.`;
+  const lock=(slot,locked,name)=>`<button type="button" data-planner-lock="${slot}" aria-pressed="${Boolean(locked)}" aria-label="${locked?'Lås upp':'Lås'} ${esc(name)}">${locked?'Lås upp':'Lås'}</button>`;
+  const summary=(label,option)=>`<p class="note"><strong>${label}</strong> · Nästa ${fmt(option.scores[0])} FPTS · Totalt ${fmt(option.total)} FPTS</p>`;
+  results.innerHTML=summary('Maxa nästa omgång',next)+summary('Maxa totalen över tre omgångar',total)+
+    `<h3>Vald uppställning</h3><p class="note">Låsta val behålls när du byter mål. Låsen gäller medan appen är öppen.</p>`+
+    plan.entries.map((entry,index)=>{
+      const slot=lineupSlots[index];
+      if(!entry)return `<p class="note">${slot} · Inget tillgängligt ägt kort</p>`;
+      const player=byId(entry.id);
+      const match=rounds[0].matchups.get(player?.team);
+      const evidence=playerAvailabilityForMatch(player,rounds[0].reports.get(match?.gameId));
+      return `<div class="player"><div><strong>${slot} · ${esc(entry.name)}</strong>${playerAvailabilityBadge(player,evidence)}</div>
+        ${lock(index,roundPlannerLocks.slots.has(index),entry.name)}</div>`;
+    }).join('')+(plan.team?`<div class="player"><strong>Lagkort · ${esc(plan.team.name)}</strong>${lock('team',roundPlannerLocks.team,plan.team.name)}</div>`:
+      '<p class="note">Lagkortsunderlag saknas.</p>')+
+    rounds.map((round,index)=>`<details class="form-player"><summary>${esc(round.date)} · ${fmt(plan.scores[index])} FPTS</summary>
+      ${plan.entries.map((entry,slot)=>{
+        if(!entry)return '';
+        const player=byId(entry.id),pick=round.players.get(entry.id),match=round.matchups.get(player?.team);
+        const evidence=playerAvailabilityForMatch(player,round.reports.get(match?.gameId));
+        const matchLabel=match?`${esc(player.team)} mot ${esc(match.opponent)} · ${esc(lineupClock.format(new Date(match.start)))}`:'Ingen kommande match';
+        return `<div class="player"><div><strong>${lineupSlots[slot]} · ${esc(entry.name)}</strong>
+          <div class="muted">${matchLabel}${match&&!pick?' · Utanför prognosen':''}</div>${playerAvailabilityBadge(player,evidence)}</div>
+          <div class="score">${fmt(pick?.score??0)}<small>FPTS</small></div></div>`;
+      }).join('')}
+      ${plan.team?renderLineupTeam(round.teams.get(plan.team.code),plan.team,null,[],new Map(),false,false):''}
+    </details>`).join('');
+}
+function toggleRoundPlannerLock(event){
+  const button=event.target.closest('[data-planner-lock]');
+  if(!button||!activeRoundPlan)return;
+  const slot=button.dataset.plannerLock;
+  if(slot==='team')roundPlannerLocks.team=roundPlannerLocks.team?null:activeRoundPlan.team;
+  else{
+    const index=Number(slot);
+    if(roundPlannerLocks.slots.has(index))roundPlannerLocks.slots.delete(index);
+    else roundPlannerLocks.slots.set(index,activeRoundPlan.entries[index]);
+  }
+  renderRoundPlanner();
+  $('roundPlannerResults').querySelector(`[data-planner-lock="${slot}"]`)?.focus();
 }
 function scoutMatches(){
   const now=Date.now(),byTeam=new Map();
@@ -1814,6 +1934,9 @@ for(const id of ['lineupDate','lineupLevel','lineupPool']){
   $(id).addEventListener('change',()=>{$('lineupMessage').textContent='';renderLineup();});
 }
 $('lineupHistorySort').addEventListener('change',renderLineupHistory);
+$('roundPlanner').addEventListener('toggle',()=>renderRoundPlanner());
+$('roundPlannerMode').addEventListener('change',()=>renderRoundPlanner());
+$('roundPlannerResults').addEventListener('click',toggleRoundPlannerLock);
 $('lineupHistory').addEventListener('toggle',()=>{if($('lineupHistory').open)loadLineupResults();});
 $('lineupSave').addEventListener('click',()=>saveLineup());
 $('lineupSaveReserve').addEventListener('click',()=>saveLineup(true));

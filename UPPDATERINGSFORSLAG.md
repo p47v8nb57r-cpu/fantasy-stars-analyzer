@@ -41,7 +41,7 @@ Förslagen prioriterar trygg hantering av kortsamlingen på iPhone och bättre s
 
 ## Övriga uppdateringsförslag
 
-1. [ ] **Omgångsplaneraren (kandidat för 5.0).** Föreslå uppställningar för tre kommande omgångar utifrån ägda kort, Fantasy Stars-positioner, motstånd, form och spelstatus. Låt användaren låsa val och jämföra **Maxa nästa omgång** med **Maxa totalen över tre omgångar**. Be om uttryckligt godkännande före ett släpp som 5.0.0.
+1. [x] **Omgångsplaneraren.** Jämför två sätt att välja en uppställning för upp till tre kommande omgångar utifrån ägda spelarkort, Fantasy Stars-positioner, motstånd, form och spelstatus. Lås val och jämför **Maxa nästa omgång** med **Maxa totalen över tre omgångar**. Infört i **4.4.5**.
 2. [x] **Samla ändrad spelstatus i Scout.** Lägg till **Statusändringar** med filter för ägda och bevakade spelare. Visa beskedets publiceringstid och om det gäller skada, osäker spelstatus eller möjlig comeback. Infört i **4.3.0**.
 3. [x] **Ge form mindre vikt efter comeback.** Väg in säsongssnittet mer efter längre frånvaro och visa hur många matcher spelaren har spelat sedan återkomsten. Infört i **4.3.6**.
 4. [x] **Jämför två spelare för samma lagplats.** Öppna jämförelsen från **Ersättare** i Lagbygge och visa prognos, motstånd, spelstatus och matchstart. Infört i **4.3.2**.
@@ -51,5 +51,3 @@ Förslagen prioriterar trygg hantering av kortsamlingen på iPhone och bättre s
 8. [x] **Följ dina spelares faktiska FPTS efter omgången.** Visa vilka kort i samlingen som gav högst utfall och jämför det sparade huvudlagets utfall med reservförslagets. Infört i **4.4.2**.
 9. [x] **Visa när uppgifterna senast kontrollerades.** Ge schema, statistik och spelstatus egna tidsstämplar under **Mer**. Visa i Lagbygge hur många matcher i omgången som har en inläst NHL-rapport. Infört i **4.3.8**.
 10. [ ] **Matchnotiser på iPhone.** När arbetet med pushnotiser återupptas, låt användaren välja att få ett besked om en spelare i det sparade huvudlaget blir osäker eller bekräftat borta nära nedsläpp.
-
-Nästa föreslagna punkt är **1**, Omgångsplaneraren.

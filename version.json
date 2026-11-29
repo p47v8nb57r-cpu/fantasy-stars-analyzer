@@ -1,6 +1,10 @@
 {
-  "version": "4.4.4",
+  "version": "4.4.5",
   "releases": [
+    {
+      "version": "4.4.5",
+      "summary": "Omgångsplaneraren i Lagbygge jämför högsta prognos i nästa omgång med högsta totalen över tre omgångar. Använd dina ägda spelarkort och lås val mellan förslagen."
+    },
     {
       "version": "4.4.4",
       "summary": "Lagkort får nu 5 FPTS per vinst. Colorado–San Jose den 28 november 2026 räknas till 20 FPTS."
