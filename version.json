@@ -1,6 +1,10 @@
 {
-  "version": "4.5.1",
+  "version": "4.5.2",
   "releases": [
+    {
+      "version": "4.5.2",
+      "summary": "Faktiskt FPTS-utfall i Mina kort följer automatiskt den senaste kompletta omgången. Matchutfall hämtas oftare."
+    },
     {
       "version": "4.5.1",
       "summary": "Omgångsplaneraren väljer bästa saknade kort för varje omgång. Förslaget kräver att spelaren finns i NHL:s preliminära uppställning för den matchen."

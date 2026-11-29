@@ -13,6 +13,7 @@ on:
       - .github/workflows/update-nhl.yml
   schedule:
     - cron: '15 7,19 * * *'
+    - cron: '35 0-12/2,16-22/2 * * *'
 
 permissions:
   contents: write
@@ -35,9 +36,17 @@ jobs:
           python-version: '3.12'
 
       - name: Hamta NHL-statistik
-        run: python scripts/update_nhl.py
+        env:
+          RESULTS_ONLY: ${{ github.event.schedule == '35 0-12/2,16-22/2 * * *' }}
+        run: |
+          if [ "$RESULTS_ONLY" = true ]; then
+            python scripts/update_nhl.py --results-only
+          else
+            python scripts/update_nhl.py
+          fi
 
       - name: Uppdatera spelarporträtt
+        if: github.event.schedule != '35 0-12/2,16-22/2 * * *'
         continue-on-error: true
         run: python scripts/update_portraits.py
 

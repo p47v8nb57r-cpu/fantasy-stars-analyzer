@@ -2,6 +2,7 @@
 #!/usr/bin/env python3
 """Fetch NHL stats, last-five-game form and current teams."""
 
+import argparse
 import json
 import pathlib
 import time
@@ -684,6 +685,9 @@ def write_round_results(season, games):
         for game_id, entry in pool.map(lambda item: complete_game(*item), games.items()):
             if entry is not None:
                 results[game_id] = entry
+    if results == old and path.exists():
+        print("Round results unchanged", flush=True)
+        return
     output = {"season": season, "updated": datetime.now(timezone.utc).isoformat(), "games": results}
     temp = path.with_suffix(".tmp")
     temp.write_text(json.dumps(output, separators=(",", ":")), encoding="utf-8")
@@ -891,5 +895,11 @@ def normalize(season):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--results-only", action="store_true", help="Refresh completed match outcomes only")
+    args = parser.parse_args()
     for season_id in SEASONS:
-        normalize(season_id)
+        if args.results_only:
+            refresh_team_cards(season_id)
+        else:
+            normalize(season_id)
