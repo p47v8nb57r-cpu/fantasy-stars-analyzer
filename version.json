@@ -1,6 +1,10 @@
 {
-  "version": "4.4.6",
+  "version": "4.4.7",
   "releases": [
+    {
+      "version": "4.4.7",
+      "summary": "Öppna en uppställning från Omgångsplaneraren som utkast i Lagbygge. Justera valen och spara som huvudlag eller reservförslag."
+    },
     {
       "version": "4.4.6",
       "summary": "Omgångsplaneraren väljer nu bästa tillgängliga uppställning separat för varje omgång. Du kan låsa val per omgång."
