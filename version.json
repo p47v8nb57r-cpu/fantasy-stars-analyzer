@@ -1,6 +1,10 @@
 {
-  "version": "4.4.3",
+  "version": "4.4.4",
   "releases": [
+    {
+      "version": "4.4.4",
+      "summary": "Lagkort får nu 5 FPTS per vinst. Colorado–San Jose den 28 november 2026 räknas till 20 FPTS."
+    },
     {
       "version": "4.4.3",
       "summary": "Jämför upp till tre lagkort under Top 50. Se nästa motståndare, FPTS-prognos, vinstchans, räddningar och insläppta mål sida vid sida."
