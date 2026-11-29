@@ -160,7 +160,7 @@ def forecast_availability(games, players, headers):
     now = datetime.now(timezone.utc)
     upcoming = [g for g in games if g["state"] in ("FUT", "PRE") and g.get("id") and
                 datetime.fromisoformat(g["start"].replace("Z", "+00:00")) > now]
-    dates = set(sorted({g["date"] for g in upcoming})[:2])
+    dates = set(sorted({g["date"] for g in upcoming})[:3])
 
     cutoff = (now.date() - timedelta(days=6)).isoformat()
     completed = sorted((g for g in games if g["state"] in ("FINAL", "OFF") and
