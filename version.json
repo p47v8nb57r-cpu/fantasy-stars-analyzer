@@ -1,6 +1,10 @@
 {
-  "version": "4.4.8",
+  "version": "4.4.9",
   "releases": [
+    {
+      "version": "4.4.9",
+      "summary": "Lagbygge visar försiktig, normal och stark FPTS-prognos när spelaren har minst tre kompletta formmatcher."
+    },
     {
       "version": "4.4.8",
       "summary": "Lagbygge visar ändrade matchtider, ny spelstatus och skillnaden i prognos sedan huvudlaget sparades."
