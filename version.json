@@ -1,6 +1,10 @@
 {
-  "version": "4.5.0",
+  "version": "4.5.1",
   "releases": [
+    {
+      "version": "4.5.1",
+      "summary": "Omgångsplaneraren väljer bästa saknade kort för varje omgång. Förslaget kräver att spelaren finns i NHL:s preliminära uppställning för den matchen."
+    },
     {
       "version": "4.5.0",
       "summary": "Omgångsplaneraren hittar det saknade spelarkort som höjer din prognos mest över de kommande omgångarna och visar vem kortet skulle ersätta."
