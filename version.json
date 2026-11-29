@@ -1,6 +1,10 @@
 {
-  "version": "4.4.7",
+  "version": "4.4.8",
   "releases": [
+    {
+      "version": "4.4.8",
+      "summary": "Lagbygge visar ändrade matchtider, ny spelstatus och skillnaden i prognos sedan huvudlaget sparades."
+    },
     {
       "version": "4.4.7",
       "summary": "Öppna en uppställning från Omgångsplaneraren som utkast i Lagbygge. Justera valen och spara som huvudlag eller reservförslag."
