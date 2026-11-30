@@ -1,6 +1,10 @@
 {
-  "version": "4.6.1",
+  "version": "4.6.2",
   "releases": [
+    {
+      "version": "4.6.2",
+      "summary": "Omgångar i Lagbygge och Mina kort visar NHL-datum och svenska matchdatum när matchtider finns."
+    },
     {
       "version": "4.6.1",
       "summary": "Top 50 och Scout delar ett NHL-lagfilter som fungerar tillsammans med position, sökning och sortering."

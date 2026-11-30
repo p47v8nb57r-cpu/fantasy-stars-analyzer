@@ -668,7 +668,7 @@ def get_team_cards(season):
     return sorted(team_cards, key=lambda team: team["code"]), outcomes
 
 
-def get_result_skaters(game_id, season, team_codes):
+def get_result_boxscore(game_id, season, team_codes):
     payload = fetch_json(f"{WEB_BASE}/gamecenter/{game_id}/boxscore")
     if (
         str(payload.get("id")) != game_id
@@ -693,7 +693,15 @@ def get_result_skaters(game_id, season, team_codes):
             skaters[pid] = values
     if codes != set(team_codes):
         raise ValueError(f"Team mismatch in game {game_id}")
-    return skaters
+    result = {"skaters": skaters}
+    start = payload.get("startTimeUTC")
+    if isinstance(start, str) and start.endswith("Z"):
+        try:
+            datetime.fromisoformat(start.replace("Z", "+00:00"))
+            result["start"] = start
+        except ValueError:
+            pass
+    return result
 
 
 def write_round_results(season, games):
@@ -703,14 +711,15 @@ def write_round_results(season, games):
     results = dict(old)
 
     def complete_game(game_id, entry):
-        previous = old.get(game_id, {}).get("skaters")
-        if previous and entry["date"] < refresh_since:
-            return game_id, {**entry, "skaters": previous}
+        previous = old.get(game_id, {})
+        saved = {field: previous[field] for field in ("skaters", "start") if field in previous}
+        if saved.get("skaters") and entry["date"] < refresh_since:
+            return game_id, {**entry, **saved}
         try:
-            return game_id, {**entry, "skaters": get_result_skaters(game_id, season, entry["teams"])}
+            return game_id, {**entry, **saved, **get_result_boxscore(game_id, season, entry["teams"])}
         except (KeyError, TypeError, RuntimeError, ValueError) as exc:
             print(f"::warning::Skater outcome unavailable for {game_id}: {exc}", flush=True)
-            return game_id, {**entry, "skaters": previous} if previous else None
+            return game_id, {**entry, **saved} if saved.get("skaters") else None
 
     with ThreadPoolExecutor(max_workers=8) as pool:
         for game_id, entry in pool.map(lambda item: complete_game(*item), games.items()):
