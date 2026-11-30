@@ -461,6 +461,37 @@ def build_form(players, season):
         f"{complete_players}/{len(players)}",
         flush=True,
     )
+    return {
+        pid: [localized(game.get("teamAbbrev")) for game in games]
+        for pid, games in game_logs.items()
+    }
+
+
+def detect_team_changes(players, previous, recent_game_teams, detected_at):
+    """Track changes between confirmed NHL teams, including after a roster absence."""
+    known_teams = {
+        str(row["id"]): row.get("team") or row.get("lastNhlTeam")
+        for row in previous.get("players", [])
+    }
+    changes = list(previous.get("teamChanges", []))
+    for player in players:
+        pid, current = str(player["id"]), player["team"]
+        previous_team = known_teams.get(pid)
+        if not current:
+            if previous_team:
+                player["lastNhlTeam"] = previous_team
+            continue
+        if not previous_team or ("teamChanges" not in previous and previous_team == current):
+            previous_team = next(
+                (team for team in recent_game_teams.get(pid, []) if team and team != current),
+                previous_team,
+            )
+        if previous_team and previous_team != current:
+            changes.append({
+                "id": player["id"], "name": player["name"], "from": previous_team,
+                "to": current, "detectedAt": detected_at,
+            })
+    return changes
 
 
 def scheduled_games(days, season):
@@ -833,7 +864,7 @@ def normalize(season):
         flush=True,
     )
 
-    build_form(
+    recent_game_teams = build_form(
         players,
         season,
     )
@@ -849,6 +880,8 @@ def normalize(season):
     target = (
         OUT / f"nhl-{season}.json"
     )
+    previous = json.loads(target.read_text(encoding="utf-8")) if target.exists() else {}
+    result["teamChanges"] = detect_team_changes(players, previous, recent_game_teams, result["updated"])
 
     for field, fetch in (
         ("lineup", lambda: get_lineup_data(season, standings, players)),
@@ -858,10 +891,8 @@ def normalize(season):
             result[field] = fetch()
         except (ValueError, RuntimeError, KeyError, TypeError) as exc:
             print(f"::warning::Could not refresh {field}: {exc}", flush=True)
-            if target.exists():
-                previous = json.loads(target.read_text(encoding="utf-8"))
-                if field in previous:
-                    result[field] = previous[field]
+            if field in previous:
+                result[field] = previous[field]
 
     results_path = OUT / f"nhl-results-{season}.json"
     if results_path.exists():

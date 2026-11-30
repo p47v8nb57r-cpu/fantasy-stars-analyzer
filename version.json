@@ -1,6 +1,10 @@
 {
-  "version": "4.5.9",
+  "version": "4.6.0",
   "releases": [
+    {
+      "version": "4.6.0",
+      "summary": "Scout visar upptäckta NHL-lagbyten med båda lagens logotyper och filter för ägda och bevakade spelare."
+    },
     {
       "version": "4.5.9",
       "summary": "Spara JSON via iPhones delningsmeny och öppna filen med Verifiera JSON för att kontrollera antal kort och lag."
