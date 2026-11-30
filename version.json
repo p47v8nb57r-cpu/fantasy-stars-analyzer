@@ -1,6 +1,10 @@
 {
-  "version": "4.5.4",
+  "version": "4.5.5",
   "releases": [
+    {
+      "version": "4.5.5",
+      "summary": "Formsortering i Top 50 har kompaktare poängkolumn och visar underlaget vid spelaren, så att raderna blir lättare att läsa på iPhone."
+    },
     {
       "version": "4.5.4",
       "summary": "Appen heter FSA när den läggs till på iPhones hemskärm."
