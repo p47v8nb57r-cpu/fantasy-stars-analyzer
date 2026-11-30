@@ -29,9 +29,20 @@ test('Colorado–San Jose 2026-11-28 matches the 20 FPTS shown in Fantasy Stars'
     [gameId]: { date, teams: { COL: [1, 0, 0, 3, 0, 27], SJS: [0, 0, 0, 5, 0, 22] } },
   };
 
-  assert.equal(savedTeamResult({ code: 'COL', gameId }, date, games).actual, 20);
+  const result = savedTeamResult({ code: 'COL', gameId }, date, games);
+  assert.equal(result.actual, 20);
+  assert.equal(result.breakdown.win.points, 5);
+  assert.equal(result.breakdown.saves.points, 27);
+  assert.equal(result.breakdown.against.points, -12);
+  assert.equal(Object.values(result.breakdown).reduce((sum, row) => sum + row.points, 0), result.actual);
   assert.equal(savedTeamResult({ code: 'COL' }, date, games).actual, 20);
   assert.equal(savedTeamResult({ code: 'SJS', gameId }, date, games).actual, 2);
+});
+
+test('a pending team outcome has no breakdown', () => {
+  const result = savedTeamResult({ code: 'COL', gameId: 2026020425 }, '2026-11-28', {});
+  assert.equal(result.actual, null);
+  assert.equal(result.breakdown, undefined);
 });
 
 // Stats order: win, power-play goals, shorthanded goals, goalie GA, shutout, saves.

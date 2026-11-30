@@ -2,6 +2,21 @@
 
 Förslagen prioriterar trygg hantering av kortsamlingen på iPhone och bättre stöd inför nästa NHL-omgång. Den tidigare åtgärdslistan finns i [ISSUES.md](ISSUES.md).
 
+## Aktuell uppdateringslista
+
+1. [x] **Använd omgångsförslag i Lagbygge.** Öppna ett förslag som utkast och spara det som huvudlag eller reservförslag. Infört i **4.4.7**.
+2. [x] **Visa ändringar sedan laget sparades.** Se flyttade matchstarter, nya spelbesked och ändrade FPTS-prognoser. Infört i **4.4.8**.
+3. [ ] **Matchnotiser på iPhone (uppskjuten).** Skicka en pushnotis om en spelare i det sparade laget blir osäker eller bekräftat borta nära nedsläpp. Samma arbete som punkt 10 under Övriga uppdateringsförslag.
+4. [x] **Visa prognosintervall.** Lagbygge visar försiktig, normal och stark prognos. Infört i **4.4.9**.
+5. [x] **Hitta bästa tillskottet till kortsamlingen.** Rekommendera det saknade kort som höjer prognosen mest för varje omgång, med stöd av NHL:s preliminära uppställning. Klart i **4.5.1**.
+6. [x] **Spara prognosen inför nedsläpp.** Jämför prognosen vid sparning, prognosen inför nedsläpp och det faktiska utfallet. Infört i **4.5.3** och bekräftat på iPhone.
+7. [x] **Visa poängrad för lagkort.** Visa hur vinst, räddningar, insläppta mål, special teams och nolla bidrog till lagkortets FPTS. Infört i **4.5.6**.
+8. [ ] **Ge rekommendationer för Flex.** Visa vem som ger störst tillskott på Flex och hur laget påverkas om spelaren tar sin ordinarie position.
+9. [ ] **Min klubb med synk mellan enheter (5.0-kandidat).** Synka kort, positioner, bevakning och sparade lag mellan iPhone och dator, med återställningshistorik.
+10. [ ] **Truppstrategi med scenarier (5.0-kandidat).** Simulera frånvaro, nya kort och låsta val över flera omgångar. Jämför högsta prognos, stabilast lag och bäst täckning vid frånvaro.
+
+Nästa punkt är **8**, rekommendationer för Flex. Ett släpp som **5.0** kräver ditt godkännande.
+
 ## P1 Skydda kortsamlingen
 
 - [x] **Förhandsgranska och slå ihop säkerhetskopior.** Visa antal kort i appen och i backupfilen före import. Låt användaren välja mellan att slå ihop och att ersätta samlingen. Matcha i första hand på NHL-ID och visa skillnader i kortpoäng eller manuella positioner innan någon uppgift skrivs över. Ett testfall är att importera 27 kort till en installation som redan har sex och kunna behålla de kort som bara finns där.

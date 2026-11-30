@@ -1,6 +1,10 @@
 {
-  "version": "4.5.5",
+  "version": "4.5.6",
   "releases": [
+    {
+      "version": "4.5.6",
+      "summary": "Lagbygge visar en utfällbar poängrad som förklarar det faktiska FPTS-utfallet för sparade lagkort."
+    },
     {
       "version": "4.5.5",
       "summary": "Formsortering i Top 50 har kompaktare poängkolumn och visar underlaget vid spelaren, så att raderna blir lättare att läsa på iPhone."
