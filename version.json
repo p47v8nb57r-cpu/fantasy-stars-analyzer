@@ -1,6 +1,10 @@
 {
-  "version": "4.5.8",
+  "version": "4.5.9",
   "releases": [
+    {
+      "version": "4.5.9",
+      "summary": "Spara JSON via iPhones delningsmeny och öppna filen med Verifiera JSON för att kontrollera antal kort och lag."
+    },
     {
       "version": "4.5.8",
       "summary": "NHL-logotyper visas bredvid lagkoderna i spelarvyer, på lagkort och i matchvyer."
