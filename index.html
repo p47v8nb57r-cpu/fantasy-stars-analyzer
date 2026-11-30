@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-title" content="FSA"><title>Fantasy Stars Analyzer 4.5.6</title>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-title" content="FSA"><title>Fantasy Stars Analyzer 4.5.7</title>
 <style>
 :root{font-family:system-ui,-apple-system,sans-serif;color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0c1020;color:#eef0ff}header{padding:24px 17px;background:linear-gradient(120deg,#182345,#43206b)}h1{margin:0;font-size:1.7rem}.wrap{max-width:900px;margin:auto;padding:14px 14px 110px}.panel{background:#171e34;border:1px solid #354060;border-radius:17px;padding:16px;margin-bottom:15px}h2{font-size:1.16rem;margin:0 0 12px}h3{font-size:1rem;margin:15px 0 8px}button,input,select{font:inherit}button{border:0;border-radius:10px;background:#354066;color:#fff;padding:10px 13px;cursor:pointer}button.primary,.active{background:#9d2dd0}button.danger{background:#713046}button:disabled{opacity:.55}input,select{width:100%;min-width:0;background:#10172a;border:1px solid #475475;color:white;border-radius:9px;padding:11px}input:read-only{background:#202944;color:#c6d9ef}label{display:block;color:#c6c9df;font-size:.9rem;margin:8px 0 5px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.full{grid-column:1/-1}.tabs,.actions{display:flex;gap:7px;flex-wrap:wrap}.tabs{margin:12px 0}.note,.muted{color:#b9bfd8;font-size:.87rem;line-height:1.5}.status{margin:12px 0;color:#b8f0d1}.error{color:#ffb1b1}.player{border-top:1px solid #36405d;padding:13px 0;display:flex;justify-content:space-between;gap:12px}.player:first-child{border-top:0}.player strong{font-size:1rem}.score{font-size:1.4rem;font-weight:750;color:#a6f5c6;text-align:right;white-space:nowrap}.score small{display:block;font-size:.7rem;font-weight:400;color:#b9bfd8}.actions{justify-content:flex-end;margin-top:7px}.actions button{padding:7px 9px;font-size:.8rem}.check{display:flex;align-items:center;gap:8px}.check input{width:auto}.check label{margin:0}.pill{display:inline-block;background:#293553;border-radius:6px;padding:2px 6px;font-size:.75rem;margin-left:5px}.hide{display:none}.foot{padding:8px 0 20px}.rank{min-width:31px;font-size:1.05rem;font-weight:800;color:#e7c2ff}.top-player{align-items:center}.top-player .details{flex:1;min-width:0}.top-player .score{min-width:75px}.top-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.app-view{display:none}.app-view.current{display:block}.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:20;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;background:#12192d;border-top:1px solid #455171;padding:8px max(5px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left));box-shadow:0 -6px 22px #0005}.bottom-nav button{min-width:0;padding:9px 1px 7px;background:transparent;color:#b9bfd8;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:10px;font-size:.63rem;line-height:1.15}.bottom-nav button .nav-icon{font-size:1.3rem;line-height:1.2}.bottom-nav button.selected{background:#51246f;color:white}.form-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:15px 0}.metric{background:#222c49;border-radius:12px;padding:12px 7px;text-align:center}.metric strong{display:block;font-size:1.35rem;color:#a6f5c6}.metric small{display:block;font-size:.72rem;color:#c1c6df;margin-top:5px}.chart-wrap{background:#10172a;border:1px solid #354060;border-radius:13px;padding:12px 8px;margin:14px 0}.chart-wrap svg{width:100%;height:auto;display:block}.game-row{display:grid;grid-template-columns:75px 1fr 65px;gap:8px;align-items:center;border-top:1px solid #36405d;padding:12px 0}.game-row strong{color:#a6f5c6;text-align:right}.form-up{color:#a6f5c6}.form-down{color:#ffb1b1}.form-neutral{color:#c1c6df}.form-player{background:#222c49;border-radius:12px;padding:14px;margin-top:12px}.card-item{background:#202944;border:1px solid #3c4868;border-radius:13px;padding:13px;margin:10px 0}.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.card-head strong{font-size:1.05rem}.card-meta{margin-top:5px;color:#bdc7df;font-size:.84rem}.card-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}.card-stat{background:#111a30;border-radius:9px;padding:9px}.card-stat strong{display:block;color:#a6f5c6;font-size:1.1rem}.card-stat small{font-size:.72rem;color:#b9bfd8}.card-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.card-actions button{font-size:.8rem;padding:8px 10px}.card-count{font-size:1.7rem;font-weight:800;color:#a6f5c6}.section-line{border-top:1px solid #36405d;margin:19px 0}.team-pill{display:inline-block;background:#253e57;color:#b7e2ff;border:1px solid #42617c;border-radius:6px;padding:2px 7px;font-size:.76rem;font-weight:700}.team-note{font-size:.76rem;color:#a6f5c6;margin-top:4px}.position-note{color:#e7c2ff;font-size:.76rem;margin-top:4px}.position-editor{background:#222c49;border:1px solid #465378;border-radius:12px;padding:13px;margin:12px 0}.position-editor .actions{justify-content:flex-start}.position-editor button{font-size:.83rem}.inline-position{margin-top:5px}.inline-position button{padding:4px 7px;font-size:.74rem;background:#47315f}@media(max-width:480px){.grid{grid-template-columns:1fr}.score{font-size:1.2rem}.top-player{gap:8px}.rank{min-width:25px}.form-summary{gap:5px}.metric{padding:10px 4px}.metric strong{font-size:1.12rem}}@media(min-width:900px){.bottom-nav{max-width:900px;left:50%;transform:translateX(-50%);border-left:1px solid #455171;border-right:1px solid #455171;border-radius:14px 14px 0 0}}
 .player-availability{display:block;margin-top:4px;font-size:.82rem;font-weight:700;overflow-wrap:anywhere;color:#ffdc91}
@@ -97,6 +97,10 @@
   </div>
 </details>
 <div id="lineupResults"></div>
+<details id="lineupFlexAdvice" class="form-player" hidden>
+  <summary>Rekommendation för Flex</summary>
+  <div id="lineupFlexOptions"></div>
+</details>
 <details><summary>Så beräknas förslaget</summary><p class="note">Förslaget utgår från alla spelare i appen som har match i den valda omgången. Med fem kompletta matcher väger formen 60 % och säsongssnittet 40 %. Vid färre matcher väger säsongssnittet mer. Efter minst 14 dagars uppehåll där spelaren missat lagmatcher används bara matcher efter återkomsten i formsnittet. Motståndet justerar bidraget från mål, assist och skott med högst 10 %. Skillnaden mot ligasnittet vägs med två tredjedelar. Tacklingar och täckta skott får 10 % extra vikt i Lagbyggets spelarprognos. Saknas motståndardata används ingen motståndsjustering. Dina manuella Fantasy Stars-positioner och sparade kortpositioner styr lagplatserna. Lagkortets prognos använder NHL Fantasy Stars grundpoäng för vinst, special teams, insläppta mål, nolla och räddningar. Prognosen bygger på NHL-statistiken och vald träningsnivå.</p><p class="note">Det försiktiga och starka scenariot utgår från spridningen mellan den nedre och övre kvartilen runt medianen i spelarens formmatcher. Spridningen läggs runt den normala prognosen och tar hänsyn till samma motstånd och träningsnivå. Minst tre kompletta formmatcher krävs.</p></details>
 </section></div>
 <div id="view-more" class="app-view" data-view="more"><section class="panel"><button type="button" id="openAboutApp">Om appen</button><div class="section-line"></div><h2>Appuppdateringar</h2>
@@ -136,6 +140,10 @@
 </dialog>
 <script id="appReleases" type="application/json">
 [
+  {
+    "version": "4.5.7",
+    "summary": "Lagbygge rekommenderar vem du kan sätta på Flex, visar hur andra platser påverkas och jämför med spelarens ordinarie position."
+  },
   {
     "version": "4.5.6",
     "summary": "Lagbygge visar en utfällbar poängrad som förklarar det faktiska FPTS-utfallet för sparade lagkort."
@@ -819,6 +827,59 @@ function pickLineup(ranked,locked=new Map()){
     return lineupEntry(row);
   });
 }
+function lineupFlexOptions(entries,rankedById,locked){
+  const flex=lineupSlots.indexOf('Flex');
+  if(locked.has(flex))return null;
+  const ranked=[...rankedById.values()];
+  const score=slots=>slots.reduce((sum,entry,index)=>{
+    const row=rankedById.get(entry?.id);
+    return sum+(row&&fitsSlot(row,lineupSlots[index])?row.score:0);
+  },0);
+  const move=(row,destination)=>{
+    const entry=lineupEntry(row);
+    const origin=entries.findIndex(slot=>slot?.id===entry.id);
+    if((locked.has(destination)&&origin!==destination)||(locked.has(origin)&&origin!==destination))return null;
+    const slots=entries.slice();
+    slots[destination]=entry;
+    if(origin!==-1&&origin!==destination){
+      const used=new Set(slots.filter(Boolean).map(slot=>slot.id));
+      const replacement=ranked.find(candidate=>!used.has(String(candidate.player.id))&&fitsSlot(candidate,lineupSlots[origin]));
+      if(!replacement)return null;
+      slots[origin]=lineupEntry(replacement);
+    }
+    return {slots,score:score(slots),row};
+  };
+  const best=options=>options.reduce((winner,option)=>option&&(!winner||option.score>winner.score)?option:winner,null);
+  const recommendation=best(ranked.map(row=>move(row,flex)));
+  if(!recommendation)return null;
+  const natural=best(lineupSlots.map((slot,index)=>slot===recommendation.row.pos?move(recommendation.row,index):null));
+  return {recommendation,natural,baseline:score(entries)};
+}
+function renderLineupFlexAdvice(lineup,teamScore){
+  const panel=$('lineupFlexAdvice'),target=$('lineupFlexOptions');
+  panel.hidden=!lineup?.rankedById.size;
+  target.innerHTML='';
+  if(panel.hidden)return;
+  const options=lineupFlexOptions(lineup.entries,lineup.rankedById,lineup.locks.slots);
+  lineup.flexOptions=options;
+  if(!options){
+    target.textContent=lineup.locks.slots.has(lineupSlots.indexOf('Flex'))?'Lås upp Flex för att jämföra alternativ.':'Inget tillgängligt Flex-alternativ.';
+    return;
+  }
+  const label=index=>lineupSlots[index]==='D'?`Back ${index+1}`:lineupSlots[index];
+  const card=(key,title)=>{
+    const option=options[key];
+    if(!option)return '<p class="note">Spelarens ordinarie position är låst eller saknar en tillgänglig ersättare.</p>';
+    const changes=option.slots.flatMap((entry,index)=>entry?.id===lineup.entries[index]?.id?[]:[
+      `<li>${label(index)} · ${esc(lineup.entries[index]?.name||'Tom plats')} → ${esc(entry?.name||'Tom plats')}</li>`
+    ]);
+    return `<h3>${title}</h3><p class="note">Lagets prognos ${fmt(option.score+teamScore)} FPTS · ${forecastDifference(options.baseline,option.score)} FPTS mot nuvarande lag</p>
+      ${changes.length?`<ul class="note">${changes.join('')}</ul><button type="button" data-apply-flex="${key}">Använd i utkastet</button>`:
+      '<p class="note">Det här valet är redan gjort i laget.</p>'}`;
+  };
+  const name=esc(options.recommendation.row.player.name);
+  target.innerHTML=card('recommendation',name+' på Flex')+card('natural',name+' på '+esc(options.recommendation.row.pos));
+}
 function alternativeLineup(entries,rankedById,locked){
   let best=null,bestScore=-Infinity;
   const ranked=[...rankedById.values()];
@@ -1112,6 +1173,7 @@ function renderLineup(requestedDate){
     renderSavedLineupResults();
     renderLineupComparison();
     renderSavedLineupChanges();
+    renderLineupFlexAdvice();
     status.textContent=!nhl.length?'Väntar på NHL-statistik…':lineupData?'Inga matcher finns i det inlästa NHL-schemat.':'NHL-schemat saknas i den inlästa statistiken.';
     return;
   }
@@ -1159,6 +1221,7 @@ function renderLineup(requestedDate){
   });
   const comparisons=new Map();
   activeLineup={key,draftKey,level,entries,picks,rankedById,teamEntry,rankedTeams,locks,comparisons};
+  renderLineupFlexAdvice(activeLineup,teamPick?.score??0);
   renderSavedLineupResults(key);
   renderLineupComparison(saved,key);
   renderSavedLineupChanges(saved,select.value,extended,now);
@@ -2182,6 +2245,15 @@ for(const id of ['lineupDate','lineupLevel','lineupPool']){
   $(id).addEventListener('change',()=>{$('lineupMessage').textContent='';renderLineup();});
 }
 $('lineupHistorySort').addEventListener('change',renderLineupHistory);
+$('lineupFlexOptions').addEventListener('click',event=>{
+  const button=event.target.closest('[data-apply-flex]');
+  const option=button&&activeLineup?.flexOptions?.[button.dataset.applyFlex];
+  if(!option)return;
+  lineupDrafts.set(activeLineup.draftKey,option.slots);
+  $('lineupMessage').textContent='Flex-valet har lagts till i utkastet. Spara laget när du är klar.';
+  renderLineup();
+  $('lineupFlexAdvice').querySelector('summary').focus();
+});
 $('roundPlanner').addEventListener('toggle',()=>renderRoundPlanner());
 $('roundPlannerResults').addEventListener('click',handleRoundPlannerAction);
 $('lineupHistory').addEventListener('toggle',()=>{if($('lineupHistory').open)loadLineupResults();});

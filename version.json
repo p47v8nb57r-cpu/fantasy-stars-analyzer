@@ -1,6 +1,10 @@
 {
-  "version": "4.5.6",
+  "version": "4.5.7",
   "releases": [
+    {
+      "version": "4.5.7",
+      "summary": "Lagbygge rekommenderar vem du kan sätta på Flex, visar hur andra platser påverkas och jämför med spelarens ordinarie position."
+    },
     {
       "version": "4.5.6",
       "summary": "Lagbygge visar en utfällbar poängrad som förklarar det faktiska FPTS-utfallet för sparade lagkort."

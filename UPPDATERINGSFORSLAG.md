@@ -11,11 +11,11 @@ Förslagen prioriterar trygg hantering av kortsamlingen på iPhone och bättre s
 5. [x] **Hitta bästa tillskottet till kortsamlingen.** Rekommendera det saknade kort som höjer prognosen mest för varje omgång, med stöd av NHL:s preliminära uppställning. Klart i **4.5.1**.
 6. [x] **Spara prognosen inför nedsläpp.** Jämför prognosen vid sparning, prognosen inför nedsläpp och det faktiska utfallet. Infört i **4.5.3** och bekräftat på iPhone.
 7. [x] **Visa poängrad för lagkort.** Visa hur vinst, räddningar, insläppta mål, special teams och nolla bidrog till lagkortets FPTS. Infört i **4.5.6**.
-8. [ ] **Ge rekommendationer för Flex.** Visa vem som ger störst tillskott på Flex och hur laget påverkas om spelaren tar sin ordinarie position.
+8. [x] **Ge rekommendationer för Flex.** Visa vem som ger störst tillskott på Flex och hur laget påverkas om spelaren tar sin ordinarie position. Infört i **4.5.7**.
 9. [ ] **Min klubb med synk mellan enheter (5.0-kandidat).** Synka kort, positioner, bevakning och sparade lag mellan iPhone och dator, med återställningshistorik.
 10. [ ] **Truppstrategi med scenarier (5.0-kandidat).** Simulera frånvaro, nya kort och låsta val över flera omgångar. Jämför högsta prognos, stabilast lag och bäst täckning vid frånvaro.
 
-Nästa punkt är **8**, rekommendationer för Flex. Ett släpp som **5.0** kräver ditt godkännande.
+Punkt **9** och **10** återstår som 5.0-kandidater. Pushnotiser i punkt **3** är uppskjutna. Ett släpp som **5.0** kräver ditt godkännande.
 
 ## P1 Skydda kortsamlingen
 
