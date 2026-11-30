@@ -1,6 +1,10 @@
 {
-  "version": "4.6.0",
+  "version": "4.6.1",
   "releases": [
+    {
+      "version": "4.6.1",
+      "summary": "Top 50 och Scout delar ett NHL-lagfilter som fungerar tillsammans med position, sökning och sortering."
+    },
     {
       "version": "4.6.0",
       "summary": "Scout visar upptäckta NHL-lagbyten med båda lagens logotyper och filter för ägda och bevakade spelare."
