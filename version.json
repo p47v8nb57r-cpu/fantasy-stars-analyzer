@@ -1,6 +1,10 @@
 {
-  "version": "4.5.7",
+  "version": "4.5.8",
   "releases": [
+    {
+      "version": "4.5.8",
+      "summary": "NHL-logotyper visas bredvid lagkoderna i spelarvyer, på lagkort och i matchvyer."
+    },
     {
       "version": "4.5.7",
       "summary": "Lagbygge rekommenderar vem du kan sätta på Flex, visar hur andra platser påverkas och jämför med spelarens ordinarie position."
