@@ -1,6 +1,10 @@
 {
-  "version": "4.7.0",
+  "version": "4.7.1",
   "releases": [
+    {
+      "version": "4.7.1",
+      "summary": "Lagbygge visar hur säsong, form, motstånd och fysiskt påslag bidrar till prognosen. Matchjämförelsen är lättare att läsa på iPhone och visar formunderlag och tid för spelstatus där uppgifterna finns."
+    },
     {
       "version": "4.7.0",
       "summary": "Sök på spelarnamn eller lag i Mina kort. Spelarjämförelser erbjuder matchning på samma Fantasy Stars-position."
