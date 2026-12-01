@@ -1,6 +1,10 @@
 {
-  "version": "4.6.9",
+  "version": "4.7.0",
   "releases": [
+    {
+      "version": "4.7.0",
+      "summary": "Sök på spelarnamn eller lag i Mina kort. Spelarjämförelser erbjuder matchning på samma Fantasy Stars-position."
+    },
     {
       "version": "4.6.9",
       "summary": "Träningsnivån följer med mellan Top 50, Scout, Form, Lagbygge och Faktiskt FPTS-utfall i Mina kort."
