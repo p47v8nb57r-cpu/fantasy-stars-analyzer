@@ -1,6 +1,10 @@
 {
-  "version": "4.6.7",
+  "version": "4.6.8",
   "releases": [
+    {
+      "version": "4.6.8",
+      "summary": "Form visar hur mål, assist, skott, tacklingar och täckta skott bidrar till spelarens FPTS-snitt vid vald träningsnivå."
+    },
     {
       "version": "4.6.7",
       "summary": "Faktiskt FPTS-utfall visar vilka matcher den senaste påbörjade omgången fortfarande väntar på."
