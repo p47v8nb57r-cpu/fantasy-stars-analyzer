@@ -1,6 +1,10 @@
 {
-  "version": "4.6.2",
+  "version": "4.6.3",
   "releases": [
+    {
+      "version": "4.6.3",
+      "summary": "Lagbygge förklarar varför ägda kort saknas i det valda laget, exempelvis matchschema, skada, position eller låsta platser."
+    },
     {
       "version": "4.6.2",
       "summary": "Omgångar i Lagbygge och Mina kort visar NHL-datum och svenska matchdatum när matchtider finns."

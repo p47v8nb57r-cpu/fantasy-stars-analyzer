@@ -4,6 +4,21 @@ Förslagen prioriterar trygg hantering av kortsamlingen på iPhone och bättre s
 
 ## Aktuell uppdateringslista
 
+1. [x] **NHL-logotyper i spelarvyer och på lagkort.** Logotyper bredvid lagkoderna, på lagkort och i matchvyer. Infört i **4.5.8**.
+2. [x] **Verifiera säkerhetskopian direkt efter export.** Kontrollera antal kort och lag i den sparade JSON-filen. Infört i **4.5.9** och bekräftat på iPhone.
+3. [x] **Visa NHL-datum och svensk matchnatt tillsammans.** Till exempel **NHL 28 nov. · 28–29 nov. svensk tid**. Infört i **4.6.2**.
+4. [x] **Visa varför ett ägt kort saknas i Lagbygge.** Se om spelaren saknar match, om matchen har startat, om spelaren är skadad eller om positionen inte passar. Infört i **4.6.3**.
+5. [x] **Samla spelarnas lagbyten i Scout.** Visa tidigare och nytt lag med logotyper. Lyft fram ägda och bevakade spelare. Infört i **4.6.0** och bekräftat på iPhone.
+6. [ ] **Separera säsongsform från form i nuvarande lag.** Jämför FPTS per match före och efter ett lagbyte och visa hur många matcher varje snitt bygger på.
+7. [x] **Filtrera Top 50 på NHL-lag.** Dela lagvalet mellan Top 50 och Scout. Infört i **4.6.1** och bekräftat på iPhone.
+8. [ ] **Visa vilka matcher som saknar verifierat utfall.** Se vilka matcher som fortfarande väntar på statistik i Faktiskt FPTS-utfall.
+9. [ ] **Visa vad som driver spelarens fantasyvärde.** Dela upp FPTS-snittet på mål, assist, skott, tacklingar och täckta skott.
+10. [ ] **Behåll träningsnivån när du byter vy.** Behåll vald träningsnivå när du växlar mellan exempelvis Form och Lagbygge.
+
+Nästa punkt är **6**, form före och efter lagbyte.
+
+## Föregående uppdateringslista
+
 1. [x] **Använd omgångsförslag i Lagbygge.** Öppna ett förslag som utkast och spara det som huvudlag eller reservförslag. Infört i **4.4.7**.
 2. [x] **Visa ändringar sedan laget sparades.** Se flyttade matchstarter, nya spelbesked och ändrade FPTS-prognoser. Infört i **4.4.8**.
 3. [ ] **Matchnotiser på iPhone (uppskjuten).** Skicka en pushnotis om en spelare i det sparade laget blir osäker eller bekräftat borta nära nedsläpp. Samma arbete som punkt 10 under Övriga uppdateringsförslag.
@@ -12,10 +27,10 @@ Förslagen prioriterar trygg hantering av kortsamlingen på iPhone och bättre s
 6. [x] **Spara prognosen inför nedsläpp.** Jämför prognosen vid sparning, prognosen inför nedsläpp och det faktiska utfallet. Infört i **4.5.3** och bekräftat på iPhone.
 7. [x] **Visa poängrad för lagkort.** Visa hur vinst, räddningar, insläppta mål, special teams och nolla bidrog till lagkortets FPTS. Infört i **4.5.6**.
 8. [x] **Ge rekommendationer för Flex.** Visa vem som ger störst tillskott på Flex och hur laget påverkas om spelaren tar sin ordinarie position. Infört i **4.5.7**.
-9. [ ] **Min klubb med synk mellan enheter (5.0-kandidat).** Synka kort, positioner, bevakning och sparade lag mellan iPhone och dator, med återställningshistorik.
-10. [ ] **Truppstrategi med scenarier (5.0-kandidat).** Simulera frånvaro, nya kort och låsta val över flera omgångar. Jämför högsta prognos, stabilast lag och bäst täckning vid frånvaro.
+9. [ ] **Min klubb med synk mellan enheter (pausad, 5.0-kandidat).** Synka kort, positioner, bevakning och sparade lag mellan iPhone och dator, med återställningshistorik.
+10. [ ] **Truppstrategi med scenarier (pausad, 5.0-kandidat).** Simulera frånvaro, nya kort och låsta val över flera omgångar. Jämför högsta prognos, stabilast lag och bäst täckning vid frånvaro.
 
-Punkt **9** och **10** återstår som 5.0-kandidater. Pushnotiser i punkt **3** är uppskjutna. Ett släpp som **5.0** kräver ditt godkännande.
+Punkt **9** och **10** är pausade. Pushnotiser i punkt **3** är uppskjutna. Ett släpp som **5.0** kräver ditt godkännande.
 
 ## P1 Skydda kortsamlingen
 
