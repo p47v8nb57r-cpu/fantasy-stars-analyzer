@@ -135,6 +135,16 @@ def parse_availability(body, game, players, projected=None):
             aliases.setdefault(alias, []).append(player)
     for sentence in re.split(r"\.{2,}|…+|[.!?]\s+", " ".join(report)):
         normalized = words(sentence)
+        group = re.search(r"\beach (?:will not play|has been ruled out)\b", normalized)
+        if group:
+            subject = normalized[:group.start()].strip()
+            grouped = {str(aliases[alias][0]["id"]) for alias in aliases if len(aliases[alias]) == 1
+                       and re.search(r"\b" + re.escape(alias) + r"\b", subject)}
+            if len(grouped) > 1 and len(subject.split()) <= 18:
+                for player_id in grouped:
+                    if status.get(player_id, {}).get("reason") in ("injured", "scratch"):
+                        status[player_id]["state"] = "out"
+                continue
         subject = next((key for key in sorted(aliases, key=len, reverse=True)
                         if normalized.startswith(key + " ")), None)
         if not subject or len(aliases[subject]) != 1:
@@ -219,5 +229,6 @@ def forecast_availability(games, players, headers):
             recent_injuries[player_id] = {
                 "date": game["date"], "team": player["team"], "source": evidence["source"],
                 "published": evidence["published"], "updated": evidence["updated"],
+                "state": status["state"],
             }
     return {str(g["id"]): reports[str(g["id"])] for g in future if str(g["id"]) in reports}, recent_injuries

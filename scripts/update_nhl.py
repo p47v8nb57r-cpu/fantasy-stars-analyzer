@@ -574,7 +574,7 @@ def get_lineup_data(season, standings, players=()):
         if preview:
             previews[match["id"]] = preview
 
-    previous_date = schedule.get("prevStartDate")
+    previous_date = schedule.get("previousStartDate") or schedule.get("prevStartDate")
     if games and players and previous_date:
         try:
             previous = fetch_json(f"{WEB_BASE}/schedule/{previous_date}")

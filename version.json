@@ -1,6 +1,10 @@
 {
-  "version": "4.6.5",
+  "version": "4.6.6",
   "releases": [
+    {
+      "version": "4.6.6",
+      "summary": "Tydligare spelstatus och frånvaro med filter i Scout. FSA hämtar nu även matchrapporter från föregående NHL-schemavecka."
+    },
     {
       "version": "4.6.5",
       "summary": "Form jämför FPTS per match före och efter ett NHL-lagbyte med säsongssnittet och visar antalet matcher bakom varje snitt."
