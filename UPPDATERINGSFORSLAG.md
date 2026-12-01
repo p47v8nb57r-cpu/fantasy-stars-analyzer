@@ -7,7 +7,7 @@ Förslagen prioriterar trygg hantering av kortsamlingen på iPhone och bättre s
 1. [x] **NHL-logotyper i spelarvyer och på lagkort.** Logotyper bredvid lagkoderna, på lagkort och i matchvyer. Infört i **4.5.8**.
 2. [x] **Verifiera säkerhetskopian direkt efter export.** Kontrollera antal kort och lag i den sparade JSON-filen. Infört i **4.5.9** och bekräftat på iPhone.
 3. [x] **Visa NHL-datum och svensk matchnatt tillsammans.** Till exempel **NHL 28 nov. · 28–29 nov. svensk tid**. Infört i **4.6.2**.
-4. [x] **Visa varför ett ägt kort saknas i Lagbygge.** Se om spelaren saknar match, om matchen har startat, om spelaren är skadad eller om positionen inte passar. Infört i **4.6.3**.
+4. [x] **Jämför tillgängliga ägda kort i Lagbygge.** Visa tillgängliga kort för den valda omgången och jämför med spelarna i förslaget eller andra kort i listan. Uppdaterat i **4.6.4**.
 5. [x] **Samla spelarnas lagbyten i Scout.** Visa tidigare och nytt lag med logotyper. Lyft fram ägda och bevakade spelare. Infört i **4.6.0** och bekräftat på iPhone.
 6. [ ] **Separera säsongsform från form i nuvarande lag.** Jämför FPTS per match före och efter ett lagbyte och visa hur många matcher varje snitt bygger på.
 7. [x] **Filtrera Top 50 på NHL-lag.** Dela lagvalet mellan Top 50 och Scout. Infört i **4.6.1** och bekräftat på iPhone.

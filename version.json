@@ -1,6 +1,10 @@
 {
-  "version": "4.6.3",
+  "version": "4.6.4",
   "releases": [
+    {
+      "version": "4.6.4",
+      "summary": "Lagbygge listar tillgängliga ägda kort i omgången och låter dig jämföra dem med valda spelare eller andra tillgängliga kort."
+    },
     {
       "version": "4.6.3",
       "summary": "Lagbygge förklarar varför ägda kort saknas i det valda laget, exempelvis matchschema, skada, position eller låsta platser."
