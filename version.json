@@ -1,6 +1,10 @@
 {
-  "version": "4.6.8",
+  "version": "4.6.9",
   "releases": [
+    {
+      "version": "4.6.9",
+      "summary": "Träningsnivån följer med mellan Top 50, Scout, Form, Lagbygge och Faktiskt FPTS-utfall i Mina kort."
+    },
     {
       "version": "4.6.8",
       "summary": "Form visar hur mål, assist, skott, tacklingar och täckta skott bidrar till spelarens FPTS-snitt vid vald träningsnivå."

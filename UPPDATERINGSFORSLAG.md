@@ -13,9 +13,9 @@ Förslagen prioriterar trygg hantering av kortsamlingen på iPhone och bättre s
 7. [x] **Filtrera Top 50 på NHL-lag.** Dela lagvalet mellan Top 50 och Scout. Infört i **4.6.1** och bekräftat på iPhone.
 8. [x] **Visa vilka matcher som saknar verifierat utfall.** Se vilka matcher som fortfarande väntar på statistik i Faktiskt FPTS-utfall. Infört i **4.6.7**.
 9. [x] **Visa vad som driver spelarens fantasyvärde.** Dela upp FPTS-snittet på mål, assist, skott, tacklingar och täckta skott. Infört i **4.6.8**.
-10. [ ] **Behåll träningsnivån när du byter vy.** Behåll vald träningsnivå när du växlar mellan exempelvis Form och Lagbygge.
+10. [x] **Behåll träningsnivån när du byter vy.** Behåll vald träningsnivå när du växlar mellan exempelvis Form och Lagbygge. Infört i **4.6.9**.
 
-Nästa punkt är **10**, behåll träningsnivån när du byter vy.
+Alla tio punkter i den här listan är genomförda.
 
 ## Föregående uppdateringslista
 
