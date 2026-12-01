@@ -9,13 +9,13 @@ Förslagen prioriterar trygg hantering av kortsamlingen på iPhone och bättre s
 3. [x] **Visa NHL-datum och svensk matchnatt tillsammans.** Till exempel **NHL 28 nov. · 28–29 nov. svensk tid**. Infört i **4.6.2**.
 4. [x] **Jämför tillgängliga ägda kort i Lagbygge.** Visa tillgängliga kort för den valda omgången och jämför med spelarna i förslaget eller andra kort i listan. Uppdaterat i **4.6.4**.
 5. [x] **Samla spelarnas lagbyten i Scout.** Visa tidigare och nytt lag med logotyper. Lyft fram ägda och bevakade spelare. Infört i **4.6.0** och bekräftat på iPhone.
-6. [ ] **Separera säsongsform från form i nuvarande lag.** Jämför FPTS per match före och efter ett lagbyte och visa hur många matcher varje snitt bygger på.
+6. [x] **Separera säsongsform från form i nuvarande lag.** Jämför FPTS per match före och efter ett lagbyte och visa hur många matcher varje snitt bygger på. Infört i **4.6.5**.
 7. [x] **Filtrera Top 50 på NHL-lag.** Dela lagvalet mellan Top 50 och Scout. Infört i **4.6.1** och bekräftat på iPhone.
 8. [ ] **Visa vilka matcher som saknar verifierat utfall.** Se vilka matcher som fortfarande väntar på statistik i Faktiskt FPTS-utfall.
 9. [ ] **Visa vad som driver spelarens fantasyvärde.** Dela upp FPTS-snittet på mål, assist, skott, tacklingar och täckta skott.
 10. [ ] **Behåll träningsnivån när du byter vy.** Behåll vald träningsnivå när du växlar mellan exempelvis Form och Lagbygge.
 
-Nästa punkt är **6**, form före och efter lagbyte.
+Nästa punkt är **8**, matcher som saknar verifierat utfall.
 
 ## Föregående uppdateringslista
 

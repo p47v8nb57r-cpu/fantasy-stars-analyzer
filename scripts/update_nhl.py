@@ -255,10 +255,30 @@ def get_game_stats(game_id):
     return result
 
 
+def team_form_games(games, current):
+    """Select the latest consecutive NHL stints, newest match first."""
+    if not current:
+        return None
+    split = 0
+    while split < len(games) and localized(games[split].get("teamAbbrev")) == current:
+        split += 1
+    if split == len(games):
+        return None
+    former = localized(games[split].get("teamAbbrev"))
+    if not former:
+        return None
+    end = split
+    while end < len(games) and localized(games[end].get("teamAbbrev")) == former:
+        end += 1
+    return {"former": former, "before": games[split:min(end, split + FORM_LIMIT)],
+            "after": games[:min(split, FORM_LIMIT)]}
+
+
 def build_form(players, season):
     """Attach five latest complete games to each player."""
 
     game_logs = {}
+    team_samples = {}
     needed_games = set()
 
     print(
@@ -299,11 +319,14 @@ def build_form(players, season):
                 g["gameId"],
             ),
             reverse=True,
-        )[:FORM_LIMIT]
+        )
 
-        game_logs[pid] = games
+        game_logs[pid] = games[:FORM_LIMIT]
+        sample = team_form_games(games, player["team"])
+        if sample:
+            team_samples[pid] = sample
 
-        for game in games:
+        for game in game_logs[pid] + (sample["before"] + sample["after"] if sample else []):
             needed_games.add(
                 str(game["gameId"])
             )
@@ -356,12 +379,14 @@ def build_form(players, season):
 
     for player in players:
         pid = str(player["id"])
-        form = []
         games = game_logs.get(pid, [])
+        sample = team_samples.get(pid)
+        game_rows = {}
         player["lastPlayed"] = games[0]["gameDate"] if games else None
         player["recentGameDates"] = [game["gameDate"] for game in reversed(games)]
 
-        for game in games:
+        sample_games = sample["before"] + sample["after"] if sample else []
+        for game in {row["gameId"]: row for row in games + sample_games}.values():
             game_id = str(game["gameId"])
 
             realtime = (
@@ -428,10 +453,18 @@ def build_form(players, season):
                 + realtime["blocks"] * 4
             )
 
-            form.append(entry)
+            game_rows[game["gameId"]] = entry
 
-        form.reverse()
+        def complete_games(rows):
+            return [game_rows[row["gameId"]] for row in reversed(rows) if row["gameId"] in game_rows]
+
+        form = complete_games(games)
         player["last5"] = form
+        if sample:
+            player["teamForm"] = {
+                "former": sample["former"], "current": player["team"],
+                "before": complete_games(sample["before"]), "after": complete_games(sample["after"]),
+            }
 
         if form:
             complete_players += 1

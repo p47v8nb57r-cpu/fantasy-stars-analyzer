@@ -1,6 +1,10 @@
 {
-  "version": "4.6.4",
+  "version": "4.6.5",
   "releases": [
+    {
+      "version": "4.6.5",
+      "summary": "Form jämför FPTS per match före och efter ett NHL-lagbyte med säsongssnittet och visar antalet matcher bakom varje snitt."
+    },
     {
       "version": "4.6.4",
       "summary": "Lagbygge listar tillgängliga ägda kort i omgången och låter dig jämföra dem med valda spelare eller andra tillgängliga kort."
