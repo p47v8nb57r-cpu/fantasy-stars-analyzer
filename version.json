@@ -1,6 +1,10 @@
 {
-  "version": "4.7.3",
+  "version": "4.7.4",
   "releases": [
+    {
+      "version": "4.7.4",
+      "summary": "Ange individuell träningsnivå för mål, assist, skott, tacklingar och täckta skott i Mina kort. Nivåerna används i Lagbygge, spelarjämförelser och faktiskt FPTS."
+    },
     {
       "version": "4.7.3",
       "summary": "Lagbygge testar tre lagförslag med dina ägda kort före nedsläpp och jämför deras faktiska FPTS under Prognoshistorik."
