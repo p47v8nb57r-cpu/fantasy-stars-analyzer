@@ -1,6 +1,10 @@
 {
-  "version": "4.7.2",
+  "version": "4.7.3",
   "releases": [
+    {
+      "version": "4.7.3",
+      "summary": "Lagbygge testar tre lagförslag med dina ägda kort före nedsläpp och jämför deras faktiska FPTS under Prognoshistorik."
+    },
     {
       "version": "4.7.2",
       "summary": "Lagbygge sparar prognosens underlag före nedsläpp och visar hur varje kort och hela huvudlaget sedan presterade jämfört med prognosen."

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-title" content="FSA"><title>Fantasy Stars Analyzer 4.7.2</title>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-title" content="FSA"><title>Fantasy Stars Analyzer 4.7.3</title>
 <style>
 :root{font-family:system-ui,-apple-system,sans-serif;color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0c1020;color:#eef0ff}header{padding:24px 17px;background:linear-gradient(120deg,#182345,#43206b)}h1{margin:0;font-size:1.7rem}.wrap{max-width:900px;margin:auto;padding:14px 14px 110px}.panel{background:#171e34;border:1px solid #354060;border-radius:17px;padding:16px;margin-bottom:15px}h2{font-size:1.16rem;margin:0 0 12px}h3{font-size:1rem;margin:15px 0 8px}button,input,select{font:inherit}button{border:0;border-radius:10px;background:#354066;color:#fff;padding:10px 13px;cursor:pointer}button.primary,.active{background:#9d2dd0}button.danger{background:#713046}button:disabled{opacity:.55}input,select{width:100%;min-width:0;background:#10172a;border:1px solid #475475;color:white;border-radius:9px;padding:11px}input:read-only{background:#202944;color:#c6d9ef}label{display:block;color:#c6c9df;font-size:.9rem;margin:8px 0 5px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.full{grid-column:1/-1}.tabs,.actions{display:flex;gap:7px;flex-wrap:wrap}.tabs{margin:12px 0}.note,.muted{color:#b9bfd8;font-size:.87rem;line-height:1.5}.status{margin:12px 0;color:#b8f0d1}.error{color:#ffb1b1}.player{border-top:1px solid #36405d;padding:13px 0;display:flex;justify-content:space-between;gap:12px}.player:first-child{border-top:0}.player strong{font-size:1rem}.score{font-size:1.4rem;font-weight:750;color:#a6f5c6;text-align:right;white-space:nowrap}.score small{display:block;font-size:.7rem;font-weight:400;color:#b9bfd8}.actions{justify-content:flex-end;margin-top:7px}.actions button{padding:7px 9px;font-size:.8rem}.check{display:flex;align-items:center;gap:8px}.check input{width:auto}.check label{margin:0}.pill{display:inline-block;background:#293553;border-radius:6px;padding:2px 6px;font-size:.75rem;margin-left:5px}.hide{display:none}.foot{padding:8px 0 20px}.rank{min-width:31px;font-size:1.05rem;font-weight:800;color:#e7c2ff}.top-player{align-items:center}.top-player .details{flex:1;min-width:0}.top-player .score{min-width:75px}.top-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.app-view{display:none}.app-view.current{display:block}.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:20;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;background:#12192d;border-top:1px solid #455171;padding:8px max(5px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left));box-shadow:0 -6px 22px #0005}.bottom-nav button{min-width:0;padding:9px 1px 7px;background:transparent;color:#b9bfd8;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:10px;font-size:.63rem;line-height:1.15}.bottom-nav button .nav-icon{font-size:1.3rem;line-height:1.2}.bottom-nav button.selected{background:#51246f;color:white}.form-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:15px 0}.metric{background:#222c49;border-radius:12px;padding:12px 7px;text-align:center}.metric strong{display:block;font-size:1.35rem;color:#a6f5c6}.metric small{display:block;font-size:.72rem;color:#c1c6df;margin-top:5px}.chart-wrap{background:#10172a;border:1px solid #354060;border-radius:13px;padding:12px 8px;margin:14px 0}.chart-wrap svg{width:100%;height:auto;display:block}.game-row{display:grid;grid-template-columns:75px 1fr 65px;gap:8px;align-items:center;border-top:1px solid #36405d;padding:12px 0}.game-row strong{color:#a6f5c6;text-align:right}.form-up{color:#a6f5c6}.form-down{color:#ffb1b1}.form-neutral{color:#c1c6df}.form-player{background:#222c49;border-radius:12px;padding:14px;margin-top:12px}.card-item{background:#202944;border:1px solid #3c4868;border-radius:13px;padding:13px;margin:10px 0}.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.card-head strong{font-size:1.05rem}.card-meta{margin-top:5px;color:#bdc7df;font-size:.84rem}.card-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}.card-stat{background:#111a30;border-radius:9px;padding:9px}.card-stat strong{display:block;color:#a6f5c6;font-size:1.1rem}.card-stat small{font-size:.72rem;color:#b9bfd8}.card-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.card-actions button{font-size:.8rem;padding:8px 10px}.card-count{font-size:1.7rem;font-weight:800;color:#a6f5c6}.section-line{border-top:1px solid #36405d;margin:19px 0}.team-pill{display:inline-block;background:#253e57;color:#b7e2ff;border:1px solid #42617c;border-radius:6px;padding:2px 7px;font-size:.76rem;font-weight:700}.team-note{font-size:.76rem;color:#a6f5c6;margin-top:4px}.position-note{color:#e7c2ff;font-size:.76rem;margin-top:4px}.position-editor{background:#222c49;border:1px solid #465378;border-radius:12px;padding:13px;margin:12px 0}.position-editor .actions{justify-content:flex-start}.position-editor button{font-size:.83rem}.inline-position{margin-top:5px}.inline-position button{padding:4px 7px;font-size:.74rem;background:#47315f}@media(max-width:480px){.grid{grid-template-columns:1fr}.score{font-size:1.2rem}.top-player{gap:8px}.rank{min-width:25px}.form-summary{gap:5px}.metric{padding:10px 4px}.metric strong{font-size:1.12rem}}@media(min-width:900px){.bottom-nav{max-width:900px;left:50%;transform:translateX(-50%);border-left:1px solid #455171;border-right:1px solid #455171;border-radius:14px 14px 0 0}}
 .player-availability{display:block;margin-top:4px;font-size:.82rem;font-weight:700;overflow-wrap:anywhere;color:#ffdc91}
@@ -119,6 +119,11 @@
   <summary>Prognoshistorik</summary>
   <p class="note" id="lineupHistoryStatus" role="status"></p>
   <div id="lineupHistoryRounds"></div>
+  <details class="form-player">
+    <summary>Test av tre lagförslag</summary>
+    <p class="note">Öppna appen under sista timmen före första nedsläpp. Testet sparar tre kompletta förslag från dina ägda spelarkort och jämför deras faktiska FPTS efter omgången.</p>
+    <div id="lineupModelTrials"></div>
+  </details>
   <div id="lineupHistoryRanking" hidden>
     <label for="lineupHistorySort">Sortera kort efter</label>
     <select id="lineupHistorySort"><option value="above">Oftast över prognos</option><option value="below">Oftast under prognos</option></select>
@@ -182,6 +187,10 @@
 </dialog>
 <script id="appReleases" type="application/json">
 [
+  {
+    "version": "4.7.3",
+    "summary": "Lagbygge testar tre lagförslag med dina ägda kort före nedsläpp och jämför deras faktiska FPTS under Prognoshistorik."
+  },
   {
     "version": "4.7.2",
     "summary": "Lagbygge sparar prognosens underlag före nedsläpp och visar hur varje kort och hela huvudlaget sedan presterade jämfört med prognosen."
@@ -1459,6 +1468,7 @@ function renderLineup(requestedDate){
   const select=$('lineupDate'),status=$('lineupStatus'),results=$('lineupResults');
   const season=$('season').value,previous=requestedDate??select.value,now=Date.now();
   capturePregameForecasts(now);
+  captureLineupTrial(now);
   const primaryGames=lineupGames(lineupData);
   const primaryDates=new Set(primaryGames.map(game=>game.date));
   const extended=extendedLineupGames();
@@ -1738,6 +1748,103 @@ function capturePregameForecasts(now=Date.now()){
     return true;
   }catch(err){console.warn('Prognos inför nedsläpp kunde inte sparas',err);return false;}
 }
+const lineupTrialKey='fantasy-stars-lineup-model-trials-v1';
+const lineupTrialModels=[
+  {id:'current',label:'Dagens modell',score:row=>row.score},
+  {id:'noPhysicalBonus',label:'Utan fysiskt extrapåslag',score:row=>row.score-row.physicalBonus},
+  {id:'season',label:'Säsongssnitt',score:row=>row.season}
+];
+function readLineupTrials(){
+  try{
+    const rows=JSON.parse(localStorage.getItem(lineupTrialKey));
+    return isLineupObject(rows)?rows:{};
+  }catch{return {};}
+}
+function buildLineupTrial(ranked,locks,team,level){
+  const pool=ranked.filter(row=>lineupTrialModels.every(model=>Number.isFinite(model.score(row))));
+  const byPlayer=new Map(pool.map(row=>[String(row.player.id),row]));
+  if(!team||!Number.isFinite(team.score)||[...locks].some(([index,entry])=>{
+    const row=byPlayer.get(String(entry.id));
+    return !row||!fitsSlot(row,lineupSlots[index]);
+  }))return null;
+  const proposals=lineupTrialModels.map(model=>{
+    const ordered=pool.map(row=>({...row,score:model.score(row)}))
+      .sort((a,b)=>b.score-a.score||a.player.name.localeCompare(b.player.name,'sv'));
+    const byId=new Map(ordered.map(row=>[String(row.player.id),row]));
+    const slots=pickLineup(ordered,locks).map(entry=>{
+      if(!entry)return null;
+      const row=byId.get(entry.id);
+      return {...entry,team:row.player.team,gameId:row.gameId,score:row.score,level};
+    });
+    return {id:model.id,slots};
+  });
+  return proposals.every(proposal=>proposal.slots.every(Boolean))?proposals:null;
+}
+function captureLineupTrial(now=Date.now()){
+  const season=$('season').value;
+  const statsAt=Date.parse(nhlUpdated);
+  if(document.hidden||nhlDataSeason!==season||!lineupData||!Number.isFinite(statsAt)||statsAt>now)return false;
+  const rounds=new Map();
+  for(const game of extendedLineupGames()){
+    if(!rounds.has(game.date))rounds.set(game.date,[]);
+    rounds.get(game.date).push(game);
+  }
+  const trials=readLineupTrials();
+  for(const [date,games] of rounds){
+    const key=season+':'+date,startsAt=Math.min(...games.map(game=>Date.parse(game.start)));
+    if(trials[key]||!Number.isFinite(startsAt)||startsAt<=now||startsAt-now>lineupReminderWindow||
+      games.some(game=>gameProgress(game,now)))continue;
+    const matchups=makeMatchups(games),owned=ownedLineupIds();
+    const reports=new Map(games.map(game=>[game.id,lineupGameReport(game.id)]));
+    const laterThanCapture=report=>[report?.published,report?.updated].some(time=>Date.parse(time)>now);
+    if([...reports.values()].some(laterThanCapture)||
+      [...owned].some(id=>laterThanCapture(lineupData.recentInjuries?.[id])))continue;
+    const level=$('lineupLevel').value;
+    if(!Object.hasOwn(levelWeights,level))continue;
+    const ranked=rankLineupPlayers(matchups,reports,levelWeights[level],owned);
+    const saved=savedLineups[key],activeDraft=$('lineupPool').value==='owned'?ownedLineupDraftKey(key):key;
+    const locks=getLineupLocks(activeDraft,saved);
+    const teamCandidates=teamLineupCandidates(matchups);
+    const selectedTeam=locks.team?teamCandidates.find(row=>row.team.code===locks.team.code):teamCandidates[0];
+    const proposals=buildLineupTrial(ranked,locks.slots,selectedTeam,level);
+    if(!proposals)continue;
+    const team={code:selectedTeam.team.code,name:selectedTeam.team.name,gameId:selectedTeam.gameId,score:selectedTeam.score};
+    const latest=readLineupTrials();
+    if(latest[key])continue;
+    try{
+      localStorage.setItem(lineupTrialKey,JSON.stringify({...latest,[key]:{
+        capturedAt:now,startsAt,statsUpdated:nhlUpdated,modelVersion:skaterForecastModel.modelVersion,
+        level,team,proposals,gameIds:games.map(game=>String(game.id))
+      }}));
+      return true;
+    }catch(err){console.warn('Lagförslagen kunde inte sparas',err);return false;}
+  }
+  return false;
+}
+function scoreLineupTrial(trial,date,games){
+  if(!trial?.team||!Array.isArray(trial.proposals)||!Object.hasOwn(levelWeights,trial.level)||
+    !Array.isArray(trial.gameIds)||!trial.gameIds.length||!trial.gameIds.every(id=>games[id]?.date===date))return null;
+  const proposals=lineupTrialModels.map(model=>trial.proposals.find(proposal=>proposal?.id===model.id));
+  if(!proposals.every(proposal=>proposal?.slots?.length===lineupSlots.length&&proposal.slots.every(Boolean)))return null;
+  const totals=proposals.map(proposal=>{
+    const rows=savedLineupOutcomeRows({level:trial.level,team:trial.team,slots:proposal.slots},date,games);
+    return rows.every(row=>Number.isFinite(row.actual))?rows.reduce((sum,row)=>sum+row.actual,0):null;
+  });
+  if(!totals.every(Number.isFinite))return null;
+  const selections=proposals.map(proposal=>proposal.slots.map(slot=>slot.id).sort().join(','));
+  return {totals,different:new Set(selections).size>1};
+}
+function renderLineupTrials(season,games){
+  const entries=Object.entries(readLineupTrials()).filter(([key])=>key.startsWith(season+':')).sort(([a],[b])=>b.localeCompare(a));
+  const results=entries.map(([key,trial])=>({date:key.slice(9),result:scoreLineupTrial(trial,key.slice(9),games)}));
+  const complete=results.filter(row=>row.result);
+  const average=index=>complete.reduce((sum,row)=>sum+row.result.totals[index]-row.result.totals[0],0)/complete.length;
+  $('lineupModelTrials').innerHTML=`<p class="note">${complete.length} av ${entries.length} sparade omgångar har komplett utfall. ${complete.filter(row=>row.result.different).length} hade olika spelarval.</p>
+    ${complete.length?`<p class="note">Snitt mot dagens modell: utan extrapåslag <strong>${forecastDifference(0,average(1))} FPTS</strong> · säsongssnitt <strong>${forecastDifference(0,average(2))} FPTS</strong>.</p>`:''}
+    ${results.length?`<ul class="note">${results.map(({date,result})=>`<li><strong>${esc(date)}</strong> · ${result?
+      lineupTrialModels.map(({label},index)=>`${label}: ${fmt(result.totals[index])} FPTS${index?` (${forecastDifference(result.totals[0],result.totals[index])})`:''}`).join(' · '):
+      'Väntar på komplett utfall'}</li>`).join('')}</ul>`:''}`;
+}
 function renderSavedLineupChanges(saved,date,games,now){
   const target=$('savedLineupChanges');
   const entries=(saved?.slots??[]).filter(Boolean);
@@ -1907,6 +2014,7 @@ function forecastDifference(expected,observed){
 function renderLineupHistory(){
   const season=$('season').value;
   const games=lineupResultsData?.season===season?lineupResultsData.games:{};
+  renderLineupTrials(season,games);
   const current=Object.entries(savedLineups).filter(([key])=>key.startsWith(season+':'));
   const openDates=new Set(lineupGames(lineupData).filter(game=>!games[game.id]&&!['FINAL','OFF','OVER'].includes(game.state)).map(game=>game.date));
   const rounds=[], cards=new Map();
@@ -3235,8 +3343,9 @@ if(window.location){
     if(document.hidden)return;
     const now=Date.now();
     const captured=capturePregameForecasts(now);
+    const trialCaptured=captureLineupTrial(now);
     if(activeRoute?.view!=='lineup')return;
-    if(captured)renderSavedLineupResults(activeLineup?.key);
+    if(captured||trialCaptured)renderSavedLineupResults(activeLineup?.key);
     renderLineupReminder(now);
     if($('roundPlanner').open&&now>=nextRoundPlannerStart)renderRoundPlanner(now);
   };
