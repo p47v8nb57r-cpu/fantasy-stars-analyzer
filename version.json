@@ -1,6 +1,10 @@
 {
-  "version": "4.7.4",
+  "version": "4.7.5",
   "releases": [
+    {
+      "version": "4.7.5",
+      "summary": "Spelstatus visar tydligare bekräftad frånvaro, osäkerhet och preliminära uttagningar. När det finns en NHL-rapport visas källa och tid i svensk tid."
+    },
     {
       "version": "4.7.4",
       "summary": "Ange individuell träningsnivå för mål, assist, skott, tacklingar och täckta skott i Mina kort. Nivåerna används i Lagbygge, spelarjämförelser och faktiskt FPTS."
