@@ -2,6 +2,8 @@
 
 The public app runs at [Fantasy Stars Analyzer](https://p47v8nb57r-cpu.github.io/fantasy-stars-analyzer/).
 
+In 4.7.7, **Lagbygge** previews player changes and projected FPTS before applying a recalculation to the draft lineup.
+
 ## Run locally
 
 From the repository root, start a local server with Python 3.
