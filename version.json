@@ -1,6 +1,10 @@
 {
-  "version": "4.7.7",
+  "version": "4.7.8",
   "releases": [
+    {
+      "version": "4.7.8",
+      "summary": "Prognoshistorik hämtar nu matchutfall för sparade modelltester även utan ett sparat huvudlag. Omgångar med saknade utfall visas som väntande."
+    },
     {
       "version": "4.7.7",
       "summary": "Förhandsgranska spelarbyten, flyttar och lagets FPTS-prognos när du räknar om olåsta platser i Lagbygge. Välj sedan om du vill använda förslaget i utkastet."
