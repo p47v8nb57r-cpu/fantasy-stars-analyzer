@@ -1,6 +1,10 @@
 {
-  "version": "4.7.5",
+  "version": "4.7.6",
   "releases": [
+    {
+      "version": "4.7.6",
+      "summary": "Form och Lagbygge visar snittet för upp till fem matcher, avvikelsen från säsongssnittet och underlaget efter comeback."
+    },
     {
       "version": "4.7.5",
       "summary": "Spelstatus visar tydligare bekräftad frånvaro, osäkerhet och preliminära uttagningar. När det finns en NHL-rapport visas källa och tid i svensk tid."
