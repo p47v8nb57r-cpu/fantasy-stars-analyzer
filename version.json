@@ -1,6 +1,10 @@
 {
-  "version": "4.7.6",
+  "version": "4.7.7",
   "releases": [
+    {
+      "version": "4.7.7",
+      "summary": "Förhandsgranska spelarbyten, flyttar och lagets FPTS-prognos när du räknar om olåsta platser i Lagbygge. Välj sedan om du vill använda förslaget i utkastet."
+    },
     {
       "version": "4.7.6",
       "summary": "Form och Lagbygge visar snittet för upp till fem matcher, avvikelsen från säsongssnittet och underlaget efter comeback."
