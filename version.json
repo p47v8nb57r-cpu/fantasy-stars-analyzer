@@ -1,6 +1,10 @@
 {
-  "version": "4.7.8",
+  "version": "4.7.9",
   "releases": [
+    {
+      "version": "4.7.9",
+      "summary": "Lagbygge hämtar nyare NHL-underlag vid återkomst, visar filens uppdateringstid och behåller senast fungerande uppgifter vid nätfel. Påverkade val kan granskas i omräkningsförslaget."
+    },
     {
       "version": "4.7.8",
       "summary": "Prognoshistorik hämtar nu matchutfall för sparade modelltester även utan ett sparat huvudlag. Omgångar med saknade utfall visas som väntande."
