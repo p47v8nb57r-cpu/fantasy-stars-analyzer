@@ -1,6 +1,10 @@
 {
-  "version": "4.8.0",
+  "version": "4.8.1",
   "releases": [
+    {
+      "version": "4.8.1",
+      "summary": "Använd i Lagbygge visar en förhandsgranskning av spelare, lagkort, lås och jämförbar FPTS-prognos innan ett utkast ersätts."
+    },
     {
       "version": "4.8.0",
       "summary": "Omgångsplaneraren och Lagbygge delar spelarurval. Oägda kort markeras och låsta val bevaras vid filterbyte. Simulera ett kortköp och se prognosvinsten över upp till tre omgångar."
