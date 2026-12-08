@@ -1,6 +1,10 @@
 {
-  "version": "4.7.9",
+  "version": "4.8.0",
   "releases": [
+    {
+      "version": "4.8.0",
+      "summary": "Omgångsplaneraren och Lagbygge delar spelarurval. Oägda kort markeras och låsta val bevaras vid filterbyte. Simulera ett kortköp och se prognosvinsten över upp till tre omgångar."
+    },
     {
       "version": "4.7.9",
       "summary": "Lagbygge hämtar nyare NHL-underlag vid återkomst, visar filens uppdateringstid och behåller senast fungerande uppgifter vid nätfel. Påverkade val kan granskas i omräkningsförslaget."
