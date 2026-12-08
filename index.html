@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-title" content="FSA"><title>Fantasy Stars Analyzer 4.8.1</title>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-title" content="FSA"><title>Fantasy Stars Analyzer 4.8.2</title>
 <style>
 :root{font-family:system-ui,-apple-system,sans-serif;color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0c1020;color:#eef0ff}header{padding:24px 17px;background:linear-gradient(120deg,#182345,#43206b)}h1{margin:0;font-size:1.7rem}.wrap{max-width:900px;margin:auto;padding:14px 14px 110px}.panel{background:#171e34;border:1px solid #354060;border-radius:17px;padding:16px;margin-bottom:15px}h2{font-size:1.16rem;margin:0 0 12px}h3{font-size:1rem;margin:15px 0 8px}button,input,select{font:inherit}button{border:0;border-radius:10px;background:#354066;color:#fff;padding:10px 13px;cursor:pointer}button.primary,.active{background:#9d2dd0}button.danger{background:#713046}button:disabled{opacity:.55}input,select{width:100%;min-width:0;background:#10172a;border:1px solid #475475;color:white;border-radius:9px;padding:11px}input:read-only{background:#202944;color:#c6d9ef}label{display:block;color:#c6c9df;font-size:.9rem;margin:8px 0 5px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.full{grid-column:1/-1}.tabs,.actions{display:flex;gap:7px;flex-wrap:wrap}.tabs{margin:12px 0}.note,.muted{color:#b9bfd8;font-size:.87rem;line-height:1.5}.status{margin:12px 0;color:#b8f0d1}.error{color:#ffb1b1}.player{border-top:1px solid #36405d;padding:13px 0;display:flex;justify-content:space-between;gap:12px}.player:first-child{border-top:0}.player strong{font-size:1rem}.score{font-size:1.4rem;font-weight:750;color:#a6f5c6;text-align:right;white-space:nowrap}.score small{display:block;font-size:.7rem;font-weight:400;color:#b9bfd8}.actions{justify-content:flex-end;margin-top:7px}.actions button{padding:7px 9px;font-size:.8rem}.check{display:flex;align-items:center;gap:8px}.check input{width:auto}.check label{margin:0}.pill{display:inline-block;background:#293553;border-radius:6px;padding:2px 6px;font-size:.75rem;margin-left:5px}.hide{display:none}.foot{padding:8px 0 20px}.rank{min-width:31px;font-size:1.05rem;font-weight:800;color:#e7c2ff}.top-player{align-items:center}.top-player .details{flex:1;min-width:0}.top-player .score{min-width:75px}.top-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.app-view{display:none}.app-view.current{display:block}.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:20;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;background:#12192d;border-top:1px solid #455171;padding:8px max(5px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left));box-shadow:0 -6px 22px #0005}.bottom-nav button{min-width:0;padding:9px 1px 7px;background:transparent;color:#b9bfd8;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:10px;font-size:.63rem;line-height:1.15}.bottom-nav button .nav-icon{font-size:1.3rem;line-height:1.2}.bottom-nav button.selected{background:#51246f;color:white}.form-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:15px 0}.metric{background:#222c49;border-radius:12px;padding:12px 7px;text-align:center}.metric strong{display:block;font-size:1.35rem;color:#a6f5c6}.metric small{display:block;font-size:.72rem;color:#c1c6df;margin-top:5px}.chart-wrap{background:#10172a;border:1px solid #354060;border-radius:13px;padding:12px 8px;margin:14px 0}.chart-wrap svg{width:100%;height:auto;display:block}.game-row{display:grid;grid-template-columns:75px 1fr 65px;gap:8px;align-items:center;border-top:1px solid #36405d;padding:12px 0}.game-row strong{color:#a6f5c6;text-align:right}.form-up{color:#a6f5c6}.form-down{color:#ffb1b1}.form-neutral{color:#c1c6df}.form-player{background:#222c49;border-radius:12px;padding:14px;margin-top:12px}.card-item{background:#202944;border:1px solid #3c4868;border-radius:13px;padding:13px;margin:10px 0}.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.card-head strong{font-size:1.05rem}.card-meta{margin-top:5px;color:#bdc7df;font-size:.84rem}.card-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}.card-stat{background:#111a30;border-radius:9px;padding:9px}.card-stat strong{display:block;color:#a6f5c6;font-size:1.1rem}.card-stat small{font-size:.72rem;color:#b9bfd8}.card-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.card-actions button{font-size:.8rem;padding:8px 10px}.card-count{font-size:1.7rem;font-weight:800;color:#a6f5c6}.section-line{border-top:1px solid #36405d;margin:19px 0}.team-pill{display:inline-block;background:#253e57;color:#b7e2ff;border:1px solid #42617c;border-radius:6px;padding:2px 7px;font-size:.76rem;font-weight:700}.team-note{font-size:.76rem;color:#a6f5c6;margin-top:4px}.position-note{color:#e7c2ff;font-size:.76rem;margin-top:4px}.position-editor{background:#222c49;border:1px solid #465378;border-radius:12px;padding:13px;margin:12px 0}.position-editor .actions{justify-content:flex-start}.position-editor button{font-size:.83rem}.inline-position{margin-top:5px}.inline-position button{padding:4px 7px;font-size:.74rem;background:#47315f}@media(max-width:480px){.grid{grid-template-columns:1fr}.score{font-size:1.2rem}.top-player{gap:8px}.rank{min-width:25px}.form-summary{gap:5px}.metric{padding:10px 4px}.metric strong{font-size:1.12rem}}@media(min-width:900px){.bottom-nav{max-width:900px;left:50%;transform:translateX(-50%);border-left:1px solid #455171;border-right:1px solid #455171;border-radius:14px 14px 0 0}}
 .player-availability{display:block;margin-top:4px;font-size:.82rem;font-weight:700;overflow-wrap:anywhere;color:#ffdc91}
@@ -56,6 +56,9 @@
 .lineup-forecast-comparison tbody td{padding-top:2px}
 .lineup-forecast-comparison .player-availability{white-space:normal}
 [data-lineup-compare] select,#lineupAvailableComparison select{min-width:0;width:100%}
+#collectionPurchaseResult{overflow-wrap:anywhere}
+#collectionPurchaseResult ul{padding-inline-start:1rem}
+#collectionUpgrade select,#collectionUpgrade input{max-width:100%;min-width:0}
 </style></head><body>
 <header><h1 class="app-wordmark"><span>Fantasy Stars</span> <span class="wordmark-subtitle"><span class="wordmark-analyzer">Analyzer</span> <small id="wordmarkVersion" class="wordmark-version"></small></span></h1></header><main class="wrap">
 <div id="view-top" class="app-view current" data-view="top"><section class="panel"><div class="top-head"><h2>🏆 Top 50 Fantasy Stars</h2></div><p class="note">Rangordna spelare och lagkort. Manuella Fantasy Stars-positioner används när du filtrerar spelare.</p><div class="tabs" id="topTabs"></div><div class="grid" id="topPlayerControls"><div><label for="topSort">Sortera efter</label><select id="topSort"><option value="level">FPTS/match, vald träningsnivå</option><option value="form">Form, senaste 5</option></select></div><div><label for="topLevel">Träningsnivå</label><select id="topLevel"><option value="base">Otränad</option><option value="bronze">Brons</option><option value="silver">Silver</option><option value="gold" selected>Full guld</option></select></div><div><label for="topMin">Minst antal matcher</label><select id="topMin"><option value="0">Alla spelare</option><option value="5">5 matcher</option><option value="10" selected>10 matcher</option><option value="20">20 matcher</option><option value="30">30 matcher</option></select></div><div><label for="topTeamFilter">NHL-lag</label><select id="topTeamFilter"><option value="">Alla lag</option></select></div></div><div id="topTeamControls" hidden><label for="topTeamSort">Sortera lagkort efter</label><select id="topTeamSort"><option value="season">Säsongssnitt</option><option value="form">Form, senaste 5</option><option value="name">Lagnamn</option></select>
@@ -201,6 +204,10 @@
 </dialog>
 <script id="appReleases" type="application/json">
 [
+  {
+    "version": "4.8.2",
+    "summary": "Jämför ett kortköp med en träningshöjning i Omgångsplaneraren. Se prognosvinsten och ändrade platser över upp till tre omgångar."
+  },
   {
     "version": "4.8.1",
     "summary": "Använd i Lagbygge visar en förhandsgranskning av spelare, lagkort, lås och jämförbar FPTS-prognos innan ett utkast ersätts."
@@ -2454,16 +2461,29 @@ function plannerRounds(games,now){
 const roundPlannerLocks=new Map();
 let activeRoundPlans=new Map();
 let nextRoundPlannerStart=Infinity;
+function collectionLineupResult(ranked,locks,teamPick,baseline){
+  const entries=pickLineup(ranked,locks);
+  const players=new Map(ranked.map(row=>[String(row.player.id),row]));
+  const scores=entries.filter(Boolean).map(entry=>players.get(entry.id)?.score);
+  const score=scores.every(Number.isFinite)&&Number.isFinite(teamPick?.score)
+    ? scores.reduce((sum,value)=>sum+value,teamPick.score):null;
+  const changes=baseline?entries.flatMap((entry,index)=>entry?.id===baseline.entries[index]?.id?[]:[{
+    slot:lineupSlots[index]==='D'?`Back ${index+1}`:lineupSlots[index],
+    before:baseline.entries[index]?.name??'Tom plats',after:entry?.name??'Tom plats',
+  }]):[];
+  return {entries,score,changes,incomplete:entries.some(entry=>!entry),
+    gain:Number.isFinite(score)&&Number.isFinite(baseline?.score)?score-baseline.score:null};
+}
 function collectionUpgradesForRound(plan,ownedIds){
-  const {locks,ranked,players,reports}=plan;
+  const {locks,ranked,players,reports,teamPick}=plan;
   const owned=ranked.filter(row=>lineupPoolIncludes(row.player.id,ownedIds));
-  const ownedLocks=new Map([...locks.slots].filter(([,entry])=>lineupPoolIncludes(entry.id,ownedIds)));
-  const entries=pickLineup(owned,ownedLocks);
-  const scoreLineup=slots=>slots.reduce((sum,entry,index)=>{
-    const row=players.get(entry?.id);
-    return sum+(row&&fitsSlot(row,lineupSlots[index])?row.score:0);
-  },0);
-  const baseline=scoreLineup(entries);
+  const ownedLocks=plan.collectionLocks??locks.slots;
+  const invalidLock=[...ownedLocks].find(([index,entry])=>
+    !lineupPoolIncludes(entry.id,ownedIds)||!fitsSlot(players.get(String(entry.id))??{},lineupSlots[index])||
+    !Number.isFinite(players.get(String(entry.id))?.score));
+  const reason=invalidLock?`Låset för ${invalidLock[1].name} kan inte användas i grundlaget`:
+    !Number.isFinite(teamPick?.score)?'Lagkortets prognos saknas':null;
+  const baseline=reason?{score:null}:collectionLineupResult(owned,ownedLocks,teamPick);
   const order=new Map(ranked.map((row,index)=>[row,index]));
   const candidates=new Map();
   let best=null;
@@ -2471,25 +2491,43 @@ function collectionUpgradesForRound(plan,ownedIds){
     const id=String(row.player.id);
     if(ownedIds.has(id)||row.player.rosterStatus==='outside')continue;
     const evidence=playerAvailabilityForMatch(row.player,reports.get(row.gameId));
-    if(!evidence?.projected||evidence.status){
-      candidates.set(id,{row,gain:null});
+    if(reason||!evidence?.projected||evidence.status){
+      candidates.set(id,{row,gain:null,reason:reason??'Preliminärt spelbesked saknas'});
       continue;
     }
     const withCandidate=[...owned,row].sort((a,b)=>order.get(a)-order.get(b));
-    const picks=pickLineup(withCandidate,ownedLocks);
-    const slot=picks.findIndex(entry=>entry?.id===id);
-    const gain=slot<0?0:Math.max(0,scoreLineup(picks)-baseline);
-    const newIds=new Set(picks.filter(Boolean).map(entry=>entry.id));
-    const replaced=entries.find(entry=>entry&&!newIds.has(entry.id));
-    const changes=picks.flatMap((entry,index)=>entry?.id===entries[index]?.id?[]:[{
-      slot:lineupSlots[index]==='D'?`Back ${index+1}`:lineupSlots[index],
-      before:entries[index]?.name??'Tom plats',after:entry?.name??'Tom plats',
-    }]);
-    const result={row,evidence,gain,slot:lineupSlots[slot],replaced,changes};
+    const outcome=collectionLineupResult(withCandidate,ownedLocks,teamPick,baseline);
+    const slot=outcome.entries.findIndex(entry=>entry?.id===id);
+    const newIds=new Set(outcome.entries.filter(Boolean).map(entry=>entry.id));
+    const replaced=baseline.entries.find(entry=>entry&&!newIds.has(entry.id));
+    const result={...outcome,row,evidence,slot:lineupSlots[slot],replaced};
     candidates.set(id,result);
-    if(gain>(best?.gain??0))best=result;
+    if(result.gain>(best?.gain??0))best=result;
   }
-  return {best,candidates};
+  return {best,candidates,baseline,reason,owned,ownedLocks};
+}
+function collectionMissingPlayer(plan,baseline,player){
+  const scheduled=plan.scheduledGames??plan.games;
+  if(player.team&&player.rosterStatus!=='outside'&&scheduled?.length&&
+    !plan.matchups.has(player.team)&&!scheduled.some(game=>game.home===player.team||game.away===player.team)){
+    return {...baseline,gain:Number.isFinite(baseline.score)?0:null,reason:'Ingen match'};
+  }
+  return {gain:null,reason:'Spelarens prognosunderlag saknas'};
+}
+function collectionTrainingResult(round,player,category,level){
+  const {plan,baseline,reason,owned,ownedLocks}=round;
+  if(reason)return {gain:null,reason};
+  const row=plan.players.get(String(player.id));
+  if(!row)return collectionMissingPlayer(plan,baseline,player);
+  const evidence=playerAvailabilityForMatch(player,plan.reports.get(row.gameId));
+  if(!evidence?.projected||evidence.status)return {gain:null,reason:'Preliminärt spelbesked saknas'};
+  const training={...row.categoryTraining,[category]:level};
+  const weights=weightsWithTraining(plan.weights,training);
+  const trained={...row,...lineupScore(player,row.opponent,weights,lineupData)};
+  if(!Number.isFinite(trained.score))return {gain:null,reason:'Träningsprognosen saknas'};
+  const ranked=owned.map(candidate=>candidate===row?trained:candidate)
+    .sort((a,b)=>b.score-a.score||a.player.name.localeCompare(b.player.name,'sv'));
+  return collectionLineupResult(ranked,ownedLocks,plan.teamPick,baseline);
 }
 function collectionPurchaseOptions(rounds){
   const players=new Map();
@@ -2497,40 +2535,96 @@ function collectionPurchaseOptions(rounds){
     for(const [id,{row}] of candidates)players.set(id,row.player);
   }
   return [...players].map(([id,player])=>{
-    const roundsForCard=[...rounds].map(([date,{plan,candidates}])=>{
-      const result=candidates.get(id);
-      if(result)return {date,result};
-      const match=plan.matchups.get(player.team);
-      return {date,reason:match?'Utanför omgångens prognos':'Ingen kommande match i omgångens underlag'};
-    });
-    const verified=roundsForCard.filter(({result})=>Number.isFinite(result?.gain));
+    const roundsForCard=[...rounds].map(([date,{plan,candidates,baseline,reason}])=>({
+      date,result:candidates.get(id)??(reason?{gain:null,reason}:collectionMissingPlayer(plan,baseline,player)),
+    }));
+    const verified=roundsForCard.filter(({result})=>Number.isFinite(result.gain));
     return {id,player,rounds:roundsForCard,verified:verified.length,
       gain:verified.reduce((sum,{result})=>sum+result.gain,0)};
   }).sort((a,b)=>b.gain-a.gain||b.verified-a.verified||a.player.name.localeCompare(b.player.name,'sv'));
 }
+function collectionComparisonTotals(rounds){
+  const comparable=rounds.filter(({purchase,training})=>Number.isFinite(purchase?.gain)&&Number.isFinite(training?.gain));
+  return {dates:comparable.map(round=>round.date),
+    purchase:comparable.reduce((sum,round)=>sum+round.purchase.gain,0),
+    training:comparable.reduce((sum,round)=>sum+round.training.gain,0)};
+}
 let collectionPurchaseChoices=[];
+let collectionSimulationRounds=new Map();
+let collectionTrainingChoices=[];
+function collectionTrainingSelection(){
+  const player=collectionTrainingChoices.find(player=>String(player.id)===$('collectionTrainingCard').value);
+  const category=$('collectionTrainingCategory').value;
+  const level=$('collectionTrainingLevel').value;
+  const weights=collectionSimulationRounds.values().next().value?.plan.weights;
+  const training=player&&categoryTrainingFor(savedCardFor(player));
+  const categoryWeight=player&&weights?weightsWithTraining(weights,training)[category]:null;
+  const current=Object.keys(levelWeights).find(key=>levelWeights[key][category]===categoryWeight);
+  const levels=Object.keys(levelWeights).filter(key=>current&&levelWeights[key][category]>levelWeights[current][category]);
+  return {player,category,level,current,levels};
+}
+function syncCollectionTrainingLevel(previous){
+  const {current,levels}=collectionTrainingSelection();
+  const select=$('collectionTrainingLevel');
+  select.innerHTML='<option value="">Välj högre nivå</option>'+levels.map(key=>
+    `<option value="${key}">${trainingLabels[key]}</option>`).join('');
+  select.value=levels.includes(previous)?previous:'';
+  select.disabled=!levels.length;
+  $('collectionTrainingCurrent').textContent=current?
+    `Nuvarande nivå: ${trainingLabels[current]}${levels.length?'':' · Högsta nivån'}`:'';
+}
+function renderCollectionSimulationResult(result){
+  if(!Number.isFinite(result.gain))return `Saknar underlag · ${esc(result.reason??'Prognos saknas')}`;
+  return `<strong>${fmt(result.score)} FPTS · ${forecastDifference(0,result.gain)} FPTS i skillnad</strong>
+    ${result.reason?` · ${esc(result.reason)}`:''}
+    ${result.changes.length?`<ul>${result.changes.map(({slot,before,after})=>
+      `<li>${esc(slot)} · ${esc(before)} → ${esc(after)}</li>`).join('')}</ul>`:' · Samma uppställning'}`;
+}
 function renderCollectionPurchase(){
   const target=$('collectionPurchaseResult');
   if(!target)return;
   const card=collectionPurchaseChoices.find(choice=>choice.id===$('collectionPurchaseCard').value);
-  if(!card){target.innerHTML='';return;}
-  target.innerHTML=`<p class="note"><strong>${card.verified?
-    `${forecastDifference(0,card.gain)} FPTS i beräknad total förbättring`:'Ingen total förbättring kan beräknas'}</strong>
-    · ${card.verified} av ${card.rounds.length} omgångar med beräknad effekt.</p>
-    <ul class="note">${card.rounds.map(({date,result,reason})=>{
-      if(!Number.isFinite(result?.gain))return `<li><strong>${esc(date)}</strong> · ${reason??'Preliminärt spelbesked saknas'}. Ingen effekt inräknad.</li>`;
-      return `<li><strong>${esc(date)} · ${forecastDifference(0,result.gain)} FPTS</strong>
-        ${result.changes.length?`<ul>${result.changes.map(({slot,before,after})=>
-          `<li>${esc(slot)} · ${esc(before)} → ${esc(after)}</li>`).join('')}</ul>`:' · Laget förblir detsamma.'}</li>`;
-    }).join('')}</ul>`;
+  const {player,category,level,levels}=collectionTrainingSelection();
+  const trainingSelected=player&&levels.includes(level);
+  if(!card&&!trainingSelected){target.innerHTML='';return;}
+  const purchases=new Map(card?.rounds.map(({date,result})=>[date,result]));
+  const rounds=[...collectionSimulationRounds].map(([date,round])=>({date,baseline:round.baseline,reason:round.reason,
+    purchase:purchases.get(date),training:trainingSelected?collectionTrainingResult(round,player,category,level):null}));
+  const totals=collectionComparisonTotals(rounds);
+  const cost=(id)=>{
+    const input=$(id);
+    return input.value!==''&&input.validity.valid?` · Angiven kostnad ${fmt(Number(input.value))}`:'';
+  };
+  let total;
+  if(card&&trainingSelected){
+    total=totals.dates.length?
+      `Jämförbar total (${totals.dates.map(esc).join(', ')}) · Köp ${forecastDifference(0,totals.purchase)} FPTS · Träning ${forecastDifference(0,totals.training)} FPTS`:
+      'Ingen omgång har underlag för båda alternativen.';
+  }else{
+    const verified=rounds.map(round=>card?round.purchase:round.training).filter(result=>Number.isFinite(result?.gain));
+    total=verified.length?`Total skillnad ${forecastDifference(0,verified.reduce((sum,result)=>sum+result.gain,0))} FPTS · ${verified.length} av ${rounds.length} omgångar`:
+      'Ingen total skillnad kan beräknas.';
+  }
+  target.innerHTML=`${card?`<p class="note">Köp · ${esc(card.player.name)}${cost('collectionPurchaseCost')}</p>`:''}
+    ${trainingSelected?`<p class="note">Träning · ${esc(player.name)} · ${esc(trainingCategories[category])} till ${trainingLabels[level]}${cost('collectionTrainingCost')}</p>`:''}
+    <p class="note"><strong>${total}</strong></p>
+    <ul class="note">${rounds.map(({date,baseline,reason,purchase,training})=>`<li><strong>${esc(date)}</strong> · Grundlag ${Number.isFinite(baseline.score)?
+      `${fmt(baseline.score)} FPTS${baseline.incomplete?' · Ofullständig uppställning':''}`:`saknar underlag${reason?' · '+esc(reason):''}`}
+      <ul>${purchase?`<li>Köp · ${renderCollectionSimulationResult(purchase)}</li>`:''}
+      ${training?`<li>Träning · ${renderCollectionSimulationResult(training)}</li>`:''}</ul></li>`).join('')}</ul>`;
 }
 function renderCollectionUpgrade(rounds,ownedIds){
-  const target=$('collectionUpgrade'),previous=$('collectionPurchaseCard')?.value;
+  const target=$('collectionUpgrade');
+  const fields=['collectionPurchaseCard','collectionPurchaseCost','collectionTrainingCard','collectionTrainingCategory','collectionTrainingLevel','collectionTrainingCost'];
+  const previous=new Map(fields.map(id=>[id,$(id)?.value]));
   const wasOpen=target.querySelector('details')?.open;
   target.hidden=!rounds.size;
-  if(!rounds.size){target.innerHTML='';collectionPurchaseChoices=[];return;}
+  if(!rounds.size){target.innerHTML='';collectionPurchaseChoices=[];collectionTrainingChoices=[];collectionSimulationRounds=new Map();return;}
   const evaluated=new Map([...rounds].map(([date,plan])=>[date,{plan,...collectionUpgradesForRound(plan,ownedIds)}]));
+  collectionSimulationRounds=evaluated;
   collectionPurchaseChoices=collectionPurchaseOptions(evaluated);
+  collectionTrainingChoices=nhl.filter(player=>ownedIds.has(String(player.id)))
+    .sort((a,b)=>a.name.localeCompare(b.name,'sv'));
   target.innerHTML=`<h3 id="collectionUpgradeTitle">Bästa tillskottet per omgång</h3>
     <p class="note">Jämför med ett lag byggt av dina ägda kort och behåller låsta ägda val. Spelaren måste finnas i NHL:s preliminära uppställning för matchen. Uppställningen kan ändras före nedsläpp.</p>
     <ul class="note">${[...evaluated].map(([date,{best}])=>{
@@ -2542,17 +2636,37 @@ function renderCollectionUpgrade(rounds,ownedIds){
         <a href="${esc(evidence.source)}" target="_blank" rel="noopener">NHL:s preliminära uppställning</a></li>`;
     }).join('')}</ul>
     <details class="form-player"${wasOpen?' open':''}><summary>Simulera ett kortköp</summary>
-      ${collectionPurchaseChoices.length?`<label for="collectionPurchaseCard">Saknat kort för ${rounds.size} ${rounds.size===1?'omgång':'omgångar'}</label>
-      <select id="collectionPurchaseCard">${collectionPurchaseChoices.map(({id,player,gain,verified})=>
-        `<option value="${esc(id)}">${esc(player.name)} · ${verified?forecastDifference(0,gain)+' FPTS':'Effekt okänd'}</option>`).join('')}</select>
-      <div id="collectionPurchaseResult" aria-live="polite"></div>`:'<p class="note">Inga saknade kort finns i omgångarnas prognosunderlag.</p>'}
+      <p class="note">Jämför ett köp och en träningshöjning mot samma lag av ägda kort.</p>
+      <label for="collectionPurchaseCard">Oägt kort</label>
+      <select id="collectionPurchaseCard"${collectionPurchaseChoices.length?'':' disabled'}>
+        <option value="">${collectionPurchaseChoices.length?'Välj kort att köpa':'Inga oägda kort i prognosunderlaget'}</option>
+        ${collectionPurchaseChoices.map(({id,player})=>`<option value="${esc(id)}">${esc(player.name)}</option>`).join('')}
+      </select>
+      <label for="collectionPurchaseCost">Kostnad för köp (frivilligt)</label>
+      <input id="collectionPurchaseCost" type="number" min="0" step="any" inputmode="decimal">
+      <label for="collectionTrainingCard">Ägt kort att träna</label>
+      <select id="collectionTrainingCard"><option value="">Välj ägt kort</option>
+        ${collectionTrainingChoices.map(player=>`<option value="${esc(player.id)}">${esc(player.name)}</option>`).join('')}
+      </select>
+      <label for="collectionTrainingCategory">Träningskategori</label>
+      <select id="collectionTrainingCategory">${Object.entries(trainingCategories).map(([key,label])=>
+        `<option value="${key}">${label}</option>`).join('')}</select>
+      <p class="note" id="collectionTrainingCurrent"></p>
+      <label for="collectionTrainingLevel">Ny nivå</label>
+      <select id="collectionTrainingLevel"></select>
+      <label for="collectionTrainingCost">Kostnad för träning (frivilligt)</label>
+      <input id="collectionTrainingCost" type="number" min="0" step="any" inputmode="decimal">
+      <div id="collectionPurchaseResult" aria-live="polite"></div>
     </details>`;
-  const select=$('collectionPurchaseCard');
-  if(select){
-    if(collectionPurchaseChoices.some(row=>row.id===previous))select.value=previous;
-    renderCollectionPurchase();
+  for(const id of fields){
+    const value=previous.get(id);
+    const field=$(id);
+    if(value!==undefined&&(field.tagName!=='SELECT'||[...field.options].some(option=>option.value===value)))field.value=value;
   }
+  syncCollectionTrainingLevel(previous.get('collectionTrainingLevel'));
+  renderCollectionPurchase();
 }
+
 function renderRoundPlanner(now=Date.now(),readOnly=false){
   if(!$('roundPlanner').open)return;
   const status=$('roundPlannerStatus'),results=$('roundPlannerResults');
@@ -2561,7 +2675,8 @@ function renderRoundPlanner(now=Date.now(),readOnly=false){
   const pool=$('lineupPool').value,ownedOnly=pool==='owned';
   syncLineupPool(pool);
   const ownedIds=ownedLineupIds(),poolIds=ownedOnly?ownedIds:null;
-  const groups=plannerRounds(extendedLineupGames(),now);
+  const allGames=extendedLineupGames();
+  const groups=plannerRounds(allGames,now);
   activeRoundPlans=new Map();
   nextRoundPlannerStart=Math.min(Infinity,...[...groups.values()].flatMap(games=>games.map(game=>Date.parse(game.start))));
   for(const date of roundPlannerLocks.keys()){
@@ -2589,7 +2704,7 @@ function renderRoundPlanner(now=Date.now(),readOnly=false){
     const teamPick=locks.team?teams.find(row=>row.team.code===locks.team.code):teams[0];
     const team=teamPick?.team??locks.team;
     const score=entries.reduce((sum,entry)=>sum+(players.get(entry?.id)?.score??0),teamPick?.score??0);
-    activeRoundPlans.set(date,{pool,entries,locks,excludedLocks,ownedIds,matchups,reports,players,ranked,teams,team,teamPick,score,games});
+    activeRoundPlans.set(date,{pool,entries,locks,excludedLocks,ownedIds,matchups,reports,players,ranked,teams,team,teamPick,score,games,weights,collectionLocks:storedLocks.slots,scheduledGames:allGames.filter(game=>game.date===date)});
   }
   const total=[...activeRoundPlans.values()].reduce((sum,plan)=>sum+plan.score,0);
   status.textContent=`Urval: ${lineupPoolLabels[pool]} · Total prognos för ${groups.size} av 3 kommande omgångar · ${fmt(total)} FPTS`;
@@ -3245,7 +3360,8 @@ $('lineupFlexOptions').addEventListener('click',event=>{
 $('roundPlanner').addEventListener('toggle',()=>renderRoundPlanner());
 $('roundPlannerResults').addEventListener('click',handleRoundPlannerAction);
 $('collectionUpgrade').addEventListener('change',event=>{
-  if(event.target.id==='collectionPurchaseCard')renderCollectionPurchase();
+  if(['collectionTrainingCard','collectionTrainingCategory'].includes(event.target.id))syncCollectionTrainingLevel();
+  renderCollectionPurchase();
 });
 $('lineupHistory').addEventListener('toggle',()=>{if($('lineupHistory').open)loadLineupResults();});
 $('lineupSave').addEventListener('click',()=>saveLineup());

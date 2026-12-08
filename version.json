@@ -1,6 +1,10 @@
 {
-  "version": "4.8.1",
+  "version": "4.8.2",
   "releases": [
+    {
+      "version": "4.8.2",
+      "summary": "Jämför ett kortköp med en träningshöjning i Omgångsplaneraren. Se prognosvinsten och ändrade platser över upp till tre omgångar."
+    },
     {
       "version": "4.8.1",
       "summary": "Använd i Lagbygge visar en förhandsgranskning av spelare, lagkort, lås och jämförbar FPTS-prognos innan ett utkast ersätts."
