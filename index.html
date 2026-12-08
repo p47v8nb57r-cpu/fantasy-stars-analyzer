@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-title" content="FSA"><title>Fantasy Stars Analyzer 4.7.9</title>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-title" content="FSA"><title>Fantasy Stars Analyzer 4.8.0</title>
 <style>
 :root{font-family:system-ui,-apple-system,sans-serif;color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0c1020;color:#eef0ff}header{padding:24px 17px;background:linear-gradient(120deg,#182345,#43206b)}h1{margin:0;font-size:1.7rem}.wrap{max-width:900px;margin:auto;padding:14px 14px 110px}.panel{background:#171e34;border:1px solid #354060;border-radius:17px;padding:16px;margin-bottom:15px}h2{font-size:1.16rem;margin:0 0 12px}h3{font-size:1rem;margin:15px 0 8px}button,input,select{font:inherit}button{border:0;border-radius:10px;background:#354066;color:#fff;padding:10px 13px;cursor:pointer}button.primary,.active{background:#9d2dd0}button.danger{background:#713046}button:disabled{opacity:.55}input,select{width:100%;min-width:0;background:#10172a;border:1px solid #475475;color:white;border-radius:9px;padding:11px}input:read-only{background:#202944;color:#c6d9ef}label{display:block;color:#c6c9df;font-size:.9rem;margin:8px 0 5px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.full{grid-column:1/-1}.tabs,.actions{display:flex;gap:7px;flex-wrap:wrap}.tabs{margin:12px 0}.note,.muted{color:#b9bfd8;font-size:.87rem;line-height:1.5}.status{margin:12px 0;color:#b8f0d1}.error{color:#ffb1b1}.player{border-top:1px solid #36405d;padding:13px 0;display:flex;justify-content:space-between;gap:12px}.player:first-child{border-top:0}.player strong{font-size:1rem}.score{font-size:1.4rem;font-weight:750;color:#a6f5c6;text-align:right;white-space:nowrap}.score small{display:block;font-size:.7rem;font-weight:400;color:#b9bfd8}.actions{justify-content:flex-end;margin-top:7px}.actions button{padding:7px 9px;font-size:.8rem}.check{display:flex;align-items:center;gap:8px}.check input{width:auto}.check label{margin:0}.pill{display:inline-block;background:#293553;border-radius:6px;padding:2px 6px;font-size:.75rem;margin-left:5px}.hide{display:none}.foot{padding:8px 0 20px}.rank{min-width:31px;font-size:1.05rem;font-weight:800;color:#e7c2ff}.top-player{align-items:center}.top-player .details{flex:1;min-width:0}.top-player .score{min-width:75px}.top-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.app-view{display:none}.app-view.current{display:block}.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:20;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;background:#12192d;border-top:1px solid #455171;padding:8px max(5px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left));box-shadow:0 -6px 22px #0005}.bottom-nav button{min-width:0;padding:9px 1px 7px;background:transparent;color:#b9bfd8;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:10px;font-size:.63rem;line-height:1.15}.bottom-nav button .nav-icon{font-size:1.3rem;line-height:1.2}.bottom-nav button.selected{background:#51246f;color:white}.form-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:15px 0}.metric{background:#222c49;border-radius:12px;padding:12px 7px;text-align:center}.metric strong{display:block;font-size:1.35rem;color:#a6f5c6}.metric small{display:block;font-size:.72rem;color:#c1c6df;margin-top:5px}.chart-wrap{background:#10172a;border:1px solid #354060;border-radius:13px;padding:12px 8px;margin:14px 0}.chart-wrap svg{width:100%;height:auto;display:block}.game-row{display:grid;grid-template-columns:75px 1fr 65px;gap:8px;align-items:center;border-top:1px solid #36405d;padding:12px 0}.game-row strong{color:#a6f5c6;text-align:right}.form-up{color:#a6f5c6}.form-down{color:#ffb1b1}.form-neutral{color:#c1c6df}.form-player{background:#222c49;border-radius:12px;padding:14px;margin-top:12px}.card-item{background:#202944;border:1px solid #3c4868;border-radius:13px;padding:13px;margin:10px 0}.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.card-head strong{font-size:1.05rem}.card-meta{margin-top:5px;color:#bdc7df;font-size:.84rem}.card-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}.card-stat{background:#111a30;border-radius:9px;padding:9px}.card-stat strong{display:block;color:#a6f5c6;font-size:1.1rem}.card-stat small{font-size:.72rem;color:#b9bfd8}.card-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.card-actions button{font-size:.8rem;padding:8px 10px}.card-count{font-size:1.7rem;font-weight:800;color:#a6f5c6}.section-line{border-top:1px solid #36405d;margin:19px 0}.team-pill{display:inline-block;background:#253e57;color:#b7e2ff;border:1px solid #42617c;border-radius:6px;padding:2px 7px;font-size:.76rem;font-weight:700}.team-note{font-size:.76rem;color:#a6f5c6;margin-top:4px}.position-note{color:#e7c2ff;font-size:.76rem;margin-top:4px}.position-editor{background:#222c49;border:1px solid #465378;border-radius:12px;padding:13px;margin:12px 0}.position-editor .actions{justify-content:flex-start}.position-editor button{font-size:.83rem}.inline-position{margin-top:5px}.inline-position button{padding:4px 7px;font-size:.74rem;background:#47315f}@media(max-width:480px){.grid{grid-template-columns:1fr}.score{font-size:1.2rem}.top-player{gap:8px}.rank{min-width:25px}.form-summary{gap:5px}.metric{padding:10px 4px}.metric strong{font-size:1.12rem}}@media(min-width:900px){.bottom-nav{max-width:900px;left:50%;transform:translateX(-50%);border-left:1px solid #455171;border-right:1px solid #455171;border-radius:14px 14px 0 0}}
 .player-availability{display:block;margin-top:4px;font-size:.82rem;font-weight:700;overflow-wrap:anywhere;color:#ffdc91}
@@ -106,9 +106,12 @@
 <p id="lineupStatus" class="note" role="status"></p>
 <div class="actions" id="lineupActions" hidden><button type="button" id="lineupSave" class="primary">Spara laget</button><button type="button" id="lineupSaveReserve" hidden>Spara som reservförslag</button><button type="button" id="lineupNew">Nytt förslag</button><button type="button" id="lineupRestore" hidden>Visa sparat lag</button></div>
 <p id="lineupMessage" class="note" role="status"></p>
+<div id="lineupExcluded" aria-live="polite"></div>
 <details id="roundPlanner" class="form-player">
   <summary>Omgångsplaneraren</summary>
-  <p class="note">Varje omgång får en egen uppställning från dina ägda spelarkort, med träningsnivån ovan. Lås gäller för den valda omgången medan appen är öppen.</p>
+  <label for="roundPlannerPool">Urval av utespelare</label>
+  <select id="roundPlannerPool"><option value="all">Alla spelare</option><option value="owned">Mina ägda kort</option></select>
+  <p class="note">Varje omgång får en egen uppställning med träningsnivån ovan. Lås gäller för den valda omgången medan appen är öppen.</p>
   <p id="roundPlannerStatus" class="note" role="status"></p>
   <div id="roundPlannerResults"></div>
   <section id="collectionUpgrade" class="form-player" aria-labelledby="collectionUpgradeTitle" hidden></section>
@@ -198,6 +201,10 @@
 </dialog>
 <script id="appReleases" type="application/json">
 [
+  {
+    "version": "4.8.0",
+    "summary": "Omgångsplaneraren och Lagbygge delar spelarurval. Oägda kort markeras och låsta val bevaras vid filterbyte. Simulera ett kortköp och se prognosvinsten över upp till tre omgångar."
+  },
   {
     "version": "4.7.9",
     "summary": "Lagbygge hämtar nyare NHL-underlag vid återkomst, visar filens uppdateringstid och behåller senast fungerande uppgifter vid nätfel. Påverkade val kan granskas i omräkningsförslaget."
@@ -1346,8 +1353,9 @@ function lineupLockButton(slot,locked,name){
 }
 function toggleLineupLock(slot){
   if(!activeLineup)return;
-  const {draftKey,entries,teamEntry,locks}=activeLineup;
-  const next={slots:new Map(locks.slots),team:locks.team};
+  const {key,draftKey,entries,teamEntry}=activeLineup;
+  const stored=getLineupLocks(draftKey,savedLineups[key]);
+  const next={slots:new Map(stored.slots),team:stored.team};
   let locked;
   if(slot==='team'){
     if(!teamEntry)return;
@@ -1355,7 +1363,7 @@ function toggleLineupLock(slot){
     locked=Boolean(next.team);
   }else{
     const index=Number(slot);
-    if(!Number.isInteger(index)||!lineupSlots[index]||!entries[index])return;
+    if(!Number.isInteger(index)||!lineupSlots[index]||(!entries[index]&&!next.slots.has(index)))return;
     if(next.slots.has(index)){next.slots.delete(index);locked=false;}
     else{next.slots.set(index,entries[index]);locked=true;}
   }
@@ -1620,6 +1628,7 @@ function lineupComparisonExplanation(rows){
 }
 function lineupComparisonTable(rows){
   if(rows[0].id===rows[1].id)return '<p class="note">Välj två olika spelare.</p>';
+  const owned=ownedLineupIds();
   const values=[
     ['Prognos',row=>Number.isFinite(row.score)?fmt(row.score)+' FPTS':'Prognos saknas'],
     ['Spelstatus',row=>playerAvailabilityBadge(row.player,row.evidence??null)||'Spelstatus obekräftad'],
@@ -1642,7 +1651,7 @@ function lineupComparisonTable(rows){
     `<p class="note">Skillnad för ${esc(rows[1].name)} <strong>${forecastDifference(rows[0].score,rows[1].score)} FPTS</strong></p>`:'';
   return `${difference}${lineupComparisonExplanation(rows)}<div class="lineup-forecast-comparison">
     <table class="scout-compare" aria-label="Spelarjämförelse för lagplats"><thead><tr>
-      ${rows.map(row=>`<th scope="col">${esc(row.name)}</th>`).join('')}
+      ${rows.map(row=>`<th scope="col">${esc(row.name)}${lineupOwnershipBadge(row.id,owned)}</th>`).join('')}
     </tr></thead>${values.map(([label,format])=>`<tbody><tr><th scope="rowgroup" colspan="2">${label}</th></tr>
       <tr>${rows.map(row=>`<td>${format(row)}</td>`).join('')}</tr></tbody>`).join('')}</table>
   </div>`;
@@ -1659,9 +1668,33 @@ function renderLineupReplacementComparison(rows,index){
     <div data-lineup-compare-results aria-live="polite">${lineupComparisonTable([rows[0],preferred])}</div>
   </details>`;
 }
+const lineupPoolLabels={all:'Alla spelare',owned:'Mina ägda kort'};
+function lineupDraftKeyForPool(key,pool){
+  return pool==='owned'?ownedLineupDraftKey(key):key;
+}
+function lineupPoolIncludes(id,ownedIds){
+  return !ownedIds||ownedIds.has(String(id));
+}
+function syncLineupPool(pool){
+  $('lineupPool').value=pool;
+  $('roundPlannerPool').value=pool;
+}
 function ownedLineupIds(){
   return new Set(cards.filter(card=>card?.owned&&!card.sample)
     .map(card=>findNhl(card)?.id).filter(id=>id!=null).map(String));
+}
+function lineupOwnershipBadge(id,owned){
+  return id!=null&&!owned.has(String(id))?' <span class="pill">Ägs ej</span>':'';
+}
+function lineupExcludedLocks(locks,poolIds){
+  return new Map([...locks.slots].filter(([,entry])=>!lineupPoolIncludes(entry.id,poolIds)));
+}
+function renderLineupExcluded(excluded,entries,attribute){
+  if(!excluded.size&&!entries.length)return '';
+  return `<ul class="note">${[...excluded].map(([index,entry])=>
+    `<li><strong>${esc(entry.name)}</strong> · Låst val utanför urvalet.
+      <button type="button" ${attribute}="${index}" aria-label="Lås upp ${esc(entry.name)}">Lås upp</button></li>`).join('')}
+    ${entries.map(entry=>`<li><strong>${esc(entry.name)}</strong> · Sparat val utanför urvalet.</li>`).join('')}</ul>`;
 }
 function lineupAbsenceReason(player,evidence){
   if(availabilityExcludesPlayer(evidence))return evidence?.status?lineupAvailabilityLabel(evidence.status):'Senast rapporterad skadad';
@@ -1672,7 +1705,7 @@ function rankLineupPlayers(matchups,reports,weights,ownedIds){
   const ranked=[];
   for(const player of nhl){
     const game=matchups.get(player.team);
-    if(!game||player.id==null||player.games<=0||(ownedIds&&!ownedIds.has(String(player.id))))continue;
+    if(!game||player.id==null||player.games<=0||!lineupPoolIncludes(player.id,ownedIds))continue;
     const evidence=playerAvailabilityForMatch(player,reports.get(game.gameId));
     if(lineupAbsenceReason(player,evidence))continue;
     const position=positionChoiceFor(player);
@@ -1727,7 +1760,7 @@ function showAvailableCardComparison(id){
   });
   panel.querySelector('h3').focus();
 }
-function renderLineup(requestedDate,readOnly=false){
+function renderLineup(requestedDate,readOnly=false,preserveSelection=readOnly){
   const select=$('lineupDate'),status=$('lineupStatus'),results=$('lineupResults');
   const season=$('season').value,previous=requestedDate??select.value,now=Date.now();
   if(!readOnly){
@@ -1743,7 +1776,7 @@ function renderLineup(requestedDate,readOnly=false){
     savedLineups[season+':'+game.date]||lineupDrafts.has(ownedLineupDraftKey(season+':'+game.date)));
   const next=games.find(game=>!gameProgress(game,now))?.date;
   const savedDates=Object.keys(savedLineups).filter(key=>key.startsWith(season+':')).map(key=>key.slice(9));
-  const preserved=readOnly&&activeLineup?.key===season+':'+previous?activeLineup:null;
+  const preserved=preserveSelection&&activeLineup?.key===season+':'+previous?activeLineup:null;
   const dates=[...new Set([...games.map(game=>game.date),...savedDates,...(preserved?[previous]:[])])].sort();
   select.innerHTML=dates.length?dates.map(date=>{
     const round=games.filter(game=>game.date===date);
@@ -1755,6 +1788,7 @@ function renderLineup(requestedDate,readOnly=false){
   $('lineupSchedule').innerHTML='';
   $('lineupAvailability').innerHTML='';
   results.innerHTML='';
+  $('lineupExcluded').innerHTML='';
   if(!dates.length){
     renderRoundPlanner(now,readOnly);
     renderLineupReminder(now);
@@ -1771,11 +1805,16 @@ function renderLineup(requestedDate,readOnly=false){
   select.value=dates.includes(previous)?previous:next||dates[dates.length-1];
   renderLineupReminder(now);
   const key=season+':'+select.value,saved=savedLineups[key];
-  const ownedOnly=$('lineupPool').value==='owned';
-  const draftKey=ownedOnly?ownedLineupDraftKey(key):key;
-  const ownedIds=ownedOnly?ownedLineupIds():null;
+  const pool=$('lineupPool').value,ownedOnly=pool==='owned';
+  const draftKey=lineupDraftKeyForPool(key,pool);
+  const owned=ownedLineupIds(),ownedIds=ownedOnly?owned:null;
   const draftLocks=getLineupLocks(draftKey,saved);
-  const locks=ownedOnly?{...draftLocks,slots:new Map([...draftLocks.slots].filter(([,entry])=>ownedIds.has(String(entry.id))))}:draftLocks;
+  const excludedLocks=lineupExcludedLocks(draftLocks,ownedIds);
+  const locks=excludedLocks.size?{...draftLocks,slots:new Map([...draftLocks.slots].filter(([index])=>!excludedLocks.has(index)))}:draftLocks;
+  const excludedIds=new Set([...excludedLocks.values()].map(entry=>String(entry.id)));
+  const excludedSaved=(saved?.slots??[]).filter(entry=>entry&&!lineupPoolIncludes(entry.id,ownedIds)&&!excludedIds.has(String(entry.id)));
+  $('lineupExcluded').innerHTML=renderLineupExcluded(excludedLocks,excludedSaved,'data-lineup-excluded-lock')+
+    (excludedLocks.size?'<p class="note">Lås upp valet eller byt urval innan du sparar laget.</p>':'');
   const levelSelect=$('lineupLevel');
   const level=levelWeights[levelSelect.value]?levelSelect.value:'gold';
   renderRoundPlanner(now,readOnly);
@@ -1810,7 +1849,7 @@ function renderLineup(requestedDate,readOnly=false){
     return candidate&&fitsSlot(candidate,lineupSlots[i])?candidate:null;
   });
   const comparisons=new Map();
-  activeLineup={key,draftKey,level,entries,picks,rankedById,teamEntry,rankedTeams,locks,comparisons};
+  activeLineup={key,draftKey,level,entries,picks,rankedById,teamEntry,rankedTeams,locks,excludedLocks,comparisons};
   renderLineupAvailableCards(activeLineup,reports);
   renderLineupFlexAdvice(activeLineup,teamPick?.score??0);
   renderSavedLineupResults(key);
@@ -1818,9 +1857,9 @@ function renderLineup(requestedDate,readOnly=false){
   renderSavedLineupChanges(saved,select.value,extended,now);
   const eligible=picks.filter(Boolean);
   const total=eligible.reduce((sum,row)=>sum+row.score,teamPick?.score??0);
-  $('lineupSave').disabled=!selected.size&&!teamEntry;
+  $('lineupSave').disabled=Boolean(excludedLocks.size)||!selected.size&&!teamEntry;
   $('lineupSaveReserve').hidden=!saved;
-  $('lineupSaveReserve').disabled=!eligible.length&&!teamPick;
+  $('lineupSaveReserve').disabled=Boolean(excludedLocks.size)||!eligible.length&&!teamPick;
   $('lineupRestore').hidden=!saved;
   const lockCount=locks.slots.size+Number(Boolean(locks.team));
   $('lineupNew').textContent=lockCount?'Räkna om övriga':'Nytt förslag';
@@ -1829,10 +1868,10 @@ function renderLineup(requestedDate,readOnly=false){
   status.textContent=`${eligible.length} av 6 utespelare · ${teamPick?'1 lagkort':'0 lagkort'} · Prognos: ${fmt(total)} FPTS`+
     (lockCount?` · ${lockCount} låsta val`:'')+
     (saved&&!ownedOnly&&!lineupDrafts.has(draftKey)&&!lineupTeamDrafts.has(draftKey)?' · Sparat lag':'')+
-    (ownedOnly?' · Bara ägda utespelarkort':'');
+    ' · Urval: '+lineupPoolLabels[pool];
   results.innerHTML=lineupSlots.map((slot,i)=>{
     const entry=entries[i],pick=picks[i],locked=locks.slots.has(i);
-    const lockButton=entry?lineupLockButton(i,locked,entry.name):'';
+    const lockButton=entry&&!excludedLocks.has(i)?lineupLockButton(i,locked,entry.name):'';
     const alternatives=locked?[]:ranked.filter(row=>!selected.has(String(row.player.id))&&fitsSlot(row,slot)).slice(0,3);
     const comparisonRows=alternatives.map(row=>({
       id:String(row.player.id),name:row.player.name,player:row.player,match:row,score:row.score,forecastRange:row.forecastRange,explanation:row.explanation,
@@ -1846,7 +1885,7 @@ function renderLineup(requestedDate,readOnly=false){
     }
     comparisons.set(i,comparisonRows);
     const replacement=alternatives.length?`<details><summary>Ersättare (${alternatives.length})</summary><div class="actions">${alternatives.map(row=>
-      `<button type="button" data-lineup-slot="${i}" data-lineup-player="${esc(row.player.id)}">${esc(row.player.name)} · ${fmt(row.score)} FPTS${row.availability?' · '+esc(lineupAvailabilityLabel(row.availability)):''}</button>`
+      `<button type="button" data-lineup-slot="${i}" data-lineup-player="${esc(row.player.id)}">${esc(row.player.name)}${lineupOwnershipBadge(row.player.id,owned)} · ${fmt(row.score)} FPTS${row.availability?' · '+esc(lineupAvailabilityLabel(row.availability)):''}</button>`
     ).join('')}</div>${renderLineupReplacementComparison(comparisonRows,i)}</details>`:'';
     if(!pick){
       if(!entry)return `<div class="player"><div><strong>${slot}</strong><div class="muted">${ownedOnly?'Inget tillgängligt ägt kort':'Ingen tillgänglig spelare'}</div>${replacement}</div></div>`;
@@ -1858,7 +1897,7 @@ function renderLineup(requestedDate,readOnly=false){
       const evidence=playerAvailabilityForMatch(player??entry,report);
       const message=availabilityExcludesPlayer(evidence)||longMatchAbsence(player)&&!evidence?.projected?
         'Spelaren ingår inte i det automatiska förslaget':reason;
-      return `<div class="player"><div><strong>${slot} · ${esc(player?.name||entry.name)}</strong>
+      return `<div class="player"><div><strong>${slot} · ${esc(player?.name||entry.name)}</strong>${lineupOwnershipBadge(entry.id,owned)}
         <div class="muted">${message}${availability?.state==='out'&&locked?' · Lås upp för att välja ersättare':''}</div>
         ${playerAvailabilityBadge(player??entry,evidence)}
         ${lockButton}${replacement}</div></div>`;
@@ -1867,7 +1906,7 @@ function renderLineup(requestedDate,readOnly=false){
     const adjustment=Math.round((factor-1)*100);
     const old=saved?.slots.find(row=>String(row?.id)===String(player.id));
     const changed=Number.isFinite(old?.score)&&fmt(old.score)!==fmt(score);
-    return `<div class="player"><div><strong>${slot} · ${esc(player.name)}</strong>${slot==='Flex'?` <span class="pill">${esc(pos)}</span>`:''}
+    return `<div class="player"><div><strong>${slot} · ${esc(player.name)}</strong>${lineupOwnershipBadge(player.id,owned)}${slot==='Flex'?` <span class="pill">${esc(pos)}</span>`:''}
       <div class="muted">${teamMatchLabel(player.team,opponent)} · ${venue} · ${esc(lineupClock.format(new Date(start)))} svensk tid</div>
       ${playerAvailabilityBadge(player,playerAvailabilityForMatch(player,reports.get(pick.gameId)))}
       <div class="muted">${esc(formIndicatorLabel(season,form,formGames,comeback))}</div>
@@ -2155,7 +2194,7 @@ function renderSavedLineupChanges(saved,date,games,now){
     ${missingBaseline?'<p class="note">Vissa sparade val saknar tidigare matchtid. Aktuella spelbesked kan ändå visas.</p>':''}`;
 }
 function saveLineup(asReserve=false){
-  if(!activeLineup||(!activeLineup.entries.some(Boolean)&&!activeLineup.teamEntry))return;
+  if(!activeLineup||activeLineup.excludedLocks?.size||(!activeLineup.entries.some(Boolean)&&!activeLineup.teamEntry))return;
   const {key,level,entries,picks,teamEntry,locks}=activeLineup;
   const saved=savedLineups[key];
   if(asReserve&&!saved)return;
@@ -2398,59 +2437,122 @@ function plannerRounds(games,now){
 const roundPlannerLocks=new Map();
 let activeRoundPlans=new Map();
 let nextRoundPlannerStart=Infinity;
-function collectionUpgradeForRound(plan,ownedIds){
-  const {entries,locks,ranked,players,reports}=plan;
-  const owned=ranked.filter(row=>ownedIds.has(String(row.player.id)));
-  const scoreLineup=slots=>slots.reduce((sum,entry)=>sum+(players.get(entry?.id)?.score??0),0);
+function collectionUpgradesForRound(plan,ownedIds){
+  const {locks,ranked,players,reports}=plan;
+  const owned=ranked.filter(row=>lineupPoolIncludes(row.player.id,ownedIds));
+  const ownedLocks=new Map([...locks.slots].filter(([,entry])=>lineupPoolIncludes(entry.id,ownedIds)));
+  const entries=pickLineup(owned,ownedLocks);
+  const scoreLineup=slots=>slots.reduce((sum,entry,index)=>{
+    const row=players.get(entry?.id);
+    return sum+(row&&fitsSlot(row,lineupSlots[index])?row.score:0);
+  },0);
   const baseline=scoreLineup(entries);
   const order=new Map(ranked.map((row,index)=>[row,index]));
+  const candidates=new Map();
   let best=null;
   for(const row of ranked){
     const id=String(row.player.id);
     if(ownedIds.has(id)||row.player.rosterStatus==='outside')continue;
     const evidence=playerAvailabilityForMatch(row.player,reports.get(row.gameId));
-    if(!evidence?.projected||evidence.status)continue;
+    if(!evidence?.projected||evidence.status){
+      candidates.set(id,{row,gain:null});
+      continue;
+    }
     const withCandidate=[...owned,row].sort((a,b)=>order.get(a)-order.get(b));
-    const picks=pickLineup(withCandidate,locks.slots);
+    const picks=pickLineup(withCandidate,ownedLocks);
     const slot=picks.findIndex(entry=>entry?.id===id);
-    const gain=scoreLineup(picks)-baseline;
-    if(slot<0||gain<=(best?.gain??0))continue;
+    const gain=slot<0?0:Math.max(0,scoreLineup(picks)-baseline);
     const newIds=new Set(picks.filter(Boolean).map(entry=>entry.id));
     const replaced=entries.find(entry=>entry&&!newIds.has(entry.id));
-    best={row,evidence,gain,slot:lineupSlots[slot],replaced};
+    const changes=picks.flatMap((entry,index)=>entry?.id===entries[index]?.id?[]:[{
+      slot:lineupSlots[index]==='D'?`Back ${index+1}`:lineupSlots[index],
+      before:entries[index]?.name??'Tom plats',after:entry?.name??'Tom plats',
+    }]);
+    const result={row,evidence,gain,slot:lineupSlots[slot],replaced,changes};
+    candidates.set(id,result);
+    if(gain>(best?.gain??0))best=result;
   }
-  return best;
+  return {best,candidates};
+}
+function collectionPurchaseOptions(rounds){
+  const players=new Map();
+  for(const {candidates} of rounds.values()){
+    for(const [id,{row}] of candidates)players.set(id,row.player);
+  }
+  return [...players].map(([id,player])=>{
+    const roundsForCard=[...rounds].map(([date,{plan,candidates}])=>{
+      const result=candidates.get(id);
+      if(result)return {date,result};
+      const match=plan.matchups.get(player.team);
+      return {date,reason:match?'Utanför omgångens prognos':'Ingen kommande match i omgångens underlag'};
+    });
+    const verified=roundsForCard.filter(({result})=>Number.isFinite(result?.gain));
+    return {id,player,rounds:roundsForCard,verified:verified.length,
+      gain:verified.reduce((sum,{result})=>sum+result.gain,0)};
+  }).sort((a,b)=>b.gain-a.gain||b.verified-a.verified||a.player.name.localeCompare(b.player.name,'sv'));
+}
+let collectionPurchaseChoices=[];
+function renderCollectionPurchase(){
+  const target=$('collectionPurchaseResult');
+  if(!target)return;
+  const card=collectionPurchaseChoices.find(choice=>choice.id===$('collectionPurchaseCard').value);
+  if(!card){target.innerHTML='';return;}
+  target.innerHTML=`<p class="note"><strong>${card.verified?
+    `${forecastDifference(0,card.gain)} FPTS i beräknad total förbättring`:'Ingen total förbättring kan beräknas'}</strong>
+    · ${card.verified} av ${card.rounds.length} omgångar med beräknad effekt.</p>
+    <ul class="note">${card.rounds.map(({date,result,reason})=>{
+      if(!Number.isFinite(result?.gain))return `<li><strong>${esc(date)}</strong> · ${reason??'Preliminärt spelbesked saknas'}. Ingen effekt inräknad.</li>`;
+      return `<li><strong>${esc(date)} · ${forecastDifference(0,result.gain)} FPTS</strong>
+        ${result.changes.length?`<ul>${result.changes.map(({slot,before,after})=>
+          `<li>${esc(slot)} · ${esc(before)} → ${esc(after)}</li>`).join('')}</ul>`:' · Laget förblir detsamma.'}</li>`;
+    }).join('')}</ul>`;
 }
 function renderCollectionUpgrade(rounds,ownedIds){
-  const target=$('collectionUpgrade');
+  const target=$('collectionUpgrade'),previous=$('collectionPurchaseCard')?.value;
+  const wasOpen=target.querySelector('details')?.open;
   target.hidden=!rounds.size;
-  if(!rounds.size){target.innerHTML='';return;}
+  if(!rounds.size){target.innerHTML='';collectionPurchaseChoices=[];return;}
+  const evaluated=new Map([...rounds].map(([date,plan])=>[date,{plan,...collectionUpgradesForRound(plan,ownedIds)}]));
+  collectionPurchaseChoices=collectionPurchaseOptions(evaluated);
   target.innerHTML=`<h3 id="collectionUpgradeTitle">Bästa tillskottet per omgång</h3>
-    <p class="note">Visar saknade kort som höjer prognosen med dina låsta val kvar. Spelaren måste finnas i NHL:s preliminära uppställning för matchen. Uppställningen kan ändras före nedsläpp.</p>
-    <ul class="note">${[...rounds].map(([date,plan])=>{
-      const best=collectionUpgradeForRound(plan,ownedIds);
+    <p class="note">Jämför med ett lag byggt av dina ägda kort och behåller låsta ägda val. Spelaren måste finnas i NHL:s preliminära uppställning för matchen. Uppställningen kan ändras före nedsläpp.</p>
+    <ul class="note">${[...evaluated].map(([date,{best}])=>{
       if(!best||fmt(best.gain)===fmt(0))return `<li><strong>${esc(date)}</strong> · Inget spelarkort med verifierat preliminärt spelbesked höjer prognosen just nu.</li>`;
       const {row,evidence,gain,slot,replaced}=best;
       return `<li><strong>${esc(date)} · ${esc(row.player.name)} · +${fmt(gain)} FPTS</strong><br>
         ${teamMatchLabel(row.player.team,row.opponent)} · ${esc(lineupClock.format(new Date(row.start)))} svensk tid<br>
         ${slot} · ${replaced?'Ersätter '+esc(replaced.name):'Fyller en tom plats'} ·
         <a href="${esc(evidence.source)}" target="_blank" rel="noopener">NHL:s preliminära uppställning</a></li>`;
-    }).join('')}</ul>`;
+    }).join('')}</ul>
+    <details class="form-player"${wasOpen?' open':''}><summary>Simulera ett kortköp</summary>
+      ${collectionPurchaseChoices.length?`<label for="collectionPurchaseCard">Saknat kort för ${rounds.size} ${rounds.size===1?'omgång':'omgångar'}</label>
+      <select id="collectionPurchaseCard">${collectionPurchaseChoices.map(({id,player,gain,verified})=>
+        `<option value="${esc(id)}">${esc(player.name)} · ${verified?forecastDifference(0,gain)+' FPTS':'Effekt okänd'}</option>`).join('')}</select>
+      <div id="collectionPurchaseResult" aria-live="polite"></div>`:'<p class="note">Inga saknade kort finns i omgångarnas prognosunderlag.</p>'}
+    </details>`;
+  const select=$('collectionPurchaseCard');
+  if(select){
+    if(collectionPurchaseChoices.some(row=>row.id===previous))select.value=previous;
+    renderCollectionPurchase();
+  }
 }
 function renderRoundPlanner(now=Date.now(),readOnly=false){
   if(!$('roundPlanner').open)return;
   const status=$('roundPlannerStatus'),results=$('roundPlannerResults');
   const openDates=new Set([...results.querySelectorAll('details[open][data-planner-date]')].map(node=>node.dataset.plannerDate));
   const firstRender=!results.querySelector('[data-planner-date]');
-  const ownedIds=ownedLineupIds();
+  const pool=$('lineupPool').value,ownedOnly=pool==='owned';
+  syncLineupPool(pool);
+  const ownedIds=ownedLineupIds(),poolIds=ownedOnly?ownedIds:null;
   const groups=plannerRounds(extendedLineupGames(),now);
   activeRoundPlans=new Map();
   nextRoundPlannerStart=Math.min(Infinity,...[...groups.values()].flatMap(games=>games.map(game=>Date.parse(game.start))));
   for(const date of roundPlannerLocks.keys()){
     if(!readOnly&&!groups.has(date))roundPlannerLocks.delete(date);
   }
-  if(!ownedIds.size||!groups.size){
-    status.textContent=groups.size?'Lägg till ägda spelarkort i Mina kort för att få ett förslag.':'Inga kommande omgångar finns i NHL-schemat.';
+  const hasExcludedLocks=ownedOnly&&[...groups.keys()].some(date=>roundPlannerLocks.get(date)?.slots.size);
+  if((ownedOnly&&!ownedIds.size&&!hasExcludedLocks)||!groups.size){
+    status.textContent='Urval: '+lineupPoolLabels[pool]+' · '+(groups.size?'Lägg till ägda spelarkort i Mina kort för att få ett förslag.':'Inga kommande omgångar finns i NHL-schemat.');
     results.innerHTML='';
     renderCollectionUpgrade(activeRoundPlans,ownedIds);
     return;
@@ -2461,50 +2563,50 @@ function renderRoundPlanner(now=Date.now(),readOnly=false){
     const reports=new Map(games.map(game=>[game.id,lineupGameReport(game.id)]));
     const ranked=rankLineupPlayers(matchups,reports,weights,null);
     const teams=teamLineupCandidates(matchups);
-    const locks=roundPlannerLocks.get(date)??{slots:new Map(),team:null};
-    for(const [index,entry] of locks.slots){
-      const player=byId(entry.id);
-      if(!ownedIds.has(entry.id)||!fitsSlot(positionChoiceFor(player),lineupSlots[index]))locks.slots.delete(index);
-    }
-    const entries=pickLineup(ranked.filter(row=>ownedIds.has(String(row.player.id))),locks.slots);
+    const storedLocks=roundPlannerLocks.get(date)??{slots:new Map(),team:null};
+    const excludedLocks=lineupExcludedLocks(storedLocks,poolIds);
+    const locks={...storedLocks,slots:new Map([...storedLocks.slots].filter(([index,entry])=>
+      lineupPoolIncludes(entry.id,poolIds)&&fitsSlot(positionChoiceFor(byId(entry.id)),lineupSlots[index])))};
+    const entries=pickLineup(ranked.filter(row=>lineupPoolIncludes(row.player.id,poolIds)),locks.slots);
     const players=new Map(ranked.map(row=>[String(row.player.id),row]));
     const teamPick=locks.team?teams.find(row=>row.team.code===locks.team.code):teams[0];
     const team=teamPick?.team??locks.team;
     const score=entries.reduce((sum,entry)=>sum+(players.get(entry?.id)?.score??0),teamPick?.score??0);
-    activeRoundPlans.set(date,{entries,locks,matchups,reports,players,ranked,team,teamPick,score,games});
+    activeRoundPlans.set(date,{pool,entries,locks,excludedLocks,ownedIds,matchups,reports,players,ranked,team,teamPick,score,games});
   }
   const total=[...activeRoundPlans.values()].reduce((sum,plan)=>sum+plan.score,0);
-  status.textContent=`Total prognos för ${groups.size} av 3 kommande omgångar · ${fmt(total)} FPTS`;
+  status.textContent=`Urval: ${lineupPoolLabels[pool]} · Total prognos för ${groups.size} av 3 kommande omgångar · ${fmt(total)} FPTS`;
   results.innerHTML=[...activeRoundPlans].map(([date,plan],index)=>renderRoundPlan(date,plan,openDates.has(date)||firstRender&&index===0)).join('');
-  renderCollectionUpgrade(activeRoundPlans,ownedIds);
+  renderCollectionUpgrade(ownedIds.size?activeRoundPlans:new Map(),ownedIds);
 }
 function renderRoundPlan(date,plan,open){
-  const {entries,locks,matchups,reports,players,team,teamPick,score}=plan;
+  const {pool,entries,locks,excludedLocks,ownedIds,matchups,reports,players,team,teamPick,score}=plan;
   const lock=(slot,locked,name)=>`<button type="button" data-planner-lock="${slot}" aria-pressed="${Boolean(locked)}" aria-label="${locked?'Lås upp':'Lås'} ${esc(name)}">${locked?'Lås upp':'Lås'}</button>`;
   return `<details class="form-player" data-planner-date="${esc(date)}"${open?' open':''}><summary>${esc(roundDateLabel(date,plan.games))} · ${fmt(score)} FPTS</summary>
     <div class="actions"><button type="button" class="primary" data-use-round-plan${entries.some(Boolean)||team?'':' disabled'}>Använd i Lagbygge</button></div>
+    ${renderLineupExcluded(excludedLocks,[],'data-planner-lock')}
     ${entries.map((entry,slot)=>{
-      if(!entry)return `<p class="note">${lineupSlots[slot]} · Inget tillgängligt ägt kort</p>`;
+      if(!entry)return `<p class="note">${lineupSlots[slot]} · ${pool==='owned'?'Inget tillgängligt ägt kort':'Ingen tillgänglig spelare'}</p>`;
       const player=byId(entry.id),pick=players.get(entry.id),match=matchups.get(player?.team);
       const evidence=playerAvailabilityForMatch(player,reports.get(match?.gameId));
       const matchLabel=match?`${teamMatchLabel(player.team,match.opponent)} · ${esc(lineupClock.format(new Date(match.start)))}`:'Ingen kommande match';
-      return `<div class="player"><div><strong>${lineupSlots[slot]} · ${esc(entry.name)}</strong>
+      return `<div class="player"><div><strong>${lineupSlots[slot]} · ${esc(entry.name)}</strong>${lineupOwnershipBadge(entry.id,ownedIds)}
         <div class="muted">${matchLabel}${match&&!pick?' · Utanför prognosen':''}</div>${playerAvailabilityBadge(player,evidence)}
-        ${lock(slot,locks.slots.has(slot),entry.name)}</div><div class="score">${fmt(pick?.score??0)}<small>FPTS</small></div></div>`;
+        ${excludedLocks.has(slot)?'':lock(slot,locks.slots.has(slot),entry.name)}</div><div class="score">${fmt(pick?.score??0)}<small>FPTS</small></div></div>`;
     }).join('')}
     ${team?renderLineupTeam(teamPick,team,null,[],new Map(),false,false)+lock('team',locks.team,team.name):'<p class="note">Lagkortsunderlag saknas.</p>'}
   </details>`;
 }
 function useRoundPlan(date,plan){
   const key=$('season').value+':'+date;
-  const draftKey=ownedLineupDraftKey(key);
-  const {entries,locks,team}=plan;
+  const {pool,entries,locks,excludedLocks,team}=plan;
+  const draftKey=lineupDraftKeyForPool(key,pool);
   lineupDrafts.set(draftKey,entries.slice());
   lineupTeamDrafts.set(draftKey,team?.code);
-  lineupLockDrafts.set(draftKey,{slots:new Map(locks.slots),team:locks.team});
-  $('lineupPool').value='owned';
+  lineupLockDrafts.set(draftKey,{slots:new Map([...locks.slots,...excludedLocks]),team:locks.team});
+  syncLineupPool(pool);
   $('roundPlanner').open=false;
-  renderLineup(date);
+  renderLineup(date,true,false);
   $('lineupMessage').textContent='Omgångens förslag är öppet som utkast. Justera laget eller spara det när du är klar.';
   $('lineupDate').focus();
 }
@@ -2521,7 +2623,9 @@ function handleRoundPlannerAction(event){
   const date=button.closest('[data-planner-date]').dataset.plannerDate;
   const plan=activeRoundPlans.get(date);
   if(!plan)return;
-  const {locks,entries,team}=plan,slot=button.dataset.plannerLock;
+  const {entries,team}=plan,slot=button.dataset.plannerLock;
+  const storedLocks=roundPlannerLocks.get(date);
+  const locks={slots:new Map(storedLocks?.slots),team:storedLocks?.team??null};
   if(slot==='team')locks.team=locks.team?null:team;
   else{
     const index=Number(slot);
@@ -2968,7 +3072,7 @@ function renderCards(){
   $('cardList').innerHTML=rows.map(({c,index,nhlPlayer,score,form,pos,match,evidence})=>{
     const ownScore=c.fpts!==null&&c.fpts!==undefined&&c.fpts!=='',scoreLabel=ownScore?'Mitt FPTS':'Sim. full guld';
     const team=cardTeam(c,nhlPlayer);
-    return `<article class="card-item"><div class="card-head"><div class="player-heading">${playerPortrait(nhlPlayer||c)}<div><strong>${esc(c.name)}</strong>${playerAvailabilityBadge(nhlPlayer??c,evidence??undefined)}<div class="card-meta">${teamBadge(team.label,nhlPlayer?.rosterStatus==='outside'?'':nhlPlayer?.team||c.team)} · ${esc(pos||'–')}</div>${team.source?`<div class="team-note">${esc(team.source)}</div>`:''}${positionBadge(c)}${c.level?`<span class="pill">${esc(c.level)}</span>`:''}</div></div><span class="pill">${c.sample?'Exempelkort':'✓ Äger'}</span></div>${match?`<p class="note">${esc(scoutMatchLabel(match))}</p>`:''}<div class="card-stats"><div class="card-stat"><strong>${fmt(score)}</strong><small>${scoreLabel}</small></div><div class="card-stat"><strong>${fmt(form.value)}</strong><small>Form, sim. guld${form.comeback?' · '+esc(formContext(form)):''}</small></div></div><div class="card-actions"><button type="button" data-card-edit="${index}">✏️ Redigera</button>${nhlPlayer?`<button type="button" data-card-form="${esc(nhlPlayer.id)}">📈 Form</button>${comparePositionButton(nhlPlayer)}<button type="button" data-position="${esc(nhlPlayer.id)}">🎯 Position</button>`:''}<button type="button" class="danger" data-card-delete="${index}">🗑 Ta bort</button></div></article>`;
+    return `<article class="card-item"><div class="card-head"><div class="player-heading">${playerPortrait(nhlPlayer||c)}<div><strong>${esc(c.name)}</strong>${playerAvailabilityBadge(nhlPlayer??c,evidence??undefined)}<div class="card-meta">${teamBadge(team.label,nhlPlayer?.rosterStatus==='outside'?'':nhlPlayer?.team||c.team)} · ${esc(pos||'–')}</div>${team.source?`<div class="team-note">${esc(team.source)}</div>`:''}${positionBadge(c)}${c.level?`<span class="pill">${esc(c.level)}</span>`:''}</div></div><span class="pill">${c.sample?'Exempelkort':c.owned?'✓ Äger':'Ägs ej'}</span></div>${match?`<p class="note">${esc(scoutMatchLabel(match))}</p>`:''}<div class="card-stats"><div class="card-stat"><strong>${fmt(score)}</strong><small>${scoreLabel}</small></div><div class="card-stat"><strong>${fmt(form.value)}</strong><small>Form, sim. guld${form.comeback?' · '+esc(formContext(form)):''}</small></div></div><div class="card-actions"><button type="button" data-card-edit="${index}">✏️ Redigera</button>${nhlPlayer?`<button type="button" data-card-form="${esc(nhlPlayer.id)}">📈 Form</button>${comparePositionButton(nhlPlayer)}<button type="button" data-position="${esc(nhlPlayer.id)}">🎯 Position</button>`:''}<button type="button" class="danger" data-card-delete="${index}">🗑 Ta bort</button></div></article>`;
   }).join('');
 }
 function renderOverrides(){const entries=Object.entries(overrides).sort(([a],[b])=>a.localeCompare(b,'sv'));$('overrideList').innerHTML=entries.length?entries.map(([key,pos])=>{const p=key.startsWith('nhl:')?byId(key.slice(4)):findNhl(key),c=cards.find(c=>cardKey(c)===key),name=p?.name||c?.name||key;return `<div class="player"><div><strong>${esc(name)}</strong>${playerAvailabilityBadge(p??c)}<div class="muted">${esc(p?.pos||'NHL-position okänd')} → <strong>${esc(pos)}</strong></div></div><button data-reset-position="${esc(key)}">Återställ</button></div>`;}).join(''):'<p class="muted">Inga manuella positionsändringar ännu.</p>';}
@@ -3035,6 +3139,11 @@ $('cardOutcomeDate').addEventListener('change',renderCardOutcomes);
 $('cardQuery').addEventListener('input',renderCards);$('cardPosition').addEventListener('change',renderCards);$('cardSort').addEventListener('change',renderCards);$('cardNextRound').addEventListener('change',renderCards);
 $('cardList').addEventListener('click',e=>{if(e.target.closest('#goTopCards')){showView('top');return;}const pos=e.target.closest('[data-position]');if(pos){openForm(pos.dataset.position);return;}const edit=e.target.closest('[data-card-edit]');if(edit){const i=Number(edit.dataset.cardEdit);if(cards[i])fill(cards[i]);return;}const form=e.target.closest('[data-card-form]');if(form){openForm(form.dataset.cardForm);return;}const del=e.target.closest('[data-card-delete]');if(del){const i=Number(del.dataset.cardDelete),c=cards[i];if(c&&confirm('Ta bort kortet för '+c.name+'?')){cards.splice(i,1);save();clear();refreshAll();}}});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-pos]');if(b){position=b.dataset.pos;limit=40;render();}});$('topTabs').addEventListener('click',e=>{const b=e.target.closest('[data-pos]');if(b){topPosition=b.dataset.pos;renderTop();}});for(const id of ['topSort','topTeamSort','topMin'])$(id).addEventListener('change',renderTop);for(const id of ['query','sort','view'])$(id).addEventListener(id==='query'?'input':'change',()=>{limit=40;render();});$('more').addEventListener('click',()=>{limit+=40;render();});$('load').addEventListener('click',load);
+$('roundPlannerPool').addEventListener('change',event=>{
+  syncLineupPool(event.target.value);
+  $('lineupMessage').textContent='';
+  renderLineup();
+});
 for(const id of ['lineupDate','lineupPool']){
   $(id).addEventListener('change',()=>{$('lineupMessage').textContent='';renderLineup();});
 }
@@ -3054,6 +3163,9 @@ $('lineupFlexOptions').addEventListener('click',event=>{
 });
 $('roundPlanner').addEventListener('toggle',()=>renderRoundPlanner());
 $('roundPlannerResults').addEventListener('click',handleRoundPlannerAction);
+$('collectionUpgrade').addEventListener('change',event=>{
+  if(event.target.id==='collectionPurchaseCard')renderCollectionPurchase();
+});
 $('lineupHistory').addEventListener('toggle',()=>{if($('lineupHistory').open)loadLineupResults();});
 $('lineupSave').addEventListener('click',()=>saveLineup());
 $('lineupSaveReserve').addEventListener('click',()=>saveLineup(true));
@@ -3086,6 +3198,10 @@ $('lineupResults').addEventListener('change',event=>{
   }
   const rows=[anchor,options.find(row=>row.id===second.value)];
   if(rows.every(Boolean))panel.querySelector('[data-lineup-compare-results]').innerHTML=lineupComparisonTable(rows);
+});
+$('lineupExcluded').addEventListener('click',event=>{
+  const button=event.target.closest('[data-lineup-excluded-lock]');
+  if(button)toggleLineupLock(button.dataset.lineupExcludedLock);
 });
 $('lineupResults').addEventListener('click',e=>{
   const lock=e.target.closest('[data-lineup-lock]');
