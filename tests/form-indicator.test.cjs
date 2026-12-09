@@ -13,6 +13,7 @@ function section(start, end) {
 const { formIndicator, renderFormIndicator } = vm.runInNewContext([
   section('const fmt=', '\n'),
   section('function forecastDifference(', '\nfunction renderLineupHistory('),
+  section('function formScoreText(', '\nfunction formPeriodControl('),
   section('function formIndicator(', '\nfunction lineupForecastRange('),
   '({formIndicator,renderFormIndicator})',
 ].join('\n'), { esc: String });

@@ -1,6 +1,10 @@
 {
-  "version": "4.8.2",
+  "version": "4.8.3",
   "releases": [
+    {
+      "version": "4.8.3",
+      "summary": "Välj spelarform över fem eller tio matcher. Perioden följer med mellan formvyerna och påverkar formurval, sortering och jämförelser."
+    },
     {
       "version": "4.8.2",
       "summary": "Jämför ett kortköp med en träningshöjning i Omgångsplaneraren. Se prognosvinsten och ändrade platser över upp till tre omgångar."
