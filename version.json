@@ -1,6 +1,10 @@
 {
-  "version": "4.8.4",
+  "version": "4.8.5",
   "releases": [
+    {
+      "version": "4.8.5",
+      "summary": "Matt Boldy får RW som gemensam Fantasy Stars-standard. Exportera dina verifierade positionskorrigeringar via Mer inför kommande uppdateringar."
+    },
     {
       "version": "4.8.4",
       "summary": "Exportera sparade testförslag från Lagbyggets prognoshistorik som JSON, med faktiskt utfall när det finns."
