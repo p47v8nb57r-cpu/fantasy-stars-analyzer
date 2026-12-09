@@ -28,6 +28,7 @@ HEADERS = {
 
 SEASONS = ("20262027",)
 FORM_LIMIT = 5
+PLAYER_FORM_LIMIT = 10
 REQUEST_DELAY = 0.08
 REPORT_PAGE_SIZE = 100
 NHL_TEAM_COUNT = 32
@@ -275,9 +276,10 @@ def team_form_games(games, current):
 
 
 def build_form(players, season):
-    """Attach five latest complete games to each player."""
+    """Attach legacy form and an independent ten-appearance window for skaters."""
 
     game_logs = {}
+    player_form_logs = {}
     team_samples = {}
     needed_games = set()
 
@@ -322,11 +324,15 @@ def build_form(players, season):
         )
 
         game_logs[pid] = games[:FORM_LIMIT]
+        distinct = {}
+        for game in games:
+            distinct.setdefault(str(game["gameId"]), game)
+        player_form_logs[pid] = list(distinct.values())[:PLAYER_FORM_LIMIT]
         sample = team_form_games(games, player["team"])
         if sample:
             team_samples[pid] = sample
 
-        for game in game_logs[pid] + (sample["before"] + sample["after"] if sample else []):
+        for game in game_logs[pid] + player_form_logs[pid] + (sample["before"] + sample["after"] if sample else []):
             needed_games.add(
                 str(game["gameId"])
             )
@@ -379,6 +385,7 @@ def build_form(players, season):
 
     for player in players:
         pid = str(player["id"])
+        player_games = player_form_logs.get(pid, [])
         games = game_logs.get(pid, [])
         sample = team_samples.get(pid)
         game_rows = {}
@@ -386,7 +393,7 @@ def build_form(players, season):
         player["recentGameDates"] = [game["gameDate"] for game in reversed(games)]
 
         sample_games = sample["before"] + sample["after"] if sample else []
-        for game in {row["gameId"]: row for row in games + sample_games}.values():
+        for game in {row["gameId"]: row for row in games + player_games + sample_games}.values():
             game_id = str(game["gameId"])
 
             realtime = (
@@ -460,6 +467,13 @@ def build_form(players, season):
 
         form = complete_games(games)
         player["last5"] = form
+        player["last10"] = [
+            {
+                **game_rows.get(game["gameId"], {"gameId": game["gameId"], "date": game["gameDate"]}),
+                "team": localized(game.get("teamAbbrev")),
+            }
+            for game in reversed(player_games)
+        ]
         if sample:
             player["teamForm"] = {
                 "former": sample["former"], "current": player["team"],
