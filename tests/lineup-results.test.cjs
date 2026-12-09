@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const { File } = require('node:buffer');
 const path = require('node:path');
 const vm = require('node:vm');
 const test = require('node:test');
@@ -23,13 +24,15 @@ const game = {date,teams:{COL:[1,0,0,3,0,27]},
   skaters:Object.fromEntries(slots.map(row=>[row.id,[1,0,0,0,0]]))};
 
 function setup({lineups={},trials={},data={season,games:{[gameId]:game}}}={}) {
-  const nodes = new Map(), requests = [], refresh = [];
+  const nodes = new Map(), requests = [], refresh = [], downloads = [];
   const node = id=>{
     if(!nodes.has(id))nodes.set(id,{innerHTML:'',textContent:'',hidden:false,value:id==='season'?season:''});
     return nodes.get(id);
   };
   const ctx=vm.createContext({
-    $:node,esc:String,localStorage:{getItem:()=>JSON.stringify(trials)},
+    $:node,esc:String,navigator:{},File,URL:{createObjectURL:file=>{downloads.push(file);return 'blob:test';},revokeObjectURL:()=>{}},
+    document:{createElement:()=>({click(){}})},setTimeout:()=>{},
+    localStorage:{getItem:()=>JSON.stringify(trials)},
     savedLineups:lineups,activeLineup:lineups[key]?{key}:null,
     lineupResultsRequest:null,lineupResultsData:null,lineupResultsCheckedAt:0,lineupResultsError:'',
     lineupData:{},lineupGames:()=>[],
@@ -49,9 +52,10 @@ function setup({lineups={},trials={},data={season,games:{[gameId]:game}}}={}) {
     section('function scoreLineupTrial(','\nfunction renderSavedLineupChanges('),
     section('async function loadLineupResults(','\nfunction renderTeamOutcomeBreakdown('),
     section('function savedLineupOutcomeRows(','\nfunction parseWatchlist('),
-    '({loadLineupResults})',
+    section('async function deliverJsonFile(', '\nlet backupVerificationRequest='),
+    '({loadLineupResults,lineupTrialExportPayload,exportLineupTrials})',
   ].join('\n'),ctx);
-  return {...api,ctx,node,requests,refresh};
+  return {...api,ctx,node,requests,refresh,downloads};
 }
 
 test('model trials alone fetch results, show actual FPTS and keep the saved lineup panel hidden',async()=>{
@@ -109,4 +113,52 @@ test('same-season requests are deduplicated and cached while wrong-season result
   assert.match(app.requests[1].url,/nhl-results-20252026/);
   assert.match(app.ctx.lineupResultsError,/kunde inte läsas/);
   assert.doesNotMatch(app.node('lineupModelTrials').innerHTML,/80 FPTS/);
+});
+
+test('trial export captures picks and outcome differences, preserving pending rounds and season boundaries',()=>{
+  const ready={...trial,capturedAt:123,startsAt:456,statsUpdated:'2026-11-28T15:00:00Z',modelVersion:'4.7.3',
+    proposals:trial.proposals.map(proposal=>proposal.id==='noPhysicalBonus'?
+      {...proposal,slots:[...slots.slice(0,5),{...slots[5],id:'7'}]}:proposal)};
+  const app=setup({trials:{[key]:ready,[season+':2026-11-29']:trial,['20252026:'+date]:trial},lineups:{[key]:saved}});
+  const outcomes={season,updated:'2026-11-30T14:00:00Z',games:{[gameId]:{
+    ...game,skaters:{...game.skaters,7:[2,0,0,0,0]},
+  }}};
+  const json=JSON.parse(JSON.stringify(app.lineupTrialExportPayload(season,outcomes,'2026-11-30T16:00:00Z')));
+  assert.equal(json.format,'fantasy-stars-lineup-model-trials');
+  assert.equal(json.version,1);
+  assert.equal(json.rounds.length,2);
+  assert.equal(json.rounds[0].outcome,null);
+  assert.equal(json.rounds[1].capturedAt,123);
+  assert.equal(json.rounds[1].team.code,'COL');
+  assert.equal(json.rounds[1].proposals[1].slots[5].id,'7');
+  assert.deepEqual(json.rounds[1].outcome.models.noPhysicalBonus,{actualFpts:90,differenceFromCurrent:10});
+  assert.equal(json.rounds[1].outcome.differentPlayers,true);
+  assert.equal(json.outcomesUpdatedAt,outcomes.updated);
+  assert.equal(Object.hasOwn(json,'savedLineups'),false);
+  assert.equal(app.lineupTrialExportPayload(season,{...outcomes,season:'20252026'}).rounds[1].outcome,null);
+});
+
+test('export offers download after failed share, handles cancellation and downloads readable JSON',async()=>{
+  const app=setup({trials:{[key]:trial}});
+  await app.loadLineupResults();
+  assert.equal(app.node('exportLineupTrials').disabled,false);
+  let shared;
+  app.ctx.navigator={canShare:()=>true,share:async input=>{shared=input.files[0];throw Error('share failed');}};
+  await app.exportLineupTrials();
+  assert.equal(app.node('downloadLineupTrials').hidden,false);
+  assert.match(shared.name,/fantasy-stars-testforslag-20262027-.*\.json/);
+  await app.exportLineupTrials(true);
+  assert.equal(app.downloads.length,1);
+  const json=JSON.parse(await app.downloads[0].text());
+  assert.equal(json.rounds[0].outcome.models.current.actualFpts,80);
+  app.ctx.navigator.share=async()=>{throw Object.assign(Error('cancelled'),{name:'AbortError'});};
+  await app.exportLineupTrials();
+  assert.equal(app.node('downloadLineupTrials').hidden,true);
+  assert.equal(app.node('lineupTrialExportStatus').textContent,'Delningen avbröts.');
+  app.ctx.navigator.share=async()=>{};
+  await app.exportLineupTrials();
+  assert.equal(app.node('lineupTrialExportStatus').textContent,'Testförslagen har delats.');
+  const empty=setup();
+  await empty.exportLineupTrials();
+  assert.equal(empty.downloads.length,0);
 });
