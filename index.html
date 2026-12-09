@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-title" content="FSA"><title>Fantasy Stars Analyzer 4.8.4</title>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-title" content="FSA"><title>Fantasy Stars Analyzer 4.8.5</title>
 <style>
 :root{font-family:system-ui,-apple-system,sans-serif;color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0c1020;color:#eef0ff}header{padding:24px 17px;background:linear-gradient(120deg,#182345,#43206b)}h1{margin:0;font-size:1.7rem}.wrap{max-width:900px;margin:auto;padding:14px 14px 110px}.panel{background:#171e34;border:1px solid #354060;border-radius:17px;padding:16px;margin-bottom:15px}h2{font-size:1.16rem;margin:0 0 12px}h3{font-size:1rem;margin:15px 0 8px}button,input,select{font:inherit}button{border:0;border-radius:10px;background:#354066;color:#fff;padding:10px 13px;cursor:pointer}button.primary,.active{background:#9d2dd0}button.danger{background:#713046}button:disabled{opacity:.55}input,select{width:100%;min-width:0;background:#10172a;border:1px solid #475475;color:white;border-radius:9px;padding:11px}input:read-only{background:#202944;color:#c6d9ef}label{display:block;color:#c6c9df;font-size:.9rem;margin:8px 0 5px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.full{grid-column:1/-1}.tabs,.actions{display:flex;gap:7px;flex-wrap:wrap}.tabs{margin:12px 0}.note,.muted{color:#b9bfd8;font-size:.87rem;line-height:1.5}.status{margin:12px 0;color:#b8f0d1}.error{color:#ffb1b1}.player{border-top:1px solid #36405d;padding:13px 0;display:flex;justify-content:space-between;gap:12px}.player:first-child{border-top:0}.player strong{font-size:1rem}.score{font-size:1.4rem;font-weight:750;color:#a6f5c6;text-align:right;white-space:nowrap}.score small{display:block;font-size:.7rem;font-weight:400;color:#b9bfd8}.actions{justify-content:flex-end;margin-top:7px}.actions button{padding:7px 9px;font-size:.8rem}.check{display:flex;align-items:center;gap:8px}.check input{width:auto}.check label{margin:0}.pill{display:inline-block;background:#293553;border-radius:6px;padding:2px 6px;font-size:.75rem;margin-left:5px}.hide{display:none}.foot{padding:8px 0 20px}.rank{min-width:31px;font-size:1.05rem;font-weight:800;color:#e7c2ff}.top-player{align-items:center}.top-player .details{flex:1;min-width:0}.top-player .score{min-width:75px}.top-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.app-view{display:none}.app-view.current{display:block}.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:20;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;background:#12192d;border-top:1px solid #455171;padding:8px max(5px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left));box-shadow:0 -6px 22px #0005}.bottom-nav button{min-width:0;padding:9px 1px 7px;background:transparent;color:#b9bfd8;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:10px;font-size:.63rem;line-height:1.15}.bottom-nav button .nav-icon{font-size:1.3rem;line-height:1.2}.bottom-nav button.selected{background:#51246f;color:white}.form-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:15px 0}.metric{background:#222c49;border-radius:12px;padding:12px 7px;text-align:center}.metric strong{display:block;font-size:1.35rem;color:#a6f5c6}.metric small{display:block;font-size:.72rem;color:#c1c6df;margin-top:5px}.chart-wrap{background:#10172a;border:1px solid #354060;border-radius:13px;padding:12px 8px;margin:14px 0}.chart-wrap svg{width:100%;height:auto;display:block}.game-row{display:grid;grid-template-columns:75px 1fr 65px;gap:8px;align-items:center;border-top:1px solid #36405d;padding:12px 0}.game-row strong{color:#a6f5c6;text-align:right}.form-up{color:#a6f5c6}.form-down{color:#ffb1b1}.form-neutral{color:#c1c6df}.form-player{background:#222c49;border-radius:12px;padding:14px;margin-top:12px}.card-item{background:#202944;border:1px solid #3c4868;border-radius:13px;padding:13px;margin:10px 0}.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.card-head strong{font-size:1.05rem}.card-meta{margin-top:5px;color:#bdc7df;font-size:.84rem}.card-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}.card-stat{background:#111a30;border-radius:9px;padding:9px}.card-stat strong{display:block;color:#a6f5c6;font-size:1.1rem}.card-stat small{font-size:.72rem;color:#b9bfd8}.card-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.card-actions button{font-size:.8rem;padding:8px 10px}.card-count{font-size:1.7rem;font-weight:800;color:#a6f5c6}.section-line{border-top:1px solid #36405d;margin:19px 0}.team-pill{display:inline-block;background:#253e57;color:#b7e2ff;border:1px solid #42617c;border-radius:6px;padding:2px 7px;font-size:.76rem;font-weight:700}.team-note{font-size:.76rem;color:#a6f5c6;margin-top:4px}.position-note{color:#e7c2ff;font-size:.76rem;margin-top:4px}.position-editor{background:#222c49;border:1px solid #465378;border-radius:12px;padding:13px;margin:12px 0}.position-editor .actions{justify-content:flex-start}.position-editor button{font-size:.83rem}.inline-position{margin-top:5px}.inline-position button{padding:4px 7px;font-size:.74rem;background:#47315f}@media(max-width:480px){.grid{grid-template-columns:1fr}.score{font-size:1.2rem}.top-player{gap:8px}.rank{min-width:25px}.form-summary{gap:5px}.metric{padding:10px 4px}.metric strong{font-size:1.12rem}}@media(min-width:900px){.bottom-nav{max-width:900px;left:50%;transform:translateX(-50%);border-left:1px solid #455171;border-right:1px solid #455171;border-radius:14px 14px 0 0}}
 .player-availability{display:block;margin-top:4px;font-size:.82rem;font-weight:700;overflow-wrap:anywhere;color:#ffdc91}
@@ -180,7 +180,13 @@
   <p id="backupPreviewCounts"></p><p class="note" id="backupPreviewMerge"></p><p class="note" id="backupPreviewWatch"></p>
   <div id="backupPreviewLineups"></div><div id="backupConflicts"></div><p class="note">Manuella positioner används före positionen på kortet.</p>
   <div class="actions"><button type="button" id="backupMerge" class="primary">Slå ihop</button><button type="button" id="backupReplace">Ersätt med filen</button><button type="button" id="backupCancel">Avbryt</button></div>
-</section><div class="section-line"></div><h2>🎯 Manuella positioner</h2><p class="note">Positionerna sparas lokalt på den här enheten och används i alla flikar. De överlever NHL-uppdateringar, men inte om webbläsarens webbplatsdata raderas.</p><div id="overrideList"></div></section></div>
+</section><div class="section-line"></div><h2>🎯 Manuella positioner</h2><p class="note">Positionerna sparas lokalt på den här enheten och används i alla flikar. De överlever NHL-uppdateringar, men inte om webbläsarens webbplatsdata raderas.</p><div id="overrideList"></div>
+<div class="actions">
+  <button id="exportPositionCorrections" type="button" disabled>Exportera positionskorrigeringar</button>
+  <button id="downloadPositionCorrections" type="button" hidden>Hämta JSON i stället</button>
+</div>
+<p class="note">Dela filen för att föreslå gemensamma Fantasy Stars-positioner i en kommande version.</p>
+<p id="positionExportStatus" class="note" role="status"></p></section></div>
 <p class="note foot">NHL-statistik från GitHub. Beräknade FPTS är simuleringar och ska inte förväxlas med Fantasy Stars officiella kortprognoser.</p></main>
 <nav class="bottom-nav" aria-label="Appens huvudmeny"><button type="button" data-view-target="top" class="selected" aria-current="page"><span class="nav-icon">🏆</span>Top 50</button><button type="button" data-view-target="scout"><span class="nav-icon">🔎</span>Scout</button><button type="button" data-view-target="form"><span class="nav-icon">📈</span>Form</button><button type="button" data-view-target="cards"><span class="nav-icon">🃏</span>Mina kort</button><button type="button" data-view-target="lineup"><span class="nav-icon">🏒</span>Lagbygge</button><button id="moreNav" type="button" data-view-target="more"><span class="nav-icon">☰</span>Mer<span id="appUpdateDot" aria-hidden="true" hidden></span></button></nav>
 <dialog id="lineupRecalcDialog" class="welcome-dialog" aria-labelledby="lineupRecalcTitle">
@@ -214,6 +220,10 @@
 </dialog>
 <script id="appReleases" type="application/json">
 [
+  {
+    "version": "4.8.5",
+    "summary": "Matt Boldy får RW som gemensam Fantasy Stars-standard. Exportera dina verifierade positionskorrigeringar via Mer inför kommande uppdateringar."
+  },
   {
     "version": "4.8.4",
     "summary": "Exportera sparade testförslag från Lagbyggets prognoshistorik som JSON, med faktiskt utfall när det finns."
@@ -630,14 +640,21 @@ function savedCardFor(player){
   }
   return saved;
 }
+const sharedFantasyPositions=Object.freeze({
+  '8481557':'RW', // Matt Boldy
+});
+function defaultPositionFor(player){
+  const shared=sharedFantasyPositions[String(player?.id)];
+  if(POSITIONS.includes(shared))return {pos:shared,source:'Fantasy Stars'};
+  return {pos:POSITIONS.includes(player?.pos)?player.pos:'',source:'NHL'};
+}
 function positionChoiceFor(player){
   const nhlPlayer=findNhl(player);
   const manual=overrides[keyOf(nhlPlayer||player)];
   if(POSITIONS.includes(manual))return {pos:manual,source:'Manuellt vald'};
   const card=nhlPlayer?savedCardFor(nhlPlayer):player;
   if(POSITIONS.includes(card?.pos))return {pos:card.pos,source:'Sparat kort'};
-  const pos=nhlPlayer?.pos;
-  return {pos:POSITIONS.includes(pos)?pos:'',source:'NHL'};
+  return defaultPositionFor(nhlPlayer);
 }
 const effectivePosition=p=>positionChoiceFor(p).pos;
 const isOverridden=p=>!!overrides[keyOf(findNhl(p)||p)];
@@ -646,7 +663,7 @@ function setPosition(id,pos){
   if(!p||!POSITIONS.includes(pos))return;
   const key=keyOf(p);
   const previousOverrides={...overrides},previousCards=cards;
-  if(p.pos===pos)delete overrides[key];else overrides[key]=pos;
+  if(defaultPositionFor(p).pos===pos)delete overrides[key];else overrides[key]=pos;
   cards=cards.map(card=>card?.pos!==pos&&!card?.sample&&findNhl(card)===p?{...card,pos}:card);
   try{
     savePositions();
@@ -661,7 +678,8 @@ function setPosition(id,pos){
 }
 function resetPosition(key){
   const p=key.startsWith('nhl:')?byId(key.slice(4)):findNhl(key);
-  if(p&&POSITIONS.includes(p.pos)){setPosition(p.id,p.pos);return;}
+  const defaultPos=defaultPositionFor(p).pos;
+  if(p&&defaultPos&&key===keyOf(p)){setPosition(p.id,defaultPos);return;}
   const previous=overrides[key];
   delete overrides[key];
   try{savePositions();}catch(err){
@@ -671,8 +689,20 @@ function resetPosition(key){
   }
   refreshAll();
 }
-function positionBadge(p){return isOverridden(p)?'<span class="position-note">✏️ Fantasy Stars-position</span>':'';}
-function positionEditor(p){const actual=effectivePosition(p),original=p.pos||'Okänd';return `<div class="position-editor"><strong>🎯 Fantasy Stars-position</strong><div class="muted">NHL-position: ${esc(original)} · Analyzer: <strong>${esc(actual||'–')}</strong></div><div class="grid"><div><label for="positionChoice">Välj position</label><select id="positionChoice">${POSITIONS.map(pos=>`<option value="${pos}" ${pos===actual?'selected':''}>${pos}</option>`).join('')}</select></div><div><label>&nbsp;</label><button type="button" class="primary" data-save-position="${esc(p.id)}">Spara position</button></div></div><div class="actions"><button type="button" data-reset-position="${esc(keyOf(p))}" ${actual===original?'disabled':''}>Återställ NHL-position</button></div></div>`;}
+function positionBadge(p){
+  if(isOverridden(p))return '<span class="position-note">✏️ Fantasy Stars-position</span>';
+  return positionChoiceFor(p).source==='Fantasy Stars'?'<span class="position-note">Fantasy Stars-standard</span>':'';
+}
+function positionEditor(p){
+  const {pos:actual,source}=positionChoiceFor(p),original=p.pos||'Okänd',defaultPos=defaultPositionFor(p).pos;
+  return `<div class="position-editor"><strong>🎯 Fantasy Stars-position</strong>
+    <div class="muted">NHL-position: ${esc(original)} · Analyzer: <strong>${esc(actual||'–')}</strong> · ${esc(source)}</div>
+    <div class="grid"><div><label for="positionChoice">Välj position</label><select id="positionChoice">${POSITIONS.map(pos=>
+      `<option value="${pos}" ${pos===actual?'selected':''}>${pos}</option>`).join('')}</select></div>
+    <div><label>&nbsp;</label><button type="button" class="primary" data-save-position="${esc(p.id)}">Spara position</button></div></div>
+    <div class="actions"><button type="button" data-reset-position="${esc(keyOf(p))}" ${actual===defaultPos&&!isOverridden(p)?'disabled':''}>Återställ standardposition</button></div>
+  </div>`;
+}
 function refreshAll(readOnly=false){render();renderLineup(undefined,readOnly);renderFormTeam();renderFormLeader();renderNhlFreshness();populateFormPlayers(activeRoute?.player||$('formPlayer').value);renderCards();renderOverrides();if(!readOnly&&$('name').value.trim()){const p=editorPlayer();if(p)$('pos').value=effectivePosition(p);} }
 const appViews=['top','scout','form','cards','lineup','more'];
 let activeRoute=null;
@@ -3376,7 +3406,23 @@ function renderCards(){
     return `<article class="card-item"><div class="card-head"><div class="player-heading">${playerPortrait(nhlPlayer||c)}<div><strong>${esc(c.name)}</strong>${playerAvailabilityBadge(nhlPlayer??c,evidence??undefined)}<div class="card-meta">${teamBadge(team.label,nhlPlayer?.rosterStatus==='outside'?'':nhlPlayer?.team||c.team)} · ${esc(pos||'–')}</div>${team.source?`<div class="team-note">${esc(team.source)}</div>`:''}${positionBadge(c)}${c.level?`<span class="pill">${esc(c.level)}</span>`:''}</div></div><span class="pill">${c.sample?'Exempelkort':c.owned?'✓ Äger':'Ägs ej'}</span></div>${match?`<p class="note">${esc(scoutMatchLabel(match))}</p>`:''}<div class="card-stats"><div class="card-stat"><strong>${fmt(score)}</strong><small>${scoreLabel}</small></div><div class="card-stat"><strong>${formScoreText(form)}</strong><small>Form · ${esc(formContext(form))}</small></div></div><div class="card-actions"><button type="button" data-card-edit="${index}">✏️ Redigera</button>${nhlPlayer?`<button type="button" data-card-form="${esc(nhlPlayer.id)}">📈 Form</button>${comparePositionButton(nhlPlayer)}<button type="button" data-position="${esc(nhlPlayer.id)}">🎯 Position</button>`:''}<button type="button" class="danger" data-card-delete="${index}">🗑 Ta bort</button></div></article>`;
   }).join('');
 }
-function renderOverrides(){const entries=Object.entries(overrides).sort(([a],[b])=>a.localeCompare(b,'sv'));$('overrideList').innerHTML=entries.length?entries.map(([key,pos])=>{const p=key.startsWith('nhl:')?byId(key.slice(4)):findNhl(key),c=cards.find(c=>cardKey(c)===key),name=p?.name||c?.name||key;return `<div class="player"><div><strong>${esc(name)}</strong>${playerAvailabilityBadge(p??c)}<div class="muted">${esc(p?.pos||'NHL-position okänd')} → <strong>${esc(pos)}</strong></div></div><button data-reset-position="${esc(key)}">Återställ</button></div>`;}).join(''):'<p class="muted">Inga manuella positionsändringar ännu.</p>';}
+function positionCorrectionRows(){
+  const rows=new Map();
+  for(const [key,position] of Object.entries(overrides)){
+    const hasId=key.startsWith('nhl:');
+    const player=hasId?byId(key.slice(4)):findNhl(key);
+    if(player?.id==null||!POSITIONS.includes(position)||!POSITIONS.includes(player.pos))continue;
+    if(position===player.pos&&position===defaultPositionFor(player).pos)continue;
+    if(!hasId&&Object.hasOwn(overrides,keyOf(player)))continue;
+    rows.set(String(player.id),{nhlId:String(player.id),name:player.name,position});
+  }
+  return [...rows.values()].sort((a,b)=>a.name.localeCompare(b.name,'sv')||a.nhlId.localeCompare(b.nhlId));
+}
+function renderOverrides(){
+  const canExport=positionCorrectionRows().length>0;
+  $('exportPositionCorrections').disabled=!canExport;
+  if(!canExport)$('downloadPositionCorrections').hidden=true;
+  const entries=Object.entries(overrides).sort(([a],[b])=>a.localeCompare(b,'sv'));$('overrideList').innerHTML=entries.length?entries.map(([key,pos])=>{const p=key.startsWith('nhl:')?byId(key.slice(4)):findNhl(key),c=cards.find(c=>cardKey(c)===key),name=p?.name||c?.name||key;return `<div class="player"><div><strong>${esc(name)}</strong>${playerAvailabilityBadge(p??c)}<div class="muted">${esc(p?.pos||'NHL-position okänd')} → <strong>${esc(pos)}</strong></div></div><button data-reset-position="${esc(key)}">Återställ</button></div>`;}).join(''):'<p class="muted">Inga manuella positionsändringar ännu.</p>';}
 function fill(p){editing=cards.indexOf(p);if(editing<0)editing=cards.findIndex(c=>!c.sample&&cardKey(c)===keyOf(p));const c=editing>=0?cards[editing]:p;selectedPlayer={name:c.name,id:(findNhl(p)||p).id};for(const id of ['name','team','fpts','rank','shots','hits','blocks','games','level'])$(id).value=c[id]??'';const training=categoryTrainingFor(c);for(const key of Object.keys(trainingCategories))$('training-'+key).value=training?.[key]??'';$('cardTraining').open=Boolean(training);populateCardPlayerChoice();$('pos').value=effectivePosition(p)||'LW';$('team').readOnly=false;fillTeamFromNhl();$('owned').checked=editing>=0?!!c.owned:true;$('formTitle').textContent=editing>=0?'✏️ Redigera kort: '+p.name:'➕ Lägg till kort: '+p.name;showView('cards');$('form').scrollIntoView({behavior:'smooth'});}
 function clear(){editing=-1;selectedPlayer=null;$('form').reset();$('cardTraining').open=false;populateCardPlayerChoice();$('team').readOnly=false;$('team').title='';$('owned').checked=true;$('formTitle').textContent='➕ Registrera nytt kort';}
 function handlePlayerAction(e){const formButton=e.target.closest('[data-form]');if(formButton){openForm(formButton.dataset.form);return;}const posButton=e.target.closest('[data-position]');if(posButton){openForm(posButton.dataset.position);document.querySelector('#formResults .position-editor')?.scrollIntoView({block:'start'});return;}const addButton=e.target.closest('[data-add]');if(addButton){const p=byId(addButton.dataset.add);if(p)fill(p);}}
@@ -3535,7 +3581,7 @@ p.categoryTraining=Object.keys(categoryTraining).length?categoryTraining:undefin
 const i=editing>=0?editing:existing;const oldCards=cards.map(c=>({...c})),oldOverrides={...overrides};const legacyKey=i>=0&&cards[i].id==null?nameKey(cards[i]):'';
 if(i>=0){cards[i]={...cards[i],...p};delete cards[i].sample;if(p.id==null)delete cards[i].id;}else cards.push(p);
 if(p.id!=null&&legacyKey&&!cards.some(c=>c.id==null&&nameKey(c)===legacyKey))delete overrides[legacyKey];
-const key=keyOf(p);if(nhlPlayer){if(p.pos===nhlPlayer.pos)delete overrides[key];else overrides[key]=p.pos;}else if(POSITIONS.includes(p.pos))overrides[key]=p.pos;try{save();savePositions();}catch(err){cards=oldCards;overrides=oldOverrides;try{save();savePositions();}catch{}alert('Kortet eller positionen kunde inte sparas: '+err.message);return;}clear();refreshAll();$('cardList').scrollIntoView({behavior:'smooth'});});
+const key=keyOf(p);if(nhlPlayer){if(p.pos===defaultPositionFor(nhlPlayer).pos)delete overrides[key];else overrides[key]=p.pos;}else if(POSITIONS.includes(p.pos))overrides[key]=p.pos;try{save();savePositions();}catch(err){cards=oldCards;overrides=oldOverrides;try{save();savePositions();}catch{}alert('Kortet eller positionen kunde inte sparas: '+err.message);return;}clear();refreshAll();$('cardList').scrollIntoView({behavior:'smooth'});});
 const backupCardFields={
   name:'Namn',pos:'Kortposition',fpts:'FPTS/match',owned:'Äger',level:'Kortnivå / kommentar',categoryTraining:'Träning per kategori',
   rank:'Ranking',shots:'Skott',hits:'Tacklingar',blocks:'Block',games:'Matcher'
@@ -3587,6 +3633,23 @@ async function exportBackup(forceDownload=false){
     'Hämtningen har startat. Öppna den sparade filen med Verifiera JSON.';
   try{localStorage.setItem(BACKUP_EXPORT_KEY,exportedAt);}catch{}
   renderBackupSummary();
+}
+async function exportPositionCorrections(forceDownload=false){
+  const corrections=positionCorrectionRows();
+  if(!corrections.length)return;
+  const date=new Date().toISOString().slice(0,10);
+  const payload={format:'fantasy-stars-position-corrections',version:1,corrections};
+  const file=new File([JSON.stringify(payload,null,2)],`fantasy-stars-positioner-${date}.json`,{type:'application/json'});
+  const fallback=$('downloadPositionCorrections'),status=$('positionExportStatus');
+  fallback.hidden=true;
+  const result=await deliverJsonFile(file,forceDownload);
+  fallback.hidden=result!=='failed';
+  status.textContent={
+    shared:'Positionskorrigeringarna har delats.',
+    downloaded:'Hämtningen av positionskorrigeringarna har startat.',
+    aborted:'Delningen avbröts.',
+    failed:'Delningen misslyckades. Du kan hämta JSON-filen i stället.',
+  }[result];
 }
 async function exportLineupTrials(forceDownload=false){
   const payload=lineupTrialExportPayload($('season').value,lineupResultsData);
@@ -3884,6 +3947,8 @@ $('export').addEventListener('click',()=>exportBackup());
 $('downloadBackupFile').addEventListener('click',()=>exportBackup(true));
 $('exportLineupTrials').addEventListener('click',()=>exportLineupTrials());
 $('downloadLineupTrials').addEventListener('click',()=>exportLineupTrials(true));
+$('exportPositionCorrections').addEventListener('click',()=>exportPositionCorrections());
+$('downloadPositionCorrections').addEventListener('click',()=>exportPositionCorrections(true));
 $('verifyBackup').addEventListener('change',event=>{
   const file=event.target.files[0];
   event.target.value='';
