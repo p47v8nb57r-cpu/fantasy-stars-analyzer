@@ -88,6 +88,12 @@ def parse_availability(body, game, players, projected=None):
     if teams != [words(game["awayNick"]), words(game["homeNick"])]:
         return None
 
+    # NHL's structured article sometimes joins an italic status line to the next bold heading.
+    section_names = (*[f"{name} projected lineup" for name in (game["awayNick"], game["homeNick"])],
+                     "status report")
+    headings = "|".join(re.escape(name) for name in section_names)
+    body = re.sub(rf"(?<=\S)\*{{3}}(?=(?:{headings})\*{{2}})", "*\n**", body, flags=re.IGNORECASE)
+
     candidates = [p for p in players if p["team"] in (away, home)]
     names = {}
     for player in players:
@@ -176,12 +182,13 @@ def forecast_availability(games, players, headers):
     completed = sorted((g for g in games if g["state"] in ("FINAL", "OFF") and
                         g.get("id") and g["date"] >= cutoff), key=lambda g: g["start"], reverse=True)
     recent = []
-    visited = set()
+    attempts = {}
     for game in completed:
         teams = (game["away"], game["home"])
-        if not all(team in visited for team in teams):
+        if any(attempts.get(team, 0) < 2 for team in teams):
             recent.append(game)
-            visited.update(teams)
+            for team in teams:
+                attempts[team] = attempts.get(team, 0) + 1
 
     def report(game):
         url = preview_url(game)
@@ -218,7 +225,9 @@ def forecast_availability(games, players, headers):
         if not evidence:
             continue
         for player_id in evidence["projected"]:
-            handled.add(player_id)
+            last_played = players_by_id[player_id].get("lastPlayed")
+            if last_played and last_played >= game["date"]:
+                handled.add(player_id)
         for player_id, status in evidence["players"].items():
             if player_id in handled or status["reason"] != "injured":
                 continue

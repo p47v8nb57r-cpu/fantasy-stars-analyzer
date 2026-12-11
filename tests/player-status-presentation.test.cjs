@@ -50,3 +50,28 @@ test('missing source, report time and unknown status are distinct', () => {
   assert.doesNotMatch(playerAvailabilityBadge({}, {source:'https://example.com',projected:true}), /href=/);
   assert.match(playerAvailabilityBadge({rosterStatus:'outside'}), /NHL:s truppdata/);
 });
+
+test('Hagel carryover blocks Flex without a Sunday preview and yields to newer comeback evidence',()=>{
+  const player={id:8479542,team:'TBL',lastPlayed:'2026-11-27'};
+  const data={recentInjuries:{[player.id]:{team:'TBL',date:'2026-12-10',source:sourceUrl,
+    published:'2026-12-10T18:00:00Z',state:'out'}}};
+  class FixedDate extends Date {
+    static now(){return Date.parse('2026-12-11T20:00:00Z');}
+  }
+  const api=vm.runInNewContext([
+    section('const validNhlReport=', '\n'),
+    section('function gamePlayerAvailability(', '\nfunction availabilityReportTime('),
+    section('function lineupAbsenceReason(', '\nfunction rankLineupPlayers('),
+    '({playerAvailabilityForMatch,lineupAbsenceReason})',
+  ].join('\n'),{lineupData:data,teamCards:[],Date:FixedDate,lineupAvailabilityLabel:()=>''});
+  const evidence=api.playerAvailabilityForMatch(player,null);
+  assert.equal(evidence.recentInjury,true);
+  assert.equal(api.lineupAbsenceReason(player,evidence),'Senast rapporterad skadad');
+  const projection={source:sourceUrl,players:{},projected:[String(player.id)],published:'2026-12-09T18:00:00Z'};
+  assert.equal(api.playerAvailabilityForMatch(player,projection).recentInjury,true);
+  projection.published='2026-12-11T19:00:00Z';
+  const comeback=api.playerAvailabilityForMatch(player,projection);
+  assert.equal(comeback.returning,true);
+  assert.equal(api.lineupAbsenceReason(player,comeback),'');
+  assert.equal(api.playerAvailabilityForMatch({...player,lastPlayed:'2026-12-11'},null),null);
+});
