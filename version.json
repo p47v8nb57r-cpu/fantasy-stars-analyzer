@@ -1,6 +1,10 @@
 {
-  "version": "4.8.6",
+  "version": "4.8.7",
   "releases": [
+    {
+      "version": "4.8.7",
+      "summary": "NHL-uppdateringar bevarar de färskaste statistikfilerna när flera körningar publicerar samtidigt."
+    },
     {
       "version": "4.8.6",
       "summary": "Lagbygge tar hänsyn till aktuella skadebesked från tidigare matcher även när nästa match saknar en egen rapport."
