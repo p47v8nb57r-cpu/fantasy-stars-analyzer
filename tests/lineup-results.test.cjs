@@ -128,6 +128,7 @@ test('trial export captures picks and outcome differences, preserving pending ro
   assert.equal(json.version,1);
   assert.equal(json.rounds.length,2);
   assert.equal(json.rounds[0].outcome,null);
+  assert.equal(Object.hasOwn(json.rounds[0],'candidateSnapshot'),false);
   assert.equal(json.rounds[1].capturedAt,123);
   assert.equal(json.rounds[1].team.code,'COL');
   assert.equal(json.rounds[1].proposals[1].slots[5].id,'7');
@@ -161,4 +162,60 @@ test('export offers download after failed share, handles cancellation and downlo
   const empty=setup();
   await empty.exportLineupTrials();
   assert.equal(empty.downloads.length,0);
+});
+
+test('a captured round exports all eligible alternatives and can replay its lineup with locks',()=>{
+  const now=Date.parse('2026-11-28T15:15:00Z'),start='2026-11-28T16:00:00Z';
+  const ranked=['D','D','RW','C','LW','LW','LW'].map((pos,index)=>{
+    const score=index===6?8:10,season=index===6?11:10,form=index===6?6:10;
+    return {player:{id:index+1,name:'Spelare '+index,team:'COL'},gameId,opponent:'SJS',pos,
+      season,form,formGames:5,formWeight:0.6,physicalSeason:0,physicalForm:0,physicalBonus:0,
+      score,factor:1,explanation:{opponentKnown:true},comeback:null};
+  });
+  let stored={};
+  const app=setup();
+  app.node('lineupLevel').value='gold';
+  app.node('lineupPool').value='owned';
+  Object.assign(app.ctx,{
+    nhlDataSeason:season,nhlUpdated:'2026-11-28T15:00:00Z',
+    extendedLineupGames:()=>[{id:gameId,date,start}], gameProgress:()=>false,makeMatchups:()=>new Map(),
+    ownedLineupDraftKey:key=>key+':owned',ownedLineupIds:()=>new Set(ranked.map(row=>String(row.player.id))),
+    lineupGameReport:()=>({source:'NHL',published:'2026-11-28T15:05:00Z'}),
+    playerAvailabilityForMatch:(player,report)=>player.id===7?{...report,projected:true}:null,
+    rankLineupPlayers:()=>ranked,lineupReminderWindow:3600000,skaterForecastModel:{modelVersion:'4.7.0'},
+    getLineupLocks:()=>({slots:new Map([[0,{id:'1',name:'Spelare 0'}]]),team}),
+    teamLineupCandidates:()=>[{team,gameId,score:20}],
+    localStorage:{getItem:()=>JSON.stringify(stored),setItem:(_,json)=>{stored=JSON.parse(json);}},
+  });
+  const api=vm.runInContext([
+    section('const fitsSlot=','\nfunction getLineupLocks('),
+    section('function pickLineup(','\nfunction lineupFlexOptions('),
+    section('function buildLineupTrial(','\nfunction scoreLineupTrial('),
+    '({captureLineupTrial,pickLineup})',
+  ].join('\n'),app.ctx);
+  assert.equal(api.captureLineupTrial(now),true);
+  assert.equal(api.captureLineupTrial(now+1000),false);
+  const [round]=app.lineupTrialExportPayload(season,null).rounds;
+  const snapshot=round.candidateSnapshot;
+  assert.equal(snapshot.pool,'owned');
+  assert.equal(snapshot.lockedTeam,'COL');
+  assert.deepEqual(JSON.parse(JSON.stringify(snapshot.lockedSlots)),[{index:0,id:'1'}]);
+  assert.equal(snapshot.candidates.length,7);
+  assert.equal(snapshot.candidates[6].availability.source,'NHL');
+  assert.equal(snapshot.candidates[0].availability,null);
+
+  const locks=new Map(snapshot.lockedSlots.map(({index,id})=>[index,{id}]));
+  const replay=weight=>{
+    const candidates=snapshot.candidates.map(c=>{
+      const w=weight*Math.min(c.formGames,5)/5;
+      const base=c.seasonFpts*(1-w)+(c.formFpts??0)*w;
+      const physical=c.physicalSeasonFpts*(1-w)+(c.physicalFormFpts??0)*w;
+      return {player:{id:c.id,name:c.name},pos:c.position,
+        score:(base-physical)*c.opponentFactor+physical+physical*0.10};
+    }).sort((a,b)=>b.score-a.score||a.player.name.localeCompare(b.player.name,'sv'));
+    return Array.from(api.pickLineup(candidates,locks),entry=>entry.id);
+  };
+  assert.deepEqual(replay(0.60),Array.from(round.proposals[0].slots,slot=>slot.id));
+  assert.deepEqual(replay(0.15),['1','2','3','4','7','5']);
+  assert.deepEqual(replay(0),replay(0.15));
 });

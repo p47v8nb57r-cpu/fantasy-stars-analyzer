@@ -1,6 +1,10 @@
 {
-  "version": "4.8.7",
+  "version": "4.8.8",
   "releases": [
+    {
+      "version": "4.8.8",
+      "summary": "Exporten av testförslag sparar vilka spelare Lagbygge kunde välja före nedsläpp, tillsammans med spelbesked, träning och låsta val."
+    },
     {
       "version": "4.8.7",
       "summary": "NHL-uppdateringar bevarar de färskaste statistikfilerna när flera körningar publicerar samtidigt."
