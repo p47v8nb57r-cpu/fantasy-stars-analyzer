@@ -1,0 +1,81 @@
+name: Parallell kontroll av Yetric
+
+on:
+  workflow_dispatch:
+    inputs:
+      match_date:
+        description: NHL-matchdag i New York (ÅÅÅÅ-MM-DD). Tomt värde bevakar de tre senaste dagarna.
+        type: string
+        required: false
+  schedule:
+    - cron: '17 */3 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: yetric-parallel-check
+  cancel-in-progress: false
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      NHL_SEASON: '2026/2027'
+      STATE_DIR: ${{ github.workspace }}/.yetric-parallel
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Hämta senaste observationer
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ env.STATE_DIR }}/state.json
+          key: yetric-parallel-v1-20262027-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: yetric-parallel-v1-20262027-
+
+      - name: Jämför Yetric och NHL
+        env:
+          SPORTS_API_CLIENT_ID: ${{ secrets.SPORTS_API_CLIENT_ID }}
+          SPORTS_API_CLIENT_SECRET: ${{ secrets.SPORTS_API_CLIENT_SECRET }}
+          MATCH_DATE: ${{ inputs.match_date }}
+        run: |
+          if [[ -z "$SPORTS_API_CLIENT_ID" || -z "$SPORTS_API_CLIENT_SECRET" ]]; then
+            echo "::error::Lägg till SPORTS_API_CLIENT_ID och SPORTS_API_CLIENT_SECRET som GitHub Actions-hemligheter."
+            exit 1
+          fi
+          mkdir -p "$STATE_DIR"
+          if [[ -n "$MATCH_DATE" ]]; then
+            dates=("$MATCH_DATE")
+          else
+            mapfile -t dates < <(python -c 'from datetime import datetime, timedelta; from zoneinfo import ZoneInfo; today = datetime.now(ZoneInfo("America/New_York")).date(); print(*(today - timedelta(days=i) for i in range(3)), sep="\n")')
+          fi
+          args=()
+          for day in "${dates[@]}"; do
+            args+=(--date "$day")
+          done
+          python -B scripts/yetric_parallel_check.py --season "$NHL_SEASON" \
+            --state "$STATE_DIR/state.json" "${args[@]}" > "$STATE_DIR/report.json"
+
+      - name: Spara observationer för nästa körning
+        if: ${{ always() && hashFiles('.yetric-parallel/state.json') != '' }}
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ env.STATE_DIR }}/state.json
+          key: yetric-parallel-v1-20262027-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Spara rapport för granskning
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: yetric-parallel-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.STATE_DIR }}/report.json
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 30
