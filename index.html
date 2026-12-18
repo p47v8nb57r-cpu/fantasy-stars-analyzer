@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-title" content="FSA"><title>Fantasy Stars Analyzer 4.8.9</title>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-title" content="FSA"><title>Fantasy Stars Analyzer 4.9.0</title>
 <style>
 :root{font-family:system-ui,-apple-system,sans-serif;color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0c1020;color:#eef0ff}header{padding:24px 17px;background:linear-gradient(120deg,#182345,#43206b)}h1{margin:0;font-size:1.7rem}.wrap{max-width:900px;margin:auto;padding:14px 14px 110px}.panel{background:#171e34;border:1px solid #354060;border-radius:17px;padding:16px;margin-bottom:15px}h2{font-size:1.16rem;margin:0 0 12px}h3{font-size:1rem;margin:15px 0 8px}button,input,select{font:inherit}button{border:0;border-radius:10px;background:#354066;color:#fff;padding:10px 13px;cursor:pointer}button.primary,.active{background:#9d2dd0}button.danger{background:#713046}button:disabled{opacity:.55}input,select{width:100%;min-width:0;background:#10172a;border:1px solid #475475;color:white;border-radius:9px;padding:11px}input:read-only{background:#202944;color:#c6d9ef}label{display:block;color:#c6c9df;font-size:.9rem;margin:8px 0 5px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.full{grid-column:1/-1}.tabs,.actions{display:flex;gap:7px;flex-wrap:wrap}.tabs{margin:12px 0}.note,.muted{color:#b9bfd8;font-size:.87rem;line-height:1.5}.status{margin:12px 0;color:#b8f0d1}.error{color:#ffb1b1}.player{border-top:1px solid #36405d;padding:13px 0;display:flex;justify-content:space-between;gap:12px}.player:first-child{border-top:0}.player strong{font-size:1rem}.score{font-size:1.4rem;font-weight:750;color:#a6f5c6;text-align:right;white-space:nowrap}.score small{display:block;font-size:.7rem;font-weight:400;color:#b9bfd8}.actions{justify-content:flex-end;margin-top:7px}.actions button{padding:7px 9px;font-size:.8rem}.check{display:flex;align-items:center;gap:8px}.check input{width:auto}.check label{margin:0}.pill{display:inline-block;background:#293553;border-radius:6px;padding:2px 6px;font-size:.75rem;margin-left:5px}.hide{display:none}.foot{padding:8px 0 20px}.rank{min-width:31px;font-size:1.05rem;font-weight:800;color:#e7c2ff}.top-player{align-items:center}.top-player .details{flex:1;min-width:0}.top-player .score{min-width:75px}.top-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.app-view{display:none}.app-view.current{display:block}.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:20;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;background:#12192d;border-top:1px solid #455171;padding:8px max(5px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left));box-shadow:0 -6px 22px #0005}.bottom-nav button{min-width:0;padding:9px 1px 7px;background:transparent;color:#b9bfd8;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:10px;font-size:.63rem;line-height:1.15}.bottom-nav button .nav-icon{font-size:1.3rem;line-height:1.2}.bottom-nav button.selected{background:#51246f;color:white}.form-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:15px 0}.metric{background:#222c49;border-radius:12px;padding:12px 7px;text-align:center}.metric strong{display:block;font-size:1.35rem;color:#a6f5c6}.metric small{display:block;font-size:.72rem;color:#c1c6df;margin-top:5px}.chart-wrap{background:#10172a;border:1px solid #354060;border-radius:13px;padding:12px 8px;margin:14px 0}.chart-wrap svg{width:100%;height:auto;display:block}.game-row{display:grid;grid-template-columns:75px 1fr 65px;gap:8px;align-items:center;border-top:1px solid #36405d;padding:12px 0}.game-row strong{color:#a6f5c6;text-align:right}.form-up{color:#a6f5c6}.form-down{color:#ffb1b1}.form-neutral{color:#c1c6df}.form-player{background:#222c49;border-radius:12px;padding:14px;margin-top:12px}.card-item{background:#202944;border:1px solid #3c4868;border-radius:13px;padding:13px;margin:10px 0}.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.card-head strong{font-size:1.05rem}.card-meta{margin-top:5px;color:#bdc7df;font-size:.84rem}.card-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}.card-stat{background:#111a30;border-radius:9px;padding:9px}.card-stat strong{display:block;color:#a6f5c6;font-size:1.1rem}.card-stat small{font-size:.72rem;color:#b9bfd8}.card-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.card-actions button{font-size:.8rem;padding:8px 10px}.card-count{font-size:1.7rem;font-weight:800;color:#a6f5c6}.section-line{border-top:1px solid #36405d;margin:19px 0}.team-pill{display:inline-block;background:#253e57;color:#b7e2ff;border:1px solid #42617c;border-radius:6px;padding:2px 7px;font-size:.76rem;font-weight:700}.team-note{font-size:.76rem;color:#a6f5c6;margin-top:4px}.position-note{color:#e7c2ff;font-size:.76rem;margin-top:4px}.position-editor{background:#222c49;border:1px solid #465378;border-radius:12px;padding:13px;margin:12px 0}.position-editor .actions{justify-content:flex-start}.position-editor button{font-size:.83rem}.inline-position{margin-top:5px}.inline-position button{padding:4px 7px;font-size:.74rem;background:#47315f}@media(max-width:480px){.grid{grid-template-columns:1fr}.score{font-size:1.2rem}.top-player{gap:8px}.rank{min-width:25px}.form-summary{gap:5px}.metric{padding:10px 4px}.metric strong{font-size:1.12rem}}@media(min-width:900px){.bottom-nav{max-width:900px;left:50%;transform:translateX(-50%);border-left:1px solid #455171;border-right:1px solid #455171;border-radius:14px 14px 0 0}}
 .player-availability{display:block;margin-top:4px;font-size:.82rem;font-weight:700;overflow-wrap:anywhere;color:#ffdc91}
@@ -132,6 +132,7 @@
 <details id="lineupHistory" class="form-player">
   <summary>Prognoshistorik</summary>
   <p class="note" id="lineupHistoryStatus" role="status"></p>
+  <div id="lineupOutcomeFreshness"></div>
   <div id="lineupHistoryRounds"></div>
   <details class="form-player">
     <summary>Test av tre lagförslag</summary>
@@ -220,6 +221,10 @@
 </dialog>
 <script id="appReleases" type="application/json">
 [
+  {
+    "version": "4.9.0",
+    "summary": "Prognoshistorik och Faktiskt FPTS-utfall visar statistikens uppdateringstid, väntande matcher och observerade poängrättelser för kort."
+  },
   {
     "version": "4.8.9",
     "summary": "Lagbygge visar hur säsongssnitt, form, motstånd och fysiskt extrapåslag skiljer två spelarval åt. På Flex visas även effekten på hela uppställningen."
@@ -2477,6 +2482,100 @@ let lineupResultsRequest=null;
 let lineupResultsCheckedAt=0;
 let lineupResultsError='';
 
+function outcomeRevisionState(season){
+  const key='fantasy-stars-outcome-revisions-v1:'+season;
+  try{
+    const state=JSON.parse(localStorage.getItem(key));
+    if(state?.season===season&&state.games&&Array.isArray(state.changes))return state;
+  }catch{}
+  return {season,games:{},changes:[],updated:null};
+}
+function observeOutcomeRevisions(data){
+  const state=outcomeRevisionState(data.season);
+  const updated=Date.parse(data.updated);
+  if(!Number.isFinite(updated)||updated<=Date.parse(state.updated))return;
+  const since=new Date(updated-14*86400000).toISOString().slice(0,10);
+  const games=Object.fromEntries(Object.entries(state.games).filter(([,game])=>game.date>=since));
+  const changes=state.changes.filter(change=>change.date>=since);
+  for(const [id,game] of Object.entries(data.games)){
+    if(!game?.date||game.date<since)continue;
+    const previous=games[id]??{date:game.date,skaters:{},teams:{}};
+    const next={date:game.date,skaters:{...previous.skaters},teams:{...previous.teams}};
+    for(const [kind,size] of [['skaters',5],['teams',6]]){
+      for(const [entity,stats] of Object.entries(game[kind]??{})){
+        if(!finiteStats(stats,size))continue;
+        const before=previous[kind][entity];
+        if(finiteStats(before,size)&&stats.some((value,index)=>value!==before[index])){
+          changes.push({gameId:id,date:game.date,kind,entity,before,after:stats,updated:data.updated});
+        }
+        next[kind][entity]=stats;
+      }
+    }
+    games[id]=next;
+  }
+  try{
+    localStorage.setItem('fantasy-stars-outcome-revisions-v1:'+data.season,JSON.stringify({
+      season:data.season,games,changes,updated:data.updated
+    }));
+  }catch{}
+}
+function completeOutcomeGame(game){
+  return Boolean(game?.skaters&&Object.keys(game.skaters).length&&
+    Object.values(game.skaters).every(row=>finiteStats(row,5))&&
+    Object.keys(game.teams??{}).length===2&&Object.values(game.teams).every(row=>finiteStats(row,6)));
+}
+function outcomeFreshness(season){
+  const updated=lineupResultsData?.season===season?lineupResultsData.updated:null;
+  return `<p class="note">Matchstatistik uppdaterad ${nhlTime(updated)}.</p>`+
+    (lineupResultsError?`<p class="note">${esc(lineupResultsError)}</p>`:'');
+}
+function outcomeRevisionDetails(season,items,games){
+  const changes=outcomeRevisionState(season).changes;
+  const rows=[];
+  const seen=new Set();
+  for(const item of items){
+    const game=resultGame(item.entry,item.date,games,item.kind==='teams');
+    if(!game)continue;
+    const gameId=String(item.entry.gameId??Object.keys(games).find(id=>games[id]===game));
+    const entity=String(item.kind==='teams'?item.entry.code:item.entry.id);
+    for(const change of changes){
+      if(change.gameId!==gameId||change.kind!==item.kind||change.entity!==entity)continue;
+      const key=JSON.stringify([change,item.weights]);
+      if(seen.has(key))continue;
+      seen.add(key);
+      const points=stats=>item.kind==='teams'
+        ?teamCardScore(Object.fromEntries(['win','ppg','shg','against','shutout','saves'].map((field,index)=>[field,stats[index]])))
+        :gameFpts(Object.fromEntries(['goals','assists','shots','hits','blocks'].map((field,index)=>[field,stats[index]])),item.weights);
+      const before=points(change.before),after=points(change.after);
+      if(before===after)continue;
+      rows.push({date:change.date,updated:change.updated,name:item.entry.name,before,after});
+    }
+  }
+  rows.sort((a,b)=>b.updated.localeCompare(a.updated));
+  return rows.length?`<details class="form-player"><summary>Observerade FPTS-rättelser (${rows.length})</summary>
+    <p class="note">Jämförelse med tidigare inläst statistik på den här enheten, med kortets träningsnivå. Rättelser för de senaste 14 dagarna sparas lokalt.</p>
+    <ul class="note">${rows.map(row=>`<li>${esc(row.date)} · ${esc(row.name)} · <strong>${fmt(row.before)} → ${fmt(row.after)} FPTS</strong> (${forecastDifference(row.before,row.after)})<br>Observerad i underlag ${nhlTime(row.updated)}</li>`).join('')}</ul></details>`:'';
+}
+function lineupOutcomeItems(season){
+  const items=[];
+  const add=(lineup,date)=>{
+    for(const entry of lineup.slots??[]){
+      if(entry)items.push({date,entry,kind:'skaters',weights:weightsWithTraining(levelWeights[entry.level]||levelWeights[lineup.level]||levelWeights.gold,categoryTrainingFor(entry))});
+    }
+    if(lineup.team)items.push({date,entry:lineup.team,kind:'teams'});
+  };
+  for(const [key,lineup] of Object.entries(savedLineups)){
+    if(key.startsWith(season+':')){
+      add(lineup,key.slice(9));
+      if(lineup.reserve)add(lineup.reserve,key.slice(9));
+    }
+  }
+  for(const [key,trial] of lineupTrialEntries(season)){
+    for(const proposal of trial.proposals??[])add({level:trial.level,team:trial.team,slots:proposal.slots},key.slice(9));
+  }
+  return items;
+}
+
 async function loadLineupResults(includeCards=false){
   const season=$('season').value;
   if(!includeCards&&!Object.keys(savedLineups).some(key=>key.startsWith(season+':'))&&
@@ -2493,6 +2592,7 @@ async function loadLineupResults(includeCards=false){
       throw Error('Felaktigt matchutfall');
     }
     if(lineupResultsRequest!==request)return;
+    observeOutcomeRevisions(data);
     lineupResultsData=data;
     lineupResultsCheckedAt=Date.now();
   }catch(err){
@@ -2571,6 +2671,25 @@ function renderLineupHistory(){
   const season=$('season').value;
   const games=lineupResultsData?.season===season?lineupResultsData.games:{};
   renderLineupTrials(season,games);
+  const pending=new Map();
+  for(const [key,trial] of lineupTrialEntries(season)){
+    for(const id of trial.gameIds??[]){
+      if(!completeOutcomeGame(games[id]))pending.set(String(id),key.slice(9));
+    }
+  }
+  for(const item of lineupOutcomeItems(season)){
+    if(item.entry.gameId!=null&&(!completeOutcomeGame(games[item.entry.gameId]))&&item.date<=new Date().toISOString().slice(0,10)){
+      pending.set(String(item.entry.gameId),item.date);
+    }
+  }
+  const schedule=new Map(lineupGames(lineupData).map(game=>[String(game.id),game]));
+  $('lineupOutcomeFreshness').innerHTML=outcomeFreshness(season)+
+    (pending.size?`<details class="form-player"><summary>${pending.size} matcher väntar på komplett statistik</summary>
+      <ul class="note">${[...pending].map(([id,date])=>{
+        const match=schedule.get(id);
+        const codes=match?`${match.away} hos ${match.home}`:Object.keys(games[id]?.teams??{}).join(' – ');
+        return `<li>${esc(date)} · ${esc(codes||'Match '+id)}</li>`;
+      }).join('')}</ul></details>`:'')+outcomeRevisionDetails(season,lineupOutcomeItems(season),games);
   const current=Object.entries(savedLineups).filter(([key])=>key.startsWith(season+':'));
   const openDates=new Set(lineupGames(lineupData).filter(game=>!games[game.id]&&!['FINAL','OFF','OVER'].includes(game.state)).map(game=>game.date));
   const rounds=[], cards=new Map();
@@ -3348,7 +3467,7 @@ target.innerHTML=summary+`<h3>📈 Historiska FPTS per match</h3>${makeChart(gam
 function renderPendingCardRound(schedule,results,now=Date.now()){
   const panel=$('cardPendingRound');
   const startedDates=new Set(schedule.filter(game=>gameProgress(game,now)).map(game=>game.date));
-  const pending=schedule.filter(game=>startedDates.has(game.date)&&!results[game.id]?.skaters);
+  const pending=schedule.filter(game=>startedDates.has(game.date)&&!completeOutcomeGame(results[game.id]));
   const date=pending.at(-1)?.date;
   panel.hidden=!date;
   if(!date){
@@ -3361,7 +3480,7 @@ function renderPendingCardRound(schedule,results,now=Date.now()){
   $('cardPendingSummary').textContent=`${roundDateLabel(date,round)} · ${missing.length} av ${round.length} matcher väntar på utfall`;
   $('cardPendingGames').innerHTML=missing.map(game=>{
     const progress=gameProgress(game,now);
-    const status=progress==='Avslutad'?'Avslutad · väntar på verifierad spelarstatistik':
+    const status=progress==='Avslutad'?'Avslutad · väntar på komplett statistik':
       progress==='Pågår'?'Matchen pågår':progress?'Starttid passerad · slutresultat saknas':'Matchen har inte börjat';
     return `<li>${teamMatchLabel(game.away,game.home,'hos')} · ${esc(lineupClock.format(new Date(game.start)))}<div>${esc(status)}</div></li>`;
   }).join('');
@@ -3386,7 +3505,7 @@ function renderCardOutcomes(){
   select.disabled=!dates.length;
   select.value=dates.slice(1).includes(previous)?previous:'';
   if(!rounds.size){
-    target.textContent=lineupResultsError||'Inga färdigspelade omgångar med spelarutfall är inlästa.';
+    target.innerHTML=outcomeFreshness(season)+'<p class="note">Inga färdigspelade omgångar med spelarutfall är inlästa.</p>';
     return;
   }
   const weights=levelWeights[$('cardOutcomeLevel').value]||levelWeights.gold;
@@ -3404,7 +3523,12 @@ function renderCardOutcomes(){
     rows.push({name,actual});
   }
   rows.sort((a,b)=>b.actual-a.actual||a.name.localeCompare(b.name,'sv'));
-  target.innerHTML=`<p class="note"><strong>${esc(label(date))}</strong></p>`+
+  const revisionItems=Object.entries(games).filter(([,game])=>game.date===date).flatMap(([gameId,game])=>
+    [...owned].filter(([id])=>Object.hasOwn(game.skaters??{},id)).map(([id,card])=>({
+      date,kind:'skaters',entry:{id,name:card.name,gameId},weights:card.weights
+    })));
+  target.innerHTML=outcomeFreshness(season)+outcomeRevisionDetails(season,revisionItems,games)+
+    `<p class="note"><strong>${esc(label(date))}</strong></p>`+
     (rows.length?`<ol class="note">${rows.map(row=>`<li>${esc(row.name)} · <strong>${fmt(row.actual)} FPTS</strong></li>`).join('')}</ol>`:
       '<p class="note">Inga ägda kort har ett verifierat spelarutfall i den här omgången.</p>');
 }
