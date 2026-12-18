@@ -1,6 +1,10 @@
 {
-  "version": "4.8.9",
+  "version": "4.9.0",
   "releases": [
+    {
+      "version": "4.9.0",
+      "summary": "Prognoshistorik och Faktiskt FPTS-utfall visar statistikens uppdateringstid, väntande matcher och observerade poängrättelser för kort."
+    },
     {
       "version": "4.8.9",
       "summary": "Lagbygge visar hur säsongssnitt, form, motstånd och fysiskt extrapåslag skiljer två spelarval åt. På Flex visas även effekten på hela uppställningen."
