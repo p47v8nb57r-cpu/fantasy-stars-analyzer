@@ -42,7 +42,7 @@ function setup({lineups={},trials={},data={season,games:{[gameId]:game}}}={}) {
     },
     renderLineupComparison:()=>{},
     renderCardOutcomes:()=>refresh.push('cards'),
-    nhlTime:()=>'',renderTeamOutcomeBreakdown:()=>'',
+    nhlTime:()=>'',lineupClock:{format:()=>''},renderTeamOutcomeBreakdown:()=>'',
   });
   const api=vm.runInContext([
     section('const fmt=','\n'),section('const levelWeights=','\nconst trainingLevelControls='),
@@ -50,7 +50,7 @@ function setup({lineups={},trials={},data={season,games:{[gameId]:game}}}={}) {
     section('const lineupSlots=','\n'),section('const isLineupObject=','\nfunction readSavedLineups('),
     section('const lineupTrialKey=','\nfunction buildLineupTrial('),
     section('function scoreLineupTrial(','\nfunction renderSavedLineupChanges('),
-    section('async function loadLineupResults(','\nfunction renderTeamOutcomeBreakdown('),
+    section('function outcomeRevisionState(','\nfunction renderTeamOutcomeBreakdown('),
     section('function savedLineupOutcomeRows(','\nfunction parseWatchlist('),
     section('async function deliverJsonFile(', '\nlet backupVerificationRequest='),
     '({loadLineupResults,lineupTrialExportPayload,exportLineupTrials})',
@@ -218,4 +218,34 @@ test('a captured round exports all eligible alternatives and can replay its line
   assert.deepEqual(replay(0.60),Array.from(round.proposals[0].slots,slot=>slot.id));
   assert.deepEqual(replay(0.15),['1','2','3','4','7','5']);
   assert.deepEqual(replay(0),replay(0.15));
+});
+
+test('outcome corrections survive reload, preserve missing data and use each saved card’s training', async()=>{
+  const stored=new Map();
+  const first={season,updated:'2026-11-28T15:00:00Z',games:{[gameId]:game}};
+  const app=setup({trials:{[key]:trial},lineups:{[key]:saved},data:first});
+  const storage={
+    getItem:name=>name.startsWith('fantasy-stars-outcome-revisions-v1:')?stored.get(name)??null:JSON.stringify({[key]:trial}),
+    setItem:(name,value)=>stored.set(name,value),
+  };
+  app.ctx.localStorage=storage;
+  await app.loadLineupResults();
+  assert.doesNotMatch(app.node('lineupOutcomeFreshness').innerHTML,/Observerade FPTS-rättelser/);
+  const updated={...first,updated:'2026-11-29T15:00:00Z',games:{[gameId]:{
+    ...game,teams:{COL:[1,0,0,3,0,28]},skaters:{...game.skaters,1:[1,0,1,0,0]},
+  }}};
+  const reload=setup({lineups:{[key]:saved},data:updated});
+  reload.ctx.localStorage=storage;
+  await reload.loadLineupResults();
+  const html=reload.node('lineupOutcomeFreshness').innerHTML;
+  assert.match(html,/Observerade FPTS-rättelser \(2\)/);
+  assert.match(html,/Spelare 0 · <strong>10 → 14 FPTS/);
+  assert.match(html,/Colorado · <strong>20 → 21 FPTS/);
+  const incomplete=setup({lineups:{[key]:saved},data:{...updated,updated:'2026-11-30T15:00:00Z',games:{[gameId]:{date,teams:game.teams}}}});
+  incomplete.ctx.localStorage=storage;
+  await incomplete.loadLineupResults();
+  assert.match(incomplete.node('lineupOutcomeFreshness').innerHTML,/1 matcher väntar/);
+  const state=JSON.parse(stored.get('fantasy-stars-outcome-revisions-v1:'+season));
+  assert.deepEqual(state.games[gameId].skaters['1'],[1,0,1,0,0]);
+  assert.equal(state.changes.filter(change=>change.kind==='skaters').length,1);
 });
