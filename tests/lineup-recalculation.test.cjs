@@ -57,3 +57,35 @@ test('labels an alternate result when the current lineup already matches the bes
   assert.equal(result.next[3].id,'c1');
   assert.ok(result.after<=result.before);
 });
+
+test('late replacement changes only a confirmed-out slot and excludes started or locked choices', () => {
+  const {lateLineupReplacement} = vm.runInNewContext([
+    section('const lineupSlots=', '\n'),
+    section('const fitsSlot=', '\nfunction getLineupLocks('),
+    section('function lineupSlotChanges(', '\nfunction renderLateLineupStatus('),
+    '({lateLineupReplacement})',
+  ].join('\n'), {
+    gameProgress:(game,now)=>Date.parse(game.start)<=now?'Starttid passerad':'',
+    lineupAvailabilityLabel:status=>status.state,
+  });
+  const now=Date.parse('2026-12-18T18:00:00Z');
+  const lineup=fixture(['d1','d3','r2','c1','l1','c2']);
+  lineup.lateStatuses=lineup.entries.map(()=>null);
+  lineup.lateStatuses[2]={game:{start:'2026-12-18T19:00:00Z'},evidence:{status:{state:'out'}}};
+  lineup.rankedById.delete('r2');
+  lineup.rankedById.get('r1').start='2026-12-18T20:00:00Z';
+  const proposal=lateLineupReplacement(lineup,2,now);
+  assert.deepEqual(Array.from(proposal.next,row=>row.id),['d1','d3','r1','c1','l1','c2']);
+  assert.equal(proposal.before,null);
+  assert.equal(proposal.changes.length,1);
+  assert.equal(lineup.entries[2].id,'r2');
+  assert.equal(lateLineupReplacement(lineup,2,Date.parse('2026-12-18T19:00:00Z')),null);
+  lineup.rankedById.get('r1').start='2026-12-18T17:00:00Z';
+  assert.equal(lateLineupReplacement(lineup,2,now),null);
+  lineup.rankedById.get('r1').start='2026-12-18T20:00:00Z';
+  lineup.locks.slots.set(2,lineup.entries[2]);
+  assert.equal(lateLineupReplacement(lineup,2,now),null);
+  lineup.locks.slots.delete(2);
+  lineup.lateStatuses[2].evidence.status.state='uncertain';
+  assert.equal(lateLineupReplacement(lineup,2,now),null);
+});
