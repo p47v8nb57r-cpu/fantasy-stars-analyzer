@@ -1,6 +1,10 @@
 {
-  "version": "4.9.0",
+  "version": "4.9.1",
   "releases": [
+    {
+      "version": "4.9.1",
+      "summary": "Sena spelbesked i Lagbygge visar aktuell status för valda spelare och erbjuder förhandsgranskade byten vid bekräftad frånvaro före matchstart."
+    },
     {
       "version": "4.9.0",
       "summary": "Prognoshistorik och Faktiskt FPTS-utfall visar statistikens uppdateringstid, väntande matcher och observerade poängrättelser för kort."
