@@ -782,8 +782,19 @@ def write_round_results(season, games):
     print(f"Round results: {len(results)} games, {sum('skaters' in row for row in results.values())} with skaters", flush=True)
 
 
-def refresh_team_cards(season):
-    cards, results = get_team_cards(season)
+def refresh_team_cards(season, results_only=False):
+    try:
+        cards, results = get_team_cards(season)
+    except (RuntimeError, ValueError) as error:
+        import sys
+        from nhl_boxscore_fallback import refresh, rebuild_team_cards, read_snapshot
+        print(f"::warning::NHL team reports unavailable: {error}. Using gamecenter fallback.", flush=True)
+        refresh(sys.modules[__name__], season, results_only=True)
+        if results_only:
+            return None
+        previous = read_snapshot(OUT / f"nhl-{season}.json", season)
+        archive = read_snapshot(OUT / f"nhl-results-{season}.json", season)
+        return rebuild_team_cards(previous, archive["games"])
     write_round_results(season, results)
     return cards
 
@@ -987,6 +998,12 @@ if __name__ == "__main__":
     args = parser.parse_args()
     for season_id in SEASONS:
         if args.results_only:
-            refresh_team_cards(season_id)
-        else:
+            refresh_team_cards(season_id, results_only=True)
+            continue
+        try:
             normalize(season_id)
+        except (RuntimeError, ValueError) as error:
+            import sys
+            from nhl_boxscore_fallback import refresh
+            print(f"::warning::NHL season reports unavailable: {error}. Using gamecenter fallback.", flush=True)
+            refresh(sys.modules[__name__], season_id)
