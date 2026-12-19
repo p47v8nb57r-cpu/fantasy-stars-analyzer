@@ -1,4 +1,5 @@
 import sys
+from urllib.parse import parse_qs, urlparse
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -8,6 +9,33 @@ import update_nhl
 
 
 class PlayerFormImportTest(unittest.TestCase):
+    def test_season_reports_use_canonical_filters_and_compact_sort(self):
+        def fetch(url):
+            query = parse_qs(urlparse(url).query)
+            self.assertEqual(query["cayenneExp"], [
+                "gameTypeId=2 and seasonId<=20262027 and seasonId>=20262027"
+            ])
+            self.assertEqual(query["sort"], ['[{"property":"gameId","direction":"ASC"},{"property":"teamId","direction":"ASC"}]'])
+            self.assertEqual(query["isGame"], ["true"])
+            start = int(query["start"][0])
+            return {"total":3,"data":[{"gameId":i,"teamId":i}
+                                      for i in range(start,min(start+2,3))]}
+
+        with patch.object(update_nhl, "REPORT_PAGE_SIZE", 2), patch.object(update_nhl, "fetch_json", side_effect=fetch):
+            rows = update_nhl.get_paged_report("team/summary","20262027",("gameId","teamId"),games=True)
+        self.assertEqual(len(rows),3)
+
+    def test_game_form_uses_official_boxscore(self):
+        def player(pid):
+            return {"playerId":pid,"goals":0,"assists":0,"sog":2,"hits":3,"blockedShots":1}
+        box={"id":2026020555,"season":20262027,"gameType":2,"gameState":"OFF",
+             "homeTeam":{"abbrev":"COL"},"awayTeam":{"abbrev":"SJS"},
+             "playerByGameStats":{"homeTeam":{"forwards":[player(1)],"defense":[]},
+                                  "awayTeam":{"forwards":[player(2)],"defense":[]}}}
+        with patch.object(update_nhl, "fetch_json", return_value=box) as fetch:
+            self.assertEqual(update_nhl.get_game_stats("2026020555")["1"],{"hits":3,"blocks":1})
+        fetch.assert_called_once_with(update_nhl.WEB_BASE+"/gamecenter/2026020555/boxscore")
+
     def test_windows_use_player_appearances_and_keep_missing_rows(self):
         logs = [
             {"gameId": day, "gameDate": f"2026-11-{day:02}", "goals": 0,
