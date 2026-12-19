@@ -18,7 +18,6 @@ OUT = ROOT / "data"
 OUT.mkdir(exist_ok=True)
 
 STATS_ROOT = "https://api.nhle.com/stats/rest/en/"
-STATS_BASE = STATS_ROOT + "skater/"
 WEB_BASE = "https://api-web.nhle.com/v1"
 
 HEADERS = {
@@ -78,10 +77,10 @@ def get_paged_report(report, season, key_fields, *, games=False):
         "isAggregate": "false" if games else "true",
         "isGame": "true" if games else "false",
         "cayenneExp": (
-            f"seasonId={season} and gameTypeId=2"
+            f"gameTypeId=2 and seasonId<={season} and seasonId>={season}"
         ),
         "limit": REPORT_PAGE_SIZE,
-        "sort": json.dumps([{"property": key, "direction": "ASC"} for key in key_fields]),
+        "sort": json.dumps([{"property": key, "direction": "ASC"} for key in key_fields], separators=(",", ":")),
     }
     rows = []
     seen_ids = set()
@@ -201,59 +200,14 @@ def get_game_log(player_id, season):
 
 
 def get_game_stats(game_id):
-    """Get hits and blocks for one NHL game."""
+    """Get hits and blocks from the official completed-game boxscore."""
+    from nhl_boxscore_fallback import box_rows
 
-    params = urllib.parse.urlencode({
-        "isAggregate": "false",
-        "isGame": "true",
-        "cayenneExp": f"gameId={game_id}",
-        "limit": "-1",
-        "start": "0",
-    })
-
-    payload = fetch_json(
-        STATS_BASE + "realtime?" + params
-    )
-
-    rows = payload.get("data")
-
-    if not isinstance(rows, list):
-        raise ValueError(
-            f"Invalid realtime data for game {game_id}"
-        )
-
-    result = {}
-
-    for row in rows:
-        pid = row.get("playerId")
-
-        if pid is None:
-            continue
-
-        hits = number(
-            row,
-            "hits",
-        )
-
-        blocks = number(
-            row,
-            "blockedShotAttempts",
-            "blockedShots",
-            "blocks",
-        )
-
-        if hits is None or blocks is None:
-            raise ValueError(
-                f"Missing hits/blocks for "
-                f"game {game_id}, player {pid}"
-            )
-
-        result[str(pid)] = {
-            "hits": hits,
-            "blocks": blocks,
-        }
-
-    return result
+    game_id = str(game_id)
+    season = game_id[:4] + str(int(game_id[:4]) + 1)
+    payload = fetch_json(f"{WEB_BASE}/gamecenter/{game_id}/boxscore")
+    players, _ = box_rows(payload, game_id, season)
+    return {pid: {"hits": row[3], "blocks": row[4]} for pid, row in players.items()}
 
 
 def team_form_games(games, current):
