@@ -1,6 +1,10 @@
 {
-  "version": "4.9.3",
+  "version": "4.9.4",
   "releases": [
+    {
+      "version": "4.9.4",
+      "summary": "Spelare nominerade till 2027 NHL All-Star Fan Vote märks med den officiella loggan i kortvyerna, Form, Scout och Lagbygge. Märkningen följer spelarens NHL-ID och försvinner automatiskt när omröstningen stänger."
+    },
     {
       "version": "4.9.3",
       "summary": "God jul från FSA! Tillfällig juldesign med julrött, vintergrönt och en tomteluva på loggan. Appen återgår automatiskt till ordinarie utseende efter 26 december 2026."

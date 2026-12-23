@@ -47,6 +47,7 @@ function setup({lineups={},trials={},data={season,games:{[gameId]:game}}}={}) {
   const api=vm.runInContext([
     section('const fmt=','\n'),section('const levelWeights=','\nconst trainingLevelControls='),
     section('const gameFpts=','\n'),section('const teamCardWeights=','\nfunction teamForm('),
+    section('const allStarFanVoteIds=','\nfunction playerBadges('),
     section('const lineupSlots=','\n'),section('const isLineupObject=','\nfunction readSavedLineups('),
     section('const lineupTrialKey=','\nfunction buildLineupTrial('),
     section('function scoreLineupTrial(','\nfunction renderSavedLineupChanges('),
