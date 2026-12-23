@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-title" content="FSA"><title>Fantasy Stars Analyzer 4.9.2</title>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-title" content="FSA"><title>Fantasy Stars Analyzer 4.9.3</title>
 <style>
 :root{font-family:system-ui,-apple-system,sans-serif;color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0c1020;color:#eef0ff}header{padding:24px 17px;background:linear-gradient(120deg,#182345,#43206b)}h1{margin:0;font-size:1.7rem}.wrap{max-width:900px;margin:auto;padding:14px 14px 110px}.panel{background:#171e34;border:1px solid #354060;border-radius:17px;padding:16px;margin-bottom:15px}h2{font-size:1.16rem;margin:0 0 12px}h3{font-size:1rem;margin:15px 0 8px}button,input,select{font:inherit}button{border:0;border-radius:10px;background:#354066;color:#fff;padding:10px 13px;cursor:pointer}button.primary,.active{background:#9d2dd0}button.danger{background:#713046}button:disabled{opacity:.55}input,select{width:100%;min-width:0;background:#10172a;border:1px solid #475475;color:white;border-radius:9px;padding:11px}input:read-only{background:#202944;color:#c6d9ef}label{display:block;color:#c6c9df;font-size:.9rem;margin:8px 0 5px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.full{grid-column:1/-1}.tabs,.actions{display:flex;gap:7px;flex-wrap:wrap}.tabs{margin:12px 0}.note,.muted{color:#b9bfd8;font-size:.87rem;line-height:1.5}.status{margin:12px 0;color:#b8f0d1}.error{color:#ffb1b1}.player{border-top:1px solid #36405d;padding:13px 0;display:flex;justify-content:space-between;gap:12px}.player:first-child{border-top:0}.player strong{font-size:1rem}.score{font-size:1.4rem;font-weight:750;color:#a6f5c6;text-align:right;white-space:nowrap}.score small{display:block;font-size:.7rem;font-weight:400;color:#b9bfd8}.actions{justify-content:flex-end;margin-top:7px}.actions button{padding:7px 9px;font-size:.8rem}.check{display:flex;align-items:center;gap:8px}.check input{width:auto}.check label{margin:0}.pill{display:inline-block;background:#293553;border-radius:6px;padding:2px 6px;font-size:.75rem;margin-left:5px}.hide{display:none}.foot{padding:8px 0 20px}.rank{min-width:31px;font-size:1.05rem;font-weight:800;color:#e7c2ff}.top-player{align-items:center}.top-player .details{flex:1;min-width:0}.top-player .score{min-width:75px}.top-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.app-view{display:none}.app-view.current{display:block}.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:20;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;background:#12192d;border-top:1px solid #455171;padding:8px max(5px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left));box-shadow:0 -6px 22px #0005}.bottom-nav button{min-width:0;padding:9px 1px 7px;background:transparent;color:#b9bfd8;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:10px;font-size:.63rem;line-height:1.15}.bottom-nav button .nav-icon{font-size:1.3rem;line-height:1.2}.bottom-nav button.selected{background:#51246f;color:white}.form-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:15px 0}.metric{background:#222c49;border-radius:12px;padding:12px 7px;text-align:center}.metric strong{display:block;font-size:1.35rem;color:#a6f5c6}.metric small{display:block;font-size:.72rem;color:#c1c6df;margin-top:5px}.chart-wrap{background:#10172a;border:1px solid #354060;border-radius:13px;padding:12px 8px;margin:14px 0}.chart-wrap svg{width:100%;height:auto;display:block}.game-row{display:grid;grid-template-columns:75px 1fr 65px;gap:8px;align-items:center;border-top:1px solid #36405d;padding:12px 0}.game-row strong{color:#a6f5c6;text-align:right}.form-up{color:#a6f5c6}.form-down{color:#ffb1b1}.form-neutral{color:#c1c6df}.form-player{background:#222c49;border-radius:12px;padding:14px;margin-top:12px}.card-item{background:#202944;border:1px solid #3c4868;border-radius:13px;padding:13px;margin:10px 0}.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.card-head strong{font-size:1.05rem}.card-meta{margin-top:5px;color:#bdc7df;font-size:.84rem}.card-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}.card-stat{background:#111a30;border-radius:9px;padding:9px}.card-stat strong{display:block;color:#a6f5c6;font-size:1.1rem}.card-stat small{font-size:.72rem;color:#b9bfd8}.card-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.card-actions button{font-size:.8rem;padding:8px 10px}.card-count{font-size:1.7rem;font-weight:800;color:#a6f5c6}.section-line{border-top:1px solid #36405d;margin:19px 0}.team-pill{display:inline-block;background:#253e57;color:#b7e2ff;border:1px solid #42617c;border-radius:6px;padding:2px 7px;font-size:.76rem;font-weight:700}.team-note{font-size:.76rem;color:#a6f5c6;margin-top:4px}.position-note{color:#e7c2ff;font-size:.76rem;margin-top:4px}.position-editor{background:#222c49;border:1px solid #465378;border-radius:12px;padding:13px;margin:12px 0}.position-editor .actions{justify-content:flex-start}.position-editor button{font-size:.83rem}.inline-position{margin-top:5px}.inline-position button{padding:4px 7px;font-size:.74rem;background:#47315f}@media(max-width:480px){.grid{grid-template-columns:1fr}.score{font-size:1.2rem}.top-player{gap:8px}.rank{min-width:25px}.form-summary{gap:5px}.metric{padding:10px 4px}.metric strong{font-size:1.12rem}}@media(min-width:900px){.bottom-nav{max-width:900px;left:50%;transform:translateX(-50%);border-left:1px solid #455171;border-right:1px solid #455171;border-radius:14px 14px 0 0}}
 .player-availability{display:block;margin-top:4px;font-size:.82rem;font-weight:700;overflow-wrap:anywhere;color:#ffdc91}
@@ -64,8 +64,244 @@
   #scoutComparison .scout-compare,#playerCompareTable .scout-compare{min-width:0;table-layout:fixed}
   #scoutComparison .scout-compare :is(th,td),#playerCompareTable .scout-compare :is(th,td){padding:5px 3px}
 }
-</style></head><body>
-<header><h1 class="app-wordmark"><span>Fantasy Stars</span> <span class="wordmark-subtitle"><span class="wordmark-analyzer">Analyzer</span> <small id="wordmarkVersion" class="wordmark-version"></small></span></h1></header><main class="wrap">
+
+/* Julhelg 23–26 december 2026, svensk tid. */
+.christmas-flakes,.christmas-hat,.christmas-greeting {
+  display:none;
+}
+:where(.christmas-theme) body {
+  background:#101a1c;
+  color:#f5f2ea;
+}
+:where(.christmas-theme) header {
+  position:relative;
+  overflow:hidden;
+  padding:28px 17px 22px;
+  background:linear-gradient(112deg,#41121d 0%,#842534 54%,#4a1425 100%);
+  border-bottom:1px solid #bd955d;
+}
+:where(.christmas-theme) header::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(circle at 73% 16%,#fdf6e8aa 0 1px,transparent 1.8px),radial-gradient(circle at 89% 31%,#fdf6e87a 0 1.5px,transparent 2.2px),radial-gradient(circle at 64% 79%,#fdf6e877 0 1px,transparent 2px),radial-gradient(circle at 92% 78%,#fdf6e88a 0 1px,transparent 2px),radial-gradient(circle at 78% 57%,#fdf6e85a 0 1px,transparent 2px);
+}
+:where(.christmas-theme) .christmas-flakes {
+  position:absolute;
+  right:13px;
+  top:10px;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:0 12px;
+  color:#fff4da;
+  opacity:.46;
+  pointer-events:none;
+  font-size:23px;
+  line-height:1.75;
+  transform:rotate(-12deg);
+}
+:where(.christmas-theme) .christmas-flakes span:nth-child(2) {
+  font-size:13px;
+  align-self:start;
+}
+:where(.christmas-theme) .christmas-flakes span:nth-child(3) {
+  font-size:12px;
+  justify-self:end;
+}
+:where(.christmas-theme) .christmas-flakes span:nth-child(4) {
+  font-size:29px;
+  opacity:.66;
+}
+:where(.christmas-theme) .app-wordmark {
+  position:relative;
+  z-index:1;
+  display:inline-block;
+  text-shadow:0 2px 6px #260b13b0;
+}
+:where(.christmas-theme) .app-wordmark>span:first-child {
+  position:relative;
+  display:inline-block;
+}
+:where(.christmas-theme) .christmas-hat {
+  display:block;
+  position:absolute;
+  width:27px;
+  height:24px;
+  left:-4px;
+  top:-18px;
+  transform:rotate(-19deg);
+  filter:drop-shadow(0 1px 2px #35101988);
+  pointer-events:none;
+}
+:where(.christmas-theme) .christmas-hat::before {
+  content:"";
+  position:absolute;
+  left:2px;
+  top:1px;
+  width:23px;
+  height:20px;
+  background:linear-gradient(135deg,#fd6670,#bb2438 75%);
+  clip-path:polygon(0 96%,27% 28%,71% 0,98% 38%,78% 35%,100% 96%);
+  border-radius:8px 8px 2px 2px;
+}
+:where(.christmas-theme) .christmas-hat::after {
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:1px;
+  width:27px;
+  height:6px;
+  border-radius:4px;
+  background:#fff9ee;
+  box-shadow:0 1px 1px #b5c5bd;
+}
+:where(.christmas-theme) .christmas-hat i {
+  position:absolute;
+  right:0;
+  top:1px;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#fffaf0;
+  box-shadow:0 1px 1px #b5c5bd;
+  z-index:1;
+}
+:where(.christmas-theme) .wordmark-analyzer {
+  color:#f9dfab;
+}
+:where(.christmas-theme) .wordmark-version {
+  color:#f5d6be;
+}
+:where(.christmas-theme) .panel {
+  background:#172a2a;
+  border-color:#43594e;
+  box-shadow:0 2px 9px #080f1270;
+}
+:where(.christmas-theme) .form-player,:where(.christmas-theme) .metric,:where(.christmas-theme) .position-editor {
+  background:#243a36;
+  border-color:#4e6657;
+}
+:where(.christmas-theme) .card-item {
+  background:#20332f;
+  border-color:#50685c;
+}
+:where(.christmas-theme) .card-stat,:where(.christmas-theme) .chart-wrap {
+  background:#122522;
+  border-color:#3e554c;
+}
+:where(.christmas-theme) button {
+  background:#335049;
+  color:#f3f5ef;
+}
+:where(.christmas-theme) button.primary,:where(.christmas-theme) .active {
+  background:#9e3947;
+  color:#fff;
+}
+:where(.christmas-theme) button.danger {
+  background:#713046;
+}
+:where(.christmas-theme) input,:where(.christmas-theme) select {
+  background:#122321;
+  border-color:#526859;
+  color:#f8f6f0;
+}
+:where(.christmas-theme) input:read-only {
+  background:#273c35;
+}
+:where(.christmas-theme) .bottom-nav {
+  background:#182c29;
+  border-color:#57735d;
+}
+:where(.christmas-theme) .bottom-nav button {
+  color:#c4d2c8;
+}
+:where(.christmas-theme) .bottom-nav button.selected {
+  background:#8b2b3c;
+  color:#fff;
+  box-shadow:inset 0 1px #cb8b74;
+}
+:where(.christmas-theme) #appUpdateDot {
+  box-shadow:0 0 0 2px #182c29;
+}
+:where(.christmas-theme) .note,:where(.christmas-theme) .muted,:where(.christmas-theme) label,:where(.christmas-theme) .score small,:where(.christmas-theme) .metric small,:where(.christmas-theme) .card-stat small {
+  color:#c1d1c9;
+}
+:where(.christmas-theme) .rank {
+  color:#e8c58d;
+}
+:where(.christmas-theme) .pill {
+  background:#344940;
+  color:#f0e2c6;
+}
+:where(.christmas-theme) .player,:where(.christmas-theme) .game-row,:where(.christmas-theme) .section-line,:where(.christmas-theme) .scout-compare th,:where(.christmas-theme) .scout-compare td {
+  border-color:#41584d;
+}
+:where(.christmas-theme) #lineupResults .player {
+  border:1px solid #526b60;
+  border-radius:12px;
+  padding:12px 10px;
+  margin-bottom:9px;
+  box-shadow:inset 0 1px #a5c4ba23;
+  background:#1a302c;
+}
+:where(.christmas-theme) #lineupResults .player:first-child {
+  border-top:1px solid #526b60;
+}
+:where(.christmas-theme) .wrap a:not(.player-portrait) {
+  color:#e9c88d;
+}
+:where(.christmas-theme) .wrap .player-availability a {
+  color:inherit;
+}
+:where(.christmas-theme) .christmas-greeting {
+  margin:0 0 14px;
+  padding:12px 13px;
+  border:1px solid #846d4e;
+  border-radius:12px;
+  background:linear-gradient(110deg,#3b2727,#273e32);
+  color:#f6dfa7;
+  font-weight:650;
+  font-size:.95rem;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+@media(max-width:360px){
+:where(.christmas-theme) .christmas-flakes {
+  right:7px;
+  opacity:.28;
+  gap:0 7px;
+}
+:where(.christmas-theme) .christmas-hat {
+  display:block;
+  transform:rotate(-19deg) scale(.9);
+}
+}
+
+
+</style><script id="christmasThemeScript">
+(()=>{
+  const start=Date.parse('2026-12-23T00:00:00+01:00');
+  const end=Date.parse('2026-12-27T00:00:00+01:00');
+  let timer;
+  function updateChristmasTheme(){
+    const now=Date.now();
+    document.documentElement.classList.toggle('christmas-theme',now>=start&&now<end);
+    clearTimeout(timer);
+    if(now<end){
+      const next=now<start?start:end;
+      timer=setTimeout(updateChristmasTheme,Math.min(next-now,2147483647));
+    }
+  }
+  updateChristmasTheme();
+  window.addEventListener('pageshow',updateChristmasTheme);
+  window.addEventListener('focus',updateChristmasTheme);
+  document.addEventListener('visibilitychange',updateChristmasTheme);
+})();
+</script></head><body>
+<header><div class="christmas-flakes" aria-hidden="true"><span>❄</span><span>✦</span><span>✧</span><span>❄</span></div><h1 class="app-wordmark"><span><span class="christmas-hat" aria-hidden="true"><i></i></span>Fantasy Stars</span> <span class="wordmark-subtitle"><span class="wordmark-analyzer">Analyzer</span> <small id="wordmarkVersion" class="wordmark-version"></small></span></h1></header><main class="wrap">
 <div id="view-top" class="app-view current" data-view="top"><section class="panel"><div class="top-head"><h2>🏆 Top 50 Fantasy Stars</h2></div><p class="note">Rangordna spelare och lagkort. Manuella Fantasy Stars-positioner används när du filtrerar spelare.</p><div class="tabs" id="topTabs"></div><div class="grid" id="topPlayerControls"><div><label for="topSort">Sortera efter</label><select id="topSort"><option value="level">FPTS/match, vald träningsnivå</option><option value="form">Form, senaste 5</option></select></div><div><label for="topLevel">Träningsnivå</label><select id="topLevel"><option value="base">Otränad</option><option value="bronze">Brons</option><option value="silver">Silver</option><option value="gold" selected>Full guld</option></select></div><div><label for="topMin">Minst antal matcher</label><select id="topMin"><option value="0">Alla spelare</option><option value="5">5 matcher</option><option value="10" selected>10 matcher</option><option value="20">20 matcher</option><option value="30">30 matcher</option></select></div><div><label for="topTeamFilter">NHL-lag</label><select id="topTeamFilter"><option value="">Alla lag</option></select></div></div><div id="topTeamControls" hidden><label for="topTeamSort">Sortera lagkort efter</label><select id="topTeamSort"><option value="season">Säsongssnitt</option><option value="form">Form, senaste 5</option><option value="name">Lagnamn</option></select>
 <section class="form-player" aria-labelledby="teamCompareTitle"><h3 id="teamCompareTitle">Jämför lagkort</h3>
 <p class="note">Välj upp till tre lagkort i listan. Varje prognos gäller lagets nästa match.</p>
@@ -163,7 +399,7 @@
 </details>
 <details><summary>Så beräknas förslaget</summary><p class="note">Förslaget utgår från alla spelare i appen som har match i den valda omgången. Med fem kompletta matcher väger formen 60 % och säsongssnittet 40 %. Vid färre matcher väger säsongssnittet mer. Efter minst 14 dagars uppehåll där spelaren missat lagmatcher används bara matcher efter återkomsten i formsnittet. Motståndet justerar bidraget från mål, assist och skott med högst 10 %. Skillnaden mot ligasnittet vägs med två tredjedelar. Tacklingar och täckta skott får 10 % extra vikt i Lagbyggets spelarprognos. Saknas motståndardata används ingen motståndsjustering. Dina manuella Fantasy Stars-positioner och sparade kortpositioner styr lagplatserna. Lagkortets prognos använder NHL Fantasy Stars grundpoäng för vinst, special teams, insläppta mål, nolla och räddningar. Prognosen bygger på NHL-statistiken och vald träningsnivå.</p><p class="note">Det försiktiga och starka scenariot utgår från spridningen mellan den nedre och övre kvartilen runt medianen i spelarens formmatcher. Spridningen läggs runt den normala prognosen och tar hänsyn till samma motstånd och träningsnivå. Minst tre kompletta formmatcher krävs.</p></details>
 </section></div>
-<div id="view-more" class="app-view" data-view="more"><section class="panel"><button type="button" id="openAboutApp">Om appen</button><div class="section-line"></div><h2>Appuppdateringar</h2>
+<div id="view-more" class="app-view" data-view="more"><section class="panel"><p class="christmas-greeting">🎄 God jul önskar FSA!</p><button type="button" id="openAboutApp">Om appen</button><div class="section-line"></div><h2>Appuppdateringar</h2>
 <div id="availableAppRelease" role="status"></div>
 <p id="appVersionCheckError" class="note" role="status" hidden></p>
 <button id="refreshAppVersion" type="button">Ladda om appen</button>
@@ -222,6 +458,10 @@
 </dialog>
 <script id="appReleases" type="application/json">
 [
+  {
+    "version": "4.9.3",
+    "summary": "God jul från FSA! Tillfällig juldesign med julrött, vintergrönt och en tomteluva på loggan. Appen återgår automatiskt till ordinarie utseende efter 26 december 2026."
+  },
   {
     "version": "4.9.2",
     "summary": "Försiktigt och starkt utfall i Lagbygge använder historiskt kalibrerade intervall för kortets träningsnivåer. Normalprognosen och lagförslagen är oförändrade."

@@ -1,6 +1,10 @@
 {
-  "version": "4.9.2",
+  "version": "4.9.3",
   "releases": [
+    {
+      "version": "4.9.3",
+      "summary": "God jul från FSA! Tillfällig juldesign med julrött, vintergrönt och en tomteluva på loggan. Appen återgår automatiskt till ordinarie utseende efter 26 december 2026."
+    },
     {
       "version": "4.9.2",
       "summary": "Försiktigt och starkt utfall i Lagbygge använder historiskt kalibrerade intervall för kortets träningsnivåer. Normalprognosen och lagförslagen är oförändrade."
