@@ -1,6 +1,10 @@
 {
-  "version": "4.9.1",
+  "version": "4.9.2",
   "releases": [
+    {
+      "version": "4.9.2",
+      "summary": "Försiktigt och starkt utfall i Lagbygge använder historiskt kalibrerade intervall för kortets träningsnivåer. Normalprognosen och lagförslagen är oförändrade."
+    },
     {
       "version": "4.9.1",
       "summary": "Sena spelbesked i Lagbygge visar aktuell status för valda spelare och erbjuder förhandsgranskade byten vid bekräftad frånvaro före matchstart."
