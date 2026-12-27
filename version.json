@@ -1,6 +1,10 @@
 {
-  "version": "4.9.5",
+  "version": "4.9.6",
   "releases": [
+    {
+      "version": "4.9.6",
+      "summary": "Lagbygge och spelstatus tar även hänsyn till aktuella officiella NHL-skaderapporter mellan matcherna. Bekräftad frånvaro och osäkra skadebesked visas med källa och uppdateringstid."
+    },
     {
       "version": "4.9.5",
       "summary": "All-Star Fan Vote-loggorna har tagits bort från spelarvyerna."

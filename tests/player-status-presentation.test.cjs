@@ -75,3 +75,27 @@ test('Hagel carryover blocks Flex without a Sunday preview and yields to newer c
   assert.equal(api.lineupAbsenceReason(player,comeback),'');
   assert.equal(api.playerAvailabilityForMatch({...player,lastPlayed:'2026-12-11'},null),null);
 });
+
+test('Robertson is excluded on official between-game injury news, including with an older matchup report',()=>{
+  const player={id:8480027,team:'DAL',lastPlayed:'2026-12-22'};
+  const injury={kind:'news',team:'DAL',date:'2026-12-26',source:'https://www.nhl.com/news/dallas-stars-jason-robertson-mikko-rantanen-injury-status-update-december-26-2026',published:'2026-12-26T18:18:00Z',updated:'2026-12-26T21:20:43.914Z',state:'out'};
+  const data={recentInjuries:{[player.id]:injury}};
+  class FixedDate extends Date {static now(){return Date.parse('2026-12-27T12:00:00Z');}}
+  const api=vm.runInNewContext([
+    section('const validNhlReport=', '\n'),
+    section('function gamePlayerAvailability(', '\nfunction availabilityReportTime('),
+    section('function lineupAbsenceReason(', '\nfunction rankLineupPlayers('),
+    '({playerAvailabilityForMatch,availabilityExcludesPlayer,lineupAbsenceReason})',
+  ].join('\n'),{lineupData:data,teamCards:[],Date:FixedDate,lineupAvailabilityLabel:status=>status.state});
+  const evidence=api.playerAvailabilityForMatch(player,null);
+  assert.equal(evidence.status.state,'out');assert.equal(evidence.status.reason,'injured');
+  assert.equal(api.availabilityExcludesPlayer(evidence),true);
+  assert.equal(api.lineupAbsenceReason(player,evidence),'out');
+  const old={source:sourceUrl,players:{[player.id]:{state:'uncertain',reason:'explicit'}},published:'2026-12-25T18:00:00Z'};
+  assert.equal(api.playerAvailabilityForMatch(player,old).status.state,'out');
+  const newer={source:sourceUrl,players:{},projected:[String(player.id)],published:'2026-12-27T11:00:00Z'};
+  assert.equal(api.playerAvailabilityForMatch(player,newer).returning,true);
+  assert.equal(api.playerAvailabilityForMatch({...player,lastPlayed:'2026-12-27'},null),null);
+  assert.equal(api.playerAvailabilityForMatch({...player,lastPlayed:'2026-12-26'},null).status.state,'out');
+  assert.equal(api.playerAvailabilityForMatch({...player,team:'MTL'},null),null);
+});
