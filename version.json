@@ -1,6 +1,10 @@
 {
-  "version": "4.9.4",
+  "version": "4.9.5",
   "releases": [
+    {
+      "version": "4.9.5",
+      "summary": "All-Star Fan Vote-loggorna har tagits bort från spelarvyerna."
+    },
     {
       "version": "4.9.4",
       "summary": "Spelare nominerade till 2027 NHL All-Star Fan Vote märks med den officiella loggan i kortvyerna, Form, Scout och Lagbygge. Märkningen följer spelarens NHL-ID och försvinner automatiskt när omröstningen stänger."
