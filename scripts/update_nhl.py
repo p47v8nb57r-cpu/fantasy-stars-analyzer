@@ -527,7 +527,7 @@ def matchup_preview(match, game):
     }
 
 
-def get_lineup_data(season, standings, players=()):
+def get_lineup_data(season, standings, players=(), previous_injuries=None):
     schedule = fetch_json(f"{WEB_BASE}/schedule/now")
     schedule_checked_at = datetime.now(timezone.utc).isoformat()
     days = schedule.get("gameWeek")
@@ -585,7 +585,7 @@ def get_lineup_data(season, standings, players=()):
     availability_checked_at = None
     if players:
         try:
-            availability, recent_injuries = forecast_availability(previews.values(), players, HEADERS)
+            availability, recent_injuries = forecast_availability(previews.values(), players, HEADERS, previous_injuries)
             availability_checked_at = datetime.now(timezone.utc).isoformat()
         except (ValueError, TypeError) as exc:
             print(f"::warning::NHL availability reports could not be read: {exc}", flush=True)
@@ -905,7 +905,7 @@ def normalize(season):
     result["teamChanges"] = detect_team_changes(players, previous, recent_game_teams, result["updated"])
 
     for field, fetch in (
-        ("lineup", lambda: get_lineup_data(season, standings, players)),
+        ("lineup", lambda: get_lineup_data(season, standings, players, previous.get("lineup", {}).get("recentInjuries"))),
         ("teamCards", lambda: refresh_team_cards(season)),
     ):
         try:

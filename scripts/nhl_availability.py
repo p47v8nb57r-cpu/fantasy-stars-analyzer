@@ -1,4 +1,4 @@
-"""Read matchup-specific availability statements from official NHL previews."""
+"""Read matchup previews and recent injury news from official NHL sources."""
 
 import json
 import re
@@ -7,6 +7,8 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
+from urllib.parse import urljoin
+from zoneinfo import ZoneInfo
 
 MONTHS = (
     "january", "february", "march", "april", "may", "june", "july", "august",
@@ -172,7 +174,168 @@ def parse_availability(body, game, players, projected=None):
     return status
 
 
-def forecast_availability(games, players, headers):
+# Restrict news sources to official daily status reports and recent injury-related headlines.
+NEWS_LINK = re.compile(r"\b(?:injury|injuries|injured|out|surgery|miss|status|return|returning)\b")
+NEWS_OUT = re.compile(r"\b(?:will (?:each )?(?:be out|miss|not play)|(?:is|are) (?:each )?out (?:for|indefinitely|long term|until)|(?:has|have|was|were) (?:each )?(?:been )?(?:ruled out|placed on injured reserve))\b")
+NEWS_UNCERTAIN = re.compile(r"\b(?:(?:is|are) (?:each )?(?:day to day|questionable|doubtful)|will (?:each )?be evaluated|has (?:a |an )?(?:[a-z]+ ){0,3}injury and will be evaluated)\b")
+NEWS_INJURY = re.compile(r"\b(?:injury|injuries|injured|lower body|upper body|surgery|injured reserve|concussion)\b")
+NEWS_ROLE = re.compile(r"\b(?:forwards?|defensemen|defenseman|goaltenders?|goalies?|centers?|wingers?|and|both|each)\b")
+
+
+class NewsLinksParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.urls = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag != "a":
+            return
+        href = dict(attrs).get("href", "")
+        url = urljoin(NHL_NEWS, href)
+        if re.fullmatch(r"https://www\.nhl\.com/news/[a-z0-9-]+", url) and NEWS_LINK.search(words(url.removeprefix(NHL_NEWS))):
+            if url not in self.urls:
+                self.urls.append(url)
+
+
+def news_article_urls(now, headers):
+    # NHL's date labels use North American dates, which can differ from UTC.
+    day = now.astimezone(ZoneInfo("America/New_York")).date()
+    urls = [f"{NHL_NEWS}nhl-status-report-news-and-notes-{MONTHS[d.month-1]}-{d.day}-{d.year}"
+            for d in (day - timedelta(days=i) for i in range(7))]
+    try:
+        with urllib.request.urlopen(urllib.request.Request(NHL_NEWS, headers=headers), timeout=12) as response:
+            parser = NewsLinksParser()
+            parser.feed(response.read().decode("utf-8"))
+        urls.extend(parser.urls[:12])
+    except (OSError, UnicodeError, ValueError):
+        pass
+    return list(dict.fromkeys(urls))
+
+
+def evidence_time(evidence):
+    times = []
+    for key in ("published", "updated"):
+        try:
+            value = datetime.fromisoformat(evidence.get(key, "").replace("Z", "+00:00"))
+            if value.tzinfo is not None:
+                times.append(value)
+        except (AttributeError, TypeError, ValueError):
+            pass
+    return max(times, default=datetime.min.replace(tzinfo=timezone.utc))
+
+
+def named_subject(subject, names):
+    # Only accept a complete subject composed of full player names and conjunctions.
+    # This prevents attributing a teammate's injury to a player quoted in the article.
+    subject = NEWS_ROLE.sub(" ", subject).split()
+    subject = " ".join(subject)
+    found = []
+    while subject:
+        name = next((name for name in sorted(names, key=len, reverse=True)
+                     if subject == name or subject.startswith(name + " ")), None)
+        if not name or len(names[name]) != 1:
+            return []
+        found.append(names[name][0])
+        subject = subject[len(name):].strip()
+    return found
+
+
+def played_after_news(player, evidence, games):
+    played = player.get("lastPlayed")
+    if not played:
+        return False
+    if played > evidence["date"]:
+        return True
+    if played != evidence["date"]:
+        return False
+    # A same-day postgame injury is still valid; a subsequent actual appearance clears it.
+    for game in games:
+        if (game["date"] == played and game["state"] in ("FINAL", "OFF") and
+                player["team"] in (game["away"], game["home"])):
+            start = datetime.fromisoformat(game["start"].replace("Z", "+00:00"))
+            if start > evidence_time(evidence):
+                return True
+    return False
+
+
+def parse_news_injuries(article, url, players, games, now):
+    evidence = {"source": url, "published": article.get("datePublished"),
+                "updated": article.get("dateModified") or article.get("datePublished"), "kind": "news"}
+    try:
+        published = datetime.fromisoformat(evidence["published"].replace("Z", "+00:00"))
+        if published.tzinfo is None or published > now or now-published >= timedelta(days=7):
+            return {}
+    except (AttributeError, TypeError, ValueError):
+        return {}
+    evidence["date"] = published.astimezone(ZoneInfo("America/New_York")).date().isoformat()
+    teams = {}
+    for game in games:
+        for side in ("away", "home"):
+            teams[game[side]] = {words(game[side+"Name"]), words(game[side+"Nick"])}
+    sections = re.split(r"##\s*\*\*([^*\n]+)\*\*", article["articleBody"])
+    groups = [(None, sections[0])] + list(zip(sections[1::2], sections[2::2]))
+    injuries = {}
+    for heading, body in groups:
+        team = next((code for code, aliases in teams.items() if heading and words(heading) in aliases), None)
+        if heading and not team:
+            continue
+        names = {}
+        for player in players:
+            if player.get("team") in teams and (not team or player["team"] == team):
+                names.setdefault(words(player["name"]), []).append(player)
+        for sentence in re.split(r"\.{2,}|…+|[.!?]\s+|\n+", body):
+            normalized = words(re.sub(r"\([^)]*\)", "", sentence))
+            # Exact explicit statements only; retrospective descriptions of injuries are insufficient.
+            match = NEWS_OUT.search(normalized)
+            uncertain = NEWS_UNCERTAIN.search(normalized)
+            statement = match or uncertain
+            if not statement:
+                continue
+            subject = named_subject(normalized[:statement.start()], names)
+            if not subject:
+                continue
+            if not team:
+                # Standalone articles must identify the player's current team in the headline or sentence.
+                context = words(article.get("headline", "") + " " + sentence)
+                if any(not any(re.search(r"\b"+re.escape(alias)+r"\b", context) for alias in teams[p["team"]]) for p in subject):
+                    continue
+            for player in subject:
+                pid = str(player["id"])
+                if played_after_news(player, evidence, games):
+                    continue
+                if pid not in injuries or match:
+                    reason = "injured" if NEWS_INJURY.search(words(sentence + " " + url.removeprefix(NHL_NEWS))) else "explicit"
+                    injuries[pid] = {**evidence, "team": player["team"], "state": "out" if match else "uncertain", "reason": reason}
+    return injuries
+
+
+def merge_news_injuries(recent_injuries, games, players, headers, previous, now):
+    players_by_id = {str(p["id"]): p for p in players}
+    candidates = {}
+    # Keep a previously verified news report through temporary network/source failures.
+    for pid, row in (previous or {}).items():
+        player = players_by_id.get(pid)
+        if (row.get("kind") == "news" and player and row.get("team") == player["team"] and
+                row.get("date") and not played_after_news(player, row, games) and
+                timedelta(0) <= now-evidence_time(row) < timedelta(days=7)):
+            candidates[pid] = row
+    urls = news_article_urls(now, headers)
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for url, article in zip(urls, pool.map(lambda url: preview_body(url, headers), urls)):
+            if not article:
+                continue
+            for pid, row in parse_news_injuries(article, url, players, games, now).items():
+                if pid not in candidates or evidence_time(row)>evidence_time(candidates[pid]):
+                    candidates[pid] = row
+    for pid, row in candidates.items():
+        prior = recent_injuries.get(pid)
+        if not prior or evidence_time(row)>evidence_time(prior):
+            recent_injuries[pid] = row
+    return recent_injuries
+
+
+def forecast_availability(games, players, headers, previous=None):
+    games = list(games)
     now = datetime.now(timezone.utc)
     upcoming = [g for g in games if g["state"] in ("FUT", "PRE") and g.get("id") and
                 datetime.fromisoformat(g["start"].replace("Z", "+00:00")) > now]
@@ -240,4 +403,5 @@ def forecast_availability(games, players, headers):
                 "published": evidence["published"], "updated": evidence["updated"],
                 "state": status["state"],
             }
+    recent_injuries = merge_news_injuries(recent_injuries, games, players, headers, previous, now)
     return {str(g["id"]): reports[str(g["id"])] for g in future if str(g["id"]) in reports}, recent_injuries
