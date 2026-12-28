@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-title" content="FSA"><title>Fantasy Stars Analyzer 4.9.9</title>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-title" content="FSA"><title>Fantasy Stars Analyzer 5.0.0</title>
 <style>
 :root{font-family:system-ui,-apple-system,sans-serif;color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0c1020;color:#eef0ff}header{padding:24px 17px;background:linear-gradient(120deg,#182345,#43206b)}h1{margin:0;font-size:1.7rem}.wrap{max-width:900px;margin:auto;padding:14px 14px 110px}.panel{background:#171e34;border:1px solid #354060;border-radius:17px;padding:16px;margin-bottom:15px}h2{font-size:1.16rem;margin:0 0 12px}h3{font-size:1rem;margin:15px 0 8px}button,input,select{font:inherit}button{border:0;border-radius:10px;background:#354066;color:#fff;padding:10px 13px;cursor:pointer}button.primary,.active{background:#9d2dd0}button.danger{background:#713046}button:disabled{opacity:.55}input,select{width:100%;min-width:0;background:#10172a;border:1px solid #475475;color:white;border-radius:9px;padding:11px}input:read-only{background:#202944;color:#c6d9ef}label{display:block;color:#c6c9df;font-size:.9rem;margin:8px 0 5px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.full{grid-column:1/-1}.tabs,.actions{display:flex;gap:7px;flex-wrap:wrap}.tabs{margin:12px 0}.note,.muted{color:#b9bfd8;font-size:.87rem;line-height:1.5}.status{margin:12px 0;color:#b8f0d1}.error{color:#ffb1b1}.player{border-top:1px solid #36405d;padding:13px 0;display:flex;justify-content:space-between;gap:12px}.player:first-child{border-top:0}.player strong{font-size:1rem}.score{font-size:1.4rem;font-weight:750;color:#a6f5c6;text-align:right;white-space:nowrap}.score small{display:block;font-size:.7rem;font-weight:400;color:#b9bfd8}.actions{justify-content:flex-end;margin-top:7px}.actions button{padding:7px 9px;font-size:.8rem}.check{display:flex;align-items:center;gap:8px}.check input{width:auto}.check label{margin:0}.pill{display:inline-block;background:#293553;border-radius:6px;padding:2px 6px;font-size:.75rem;margin-left:5px}.hide{display:none}.foot{padding:8px 0 20px}.rank{min-width:31px;font-size:1.05rem;font-weight:800;color:#e7c2ff}.top-player{align-items:center}.top-player .details{flex:1;min-width:0}.top-player .score{min-width:75px}.top-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.app-view{display:none}.app-view.current{display:block}.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:20;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;background:#12192d;border-top:1px solid #455171;padding:8px max(5px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left));box-shadow:0 -6px 22px #0005}.bottom-nav button{min-width:0;padding:9px 1px 7px;background:transparent;color:#b9bfd8;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:10px;font-size:.63rem;line-height:1.15}.bottom-nav button .nav-icon{font-size:1.3rem;line-height:1.2}.bottom-nav button.selected{background:#51246f;color:white}.form-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:15px 0}.metric{background:#222c49;border-radius:12px;padding:12px 7px;text-align:center}.metric strong{display:block;font-size:1.35rem;color:#a6f5c6}.metric small{display:block;font-size:.72rem;color:#c1c6df;margin-top:5px}.chart-wrap{background:#10172a;border:1px solid #354060;border-radius:13px;padding:12px 8px;margin:14px 0}.chart-wrap svg{width:100%;height:auto;display:block}.game-row{display:grid;grid-template-columns:75px 1fr 65px;gap:8px;align-items:center;border-top:1px solid #36405d;padding:12px 0}.game-row strong{color:#a6f5c6;text-align:right}.form-up{color:#a6f5c6}.form-down{color:#ffb1b1}.form-neutral{color:#c1c6df}.form-player{background:#222c49;border-radius:12px;padding:14px;margin-top:12px}.card-item{background:#202944;border:1px solid #3c4868;border-radius:13px;padding:13px;margin:10px 0}.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.card-head strong{font-size:1.05rem}.card-meta{margin-top:5px;color:#bdc7df;font-size:.84rem}.card-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}.card-stat{background:#111a30;border-radius:9px;padding:9px}.card-stat strong{display:block;color:#a6f5c6;font-size:1.1rem}.card-stat small{font-size:.72rem;color:#b9bfd8}.card-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.card-actions button{font-size:.8rem;padding:8px 10px}.card-count{font-size:1.7rem;font-weight:800;color:#a6f5c6}.section-line{border-top:1px solid #36405d;margin:19px 0}.team-pill{display:inline-block;background:#253e57;color:#b7e2ff;border:1px solid #42617c;border-radius:6px;padding:2px 7px;font-size:.76rem;font-weight:700}.team-note{font-size:.76rem;color:#a6f5c6;margin-top:4px}.position-note{color:#e7c2ff;font-size:.76rem;margin-top:4px}.position-editor{background:#222c49;border:1px solid #465378;border-radius:12px;padding:13px;margin:12px 0}.position-editor .actions{justify-content:flex-start}.position-editor button{font-size:.83rem}.inline-position{margin-top:5px}.inline-position button{padding:4px 7px;font-size:.74rem;background:#47315f}@media(max-width:480px){.grid{grid-template-columns:1fr}.score{font-size:1.2rem}.top-player{gap:8px}.rank{min-width:25px}.form-summary{gap:5px}.metric{padding:10px 4px}.metric strong{font-size:1.12rem}}@media(min-width:900px){.bottom-nav{max-width:900px;left:50%;transform:translateX(-50%);border-left:1px solid #455171;border-right:1px solid #455171;border-radius:14px 14px 0 0}}
 .player-availability{display:block;margin-top:4px;font-size:.82rem;font-weight:700;overflow-wrap:anywhere;color:#ffdc91}
@@ -322,6 +322,35 @@
 @keyframes twinkle{0%{opacity:.35}100%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.newyear-theme .burst,.newyear-theme .spark{animation:none}}
 @media(max-width:390px){.newyear-theme .ny-year{font-size:22px;right:10px;bottom:7px}.newyear-theme .ny-decor{opacity:.72}}
+.dashboard{background:linear-gradient(150deg,#242047,#171e34 55%);border:1px solid #554575;padding:14px;margin:12px 0;min-width:0}
+.dashboard>summary{font-size:1.04rem;color:#f0dcff;font-weight:750;cursor:pointer}
+.dashboard-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px;margin-top:8px}
+.dashboard-controls>div{min-width:0}.dashboard select{appearance:none;-webkit-appearance:none;padding:10px 24px 10px 10px;font-size:16px;min-height:44px;background-color:#10172a;background-image:linear-gradient(45deg,transparent 50%,#c9b9e8 50%),linear-gradient(135deg,#c9b9e8 50%,transparent 50%);background-size:6px 6px,6px 6px;background-position:calc(100% - 13px) 50%,calc(100% - 7px) 50%;background-repeat:no-repeat;text-overflow:ellipsis}
+.dashboard-heading{display:flex;justify-content:space-between;align-items:flex-start;margin:18px 0 10px;gap:8px}
+.dashboard-heading h3{margin:0 0 3px;font-size:1.32rem;letter-spacing:-.03em}.dashboard-heading span{color:#c1b6da;font-size:.77rem;line-height:1.4}
+.dashboard-heading.secondary{margin-top:22px}.dashboard-heading.secondary h3{font-size:1.08rem}
+.dashboard-block{background:#12192d;border:1px solid #354060;border-radius:14px;padding:12px;margin:10px 0;min-width:0}
+.dashboard-main{background:linear-gradient(135deg,#171b33,#1b2840)}
+.dashboard-block-heading{display:flex;align-items:baseline;justify-content:space-between;gap:7px;flex-wrap:wrap;margin-bottom:8px}
+.dashboard-block-heading h4{margin:0;font-size:.98rem}.dashboard-block-heading small{font-size:.72rem;color:#cabce1;white-space:nowrap}
+.dashboard-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}
+.dashboard-metric{display:flex;flex-direction:column;justify-content:space-between;gap:5px;border:1px solid #3a4767;border-radius:11px;background:#1f2944;padding:10px;min-width:0}
+.dashboard-metric:first-child{border-color:#527f71;background:linear-gradient(135deg,#203944,#1e2d43)}
+.dashboard-metric strong{font-variant-numeric:tabular-nums;font-size:clamp(1.2rem,4.4vw,1.8rem);line-height:1.16;color:#e8e8ff;overflow-wrap:anywhere}
+.dashboard-metric:first-child strong{color:#a6f5c6}.dashboard-metric small{color:#cdd2e8;font-size:.75rem;line-height:1.3}.dashboard-metric>span{font-size:.65rem;line-height:1.3;color:#b9bfd7}
+.dashboard-legend{display:flex;gap:14px;flex-wrap:wrap;margin:15px 0 9px;font-size:.75rem;color:#d9d3e8}.dashboard-legend span{display:flex;align-items:center;gap:6px}
+.dashboard-dot{width:9px;height:9px;border-radius:3px;display:inline-block}.dashboard-dot.forecast,.dashboard-bar.forecast{background:#b88aee}.dashboard-dot.actual,.dashboard-bar.actual{background:#76d6a5}
+.dashboard-chart{display:grid;gap:7px;margin-bottom:13px}.dashboard-chart-row{display:grid;grid-template-columns:2.55rem minmax(0,1fr) 3.25rem;align-items:center;gap:7px}
+.dashboard-date{font-size:.72rem;color:#c4c8db;font-variant-numeric:tabular-nums}.dashboard-pair{display:grid;gap:3px;min-width:0}
+.dashboard-bar-track{height:8px;display:block;position:relative;background:#30374c;border-radius:4px;overflow:hidden;min-width:0}.dashboard-bar{display:block;height:100%;border-radius:4px;min-width:0}.dashboard-bar.negative{background:#ed969d}
+.dashboard-values{display:grid;gap:1px;text-align:right;font-size:.7rem;line-height:1.1;font-variant-numeric:tabular-nums;color:#d4b8ff}.dashboard-values strong{color:#a6f5c6;font-weight:650}
+.dashboard-detail{padding-top:10px;margin-top:10px;border-top:1px solid #37405b;min-width:0}.dashboard-detail>summary{font-size:.84rem;cursor:pointer;color:#d1b3f9;font-weight:650;overflow-wrap:anywhere}
+.dashboard-list{list-style:none;padding:0;margin:8px 0}.dashboard-list li{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #303a52;font-size:.78rem;line-height:1.4;min-width:0}.dashboard-list li>strong{flex:none;color:#d8dced}.dashboard-list li>span{text-align:right;min-width:0;overflow-wrap:anywhere;color:#c0c8df}.dashboard-list small{display:block;font-size:.7rem;color:#a6f5c6;margin-top:3px}
+.dashboard-model-list{display:grid;gap:11px;margin:10px 0}.dashboard-model-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:5px 8px;align-items:center;font-size:.8rem;min-width:0}.dashboard-model-row>strong{font-variant-numeric:tabular-nums;text-align:right;color:#a6f5c6;white-space:nowrap}.dashboard-model-row>span:first-child{overflow-wrap:anywhere}.dashboard-model-row>small{font-size:.66rem;text-align:right;color:#bdc5d9;line-height:1.35}.dashboard-model-row>.dashboard-bar-track{height:6px}
+.dashboard-accuracy{display:grid;gap:5px;margin:8px 0}.dashboard-accuracy>div{background:#1b2440;border-radius:8px;padding:8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;font-size:.75rem;line-height:1.35}.dashboard-accuracy strong{overflow-wrap:anywhere}.dashboard-accuracy small{color:#b9bfd8;text-align:right}.dashboard-accuracy span{font-variant-numeric:tabular-nums;color:#c4cce0}.dashboard-accuracy span:last-child{text-align:right}
+.dashboard-version{overflow-wrap:anywhere;font-size:.7rem;margin:5px 0}.dashboard-source{font-size:.72rem;margin:14px 0 2px}
+@media(min-width:650px){.dashboard-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}.dashboard-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-block{padding:15px}.dashboard-chart-row{grid-template-columns:3rem minmax(0,1fr) 4rem}.dashboard-values{font-size:.8rem}}
+@media(max-width:360px){.dashboard{padding:10px}.dashboard-block{padding:9px}.dashboard-metric{padding:8px}.dashboard-metric small{font-size:.7rem}.dashboard-model-row{font-size:.75rem}.dashboard-model-row>strong{font-size:.76rem}}
 </style><script id="christmasThemeScript">
 (()=>{
   const start=Date.parse('2026-12-23T00:00:00+01:00');
@@ -427,14 +456,28 @@
 </section>
 <section id="lineupComparison" class="form-player" aria-labelledby="lineupComparisonTitle" hidden></section>
 <section id="savedLineupChanges" class="form-player" aria-labelledby="savedLineupChangesTitle" hidden></section>
+<details id="personalDashboard" class="form-player dashboard" aria-labelledby="dashboardSummary">
+  <summary id="dashboardSummary">Min analys</summary>
+  <div class="dashboard-controls"><div><label for="dashboardSeason">Säsong</label><select id="dashboardSeason"></select></div><div><label for="dashboardPeriod">Period</label><select id="dashboardPeriod"><option value="all">Hela säsongen</option><option value="5">Senaste 5</option><option value="10">Senaste 10</option><option value="30">Senaste 30</option></select></div></div>
+  <label for="dashboardForecastBasis">Prognos för huvudlag</label><select id="dashboardForecastBasis"><option value="saved">Vid sparning</option><option value="pregame">Inför nedsläpp</option></select>
+  <p id="dashboardPeriodStatus" class="note" aria-live="polite"></p>
+  <div class="dashboard-block dashboard-collection"><div class="dashboard-block-heading"><h4>Automatiska modelltester</h4></div>
+    <p id="dashboardCaptureSummary" class="note">Öppna appen under sista timmen före nedsläpp.</p>
+    <p id="dashboardCaptureStatus" class="note" role="status"></p>
+    <div class="actions"><button id="dashboardExportTrials" type="button" disabled>Exportera testförslag</button><button id="dashboardDownloadTrials" type="button" hidden>Hämta JSON i stället</button></div>
+    <p id="dashboardExportStatus" class="note" role="status"></p>
+  </div>
+  <div id="personalDashboardContent"></div>
+</details>
 <details id="lineupHistory" class="form-player">
   <summary>Prognoshistorik</summary>
   <p class="note" id="lineupHistoryStatus" role="status"></p>
   <div id="lineupOutcomeFreshness"></div>
   <div id="lineupHistoryRounds"></div>
   <details class="form-player">
-    <summary>Test av tre lagförslag</summary>
-    <p class="note">Öppna appen under sista timmen före första nedsläpp. Testet sparar tre kompletta förslag från dina ägda spelarkort och jämför deras faktiska FPTS efter omgången.</p>
+    <summary>Test av lagförslag och strategier</summary>
+    <p class="note">Öppna appen under sista timmen före första nedsläpp. Testet sparar modeller och strategier från dina ägda spelarkort. Faktiskt FPTS jämförs efter omgången.</p>
+    <p id="lineupTrialCaptureStatus" class="note" role="status"></p>
     <div id="lineupModelTrials"></div>
     <div class="actions">
       <button id="exportLineupTrials" type="button" disabled>Exportera testförslag</button>
@@ -519,6 +562,10 @@
 </dialog>
 <script id="appReleases" type="application/json">
 [
+  {
+    "version": "5.0.0",
+    "summary": "Min analys i Lagbygge visar resultat, prognosprecision och strategijämförelser. Automatisk insamling före nedsläpp sparar fem prognosmodeller och tre strategier för framtida utvärdering. Befintlig prognosmodell används fortsatt."
+  },
   {
     "version": "4.9.9",
     "summary": "Gott nytt år från FSA! Purple Celebration med lila, fyrverkerier och stjärnor. Ordinarie design återkommer automatiskt den 2 januari 2027."
@@ -3029,11 +3076,76 @@ const lineupTrialModels=[
   {id:'noPhysicalBonus',label:'Utan fysiskt extrapåslag',score:row=>row.score-row.physicalBonus},
   {id:'season',label:'Säsongssnitt',score:row=>row.season}
 ];
+// New trial records use an independent IndexedDB store. Earlier localStorage records remain readable.
+const lineupExperimentDbName='fantasy-stars-lineup-experiments-v1';
+const lineupExperimentDisk=new Map(),lineupExperimentWrites=new Set();
+let lineupExperimentDbPromise=null,lineupExperimentLoadPromise=null,lineupExperimentDiskReady=false;
+function openLineupExperimentDb(){
+  if(typeof indexedDB==='undefined')return Promise.resolve(null);
+  if(!lineupExperimentDbPromise)lineupExperimentDbPromise=new Promise(resolve=>{
+    const request=indexedDB.open(lineupExperimentDbName,1);
+    request.onupgradeneeded=()=>request.result.createObjectStore('rounds');
+    request.onsuccess=()=>resolve(request.result);
+    request.onerror=()=>resolve(null);
+    request.onblocked=()=>resolve(null);
+  }).catch(()=>null);
+  return lineupExperimentDbPromise;
+}
+function loadLineupExperimentDisk(){
+  if(!lineupExperimentLoadPromise)lineupExperimentLoadPromise=openLineupExperimentDb().then(db=>{
+    if(!db)return;
+    return new Promise(resolve=>{
+      const transaction=db.transaction('rounds','readonly'),request=transaction.objectStore('rounds').openCursor();
+      const records=new Map();
+      request.onsuccess=()=>{
+        const cursor=request.result;
+        if(cursor){if(typeof cursor.key==='string'&&isLineupObject(cursor.value))records.set(cursor.key,cursor.value);cursor.continue();}
+      };
+      transaction.oncomplete=()=>{for(const [key,record] of records)lineupExperimentDisk.set(key,record);resolve();};
+      transaction.onabort=transaction.onerror=()=>resolve();
+    });
+  }).catch(()=>{}).finally(()=>{lineupExperimentDiskReady=true;});
+  return lineupExperimentLoadPromise;
+}
+function readLocalLineupTrials(){
+  try{const rows=JSON.parse(localStorage.getItem(lineupTrialKey));return isLineupObject(rows)?rows:{};}catch{return {};}
+}
 function readLineupTrials(){
-  try{
-    const rows=JSON.parse(localStorage.getItem(lineupTrialKey));
-    return isLineupObject(rows)?rows:{};
-  }catch{return {};}
+  return {...Object.fromEntries(lineupExperimentDisk),...readLocalLineupTrials()};
+}
+function lineupExperimentLocalWrite(key,record){
+  const latest=readLocalLineupTrials();
+  if(latest[key])return false;
+  try{localStorage.setItem(lineupTrialKey,JSON.stringify({...latest,[key]:record}));return true;}catch{return false;}
+}
+function lineupExperimentCaptureStatus(saved,message){
+  const text=message??(saved?'Förhandsunderlaget är sparat för omgången.':'Testförslagen kunde inte sparas. Kontrollera tillgängligt lagringsutrymme.');
+  for(const id of ['lineupTrialCaptureStatus','dashboardCaptureStatus'])$(id).textContent=text;
+}
+function saveLineupExperimentTrial(key,record){
+  if(readLineupTrials()[key]||lineupExperimentWrites.has(key))return false;
+  if(typeof indexedDB==='undefined'){
+    const saved=lineupExperimentLocalWrite(key,record);lineupExperimentCaptureStatus(saved);return saved;
+  }
+  lineupExperimentWrites.add(key);
+  openLineupExperimentDb().then(db=>{
+    if(!db)return lineupExperimentLocalWrite(key,record);
+    return new Promise(resolve=>{
+      const transaction=db.transaction('rounds','readwrite'),request=transaction.objectStore('rounds').add(record,key);
+      transaction.oncomplete=()=>{lineupExperimentDisk.set(key,record);resolve(true);};
+      transaction.onabort=()=>{
+        if(request.readyState==='done'&&request.error?.name==='ConstraintError'){
+          const read=db.transaction('rounds','readonly').objectStore('rounds').get(key);
+          read.onsuccess=()=>{if(read.result)lineupExperimentDisk.set(key,read.result);resolve(Boolean(read.result));};
+          read.onerror=()=>resolve(false);
+        }else resolve(lineupExperimentLocalWrite(key,record));
+      };
+    });
+  }).catch(()=>lineupExperimentLocalWrite(key,record)).then(saved=>{
+    lineupExperimentCaptureStatus(saved);
+    if(saved){renderSavedLineupResults(activeLineup?.key);loadLineupResults();}
+  }).finally(()=>lineupExperimentWrites.delete(key));
+  return false;
 }
 function lineupTrialPool(ranked){
   return ranked.filter(row=>lineupTrialModels.every(model=>Number.isFinite(model.score(row))));
@@ -3050,8 +3162,9 @@ function lineupTrialCandidateSnapshot(ranked,locks,games,reports){
         id:String(row.player.id),name:row.player.name,position:row.pos,team:row.player.team,
         gameId:String(row.gameId),opponent:row.opponent,categoryTraining:row.categoryTraining??null,
         availability:evidence?{
-          status:evidence.status??null,projected:evidence.projected===true,
-          source:evidence.source??null,publishedAt:evidence.published??null,updatedAt:evidence.updated??null,
+          status:evidence.status??null,projected:evidence.projected===true,returning:evidence.returning===true,
+          recentInjury:evidence.recentInjury===true,source:evidence.source??null,
+          publishedAt:evidence.published??null,updatedAt:evidence.updated??null,
         }:null,
         seasonFpts:row.season,formFpts:row.form,formGames:row.formGames,formWeight:row.formWeight,
         comeback:row.comeback,opponentFactor:row.factor,opponentKnown:row.explanation.opponentKnown,
@@ -3061,6 +3174,107 @@ function lineupTrialCandidateSnapshot(ranked,locks,games,reports){
     }),
   };
 }
+const lineupExperimentVersion='fsa5-04-v1';
+const lineupExperimentModels=[
+  {id:'current',label:'Nuvarande'}, {id:'season',label:'Säsongssnitt'},
+  {id:'halfOpponent',label:'Halvt motstånd'}, {id:'form15',label:'15 % form'},
+  {id:'adaptive5',label:'Adaptiv form 5'},
+];
+const lineupExperimentStrategies=[{id:'safe',label:'Säker'},{id:'balanced',label:'Balanserad'},{id:'offensive',label:'Offensiv'}];
+const lineupExperimentFields=['goals','assists','shots','hits','blocks'];
+const lineupExperimentDay=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'});
+const lineupExperimentArchiveAttempts=new Set();
+function lineupExperimentArchive(season,now){
+  const data=lineupResultsData;
+  const updated=Date.parse(data?.updated);
+  return data?.season===season&&Number.isFinite(updated)&&updated<=now?data:null;
+}
+function lineupExperimentHistory(archive,date,statsUpdated,ids){
+  const history=new Map();
+  if(!archive)return history;
+  const sourceDay=lineupExperimentDay.format(new Date(statsUpdated));
+  const games=Object.entries(archive.games).filter(([,game])=>game.date<date&&game.date<sourceDay&&completeOutcomeGame(game))
+    .sort((a,b)=>a[1].date.localeCompare(b[1].date)||a[0].localeCompare(b[0]));
+  for(const [gameId,game] of games)for(const [id,stats] of Object.entries(game.skaters)){
+    if(!ids.has(id)||!stats.every(v=>v>=0))continue;
+    if(!history.has(id))history.set(id,[]);
+    history.get(id).push({gameId,date:game.date,stats});
+  }
+  return history;
+}
+function lineupExperimentVariance(values){
+  if(values.length<2)return 0;
+  const mean=values.reduce((sum,value)=>sum+value,0)/values.length;
+  return values.reduce((sum,value)=>sum+(value-mean)**2,0)/(values.length-1);
+}
+function lineupExperimentFormWeight(row,sample,history,weights){
+  const fixed=.15*Math.min(row.formGames,5)/5;
+  const fallback=reason=>({weight:fixed,reason,seasonVariance:null,formVariance:null,priorGames:0});
+  if(sample.length<3||sample.length!==row.formGames)return fallback('insufficientForm');
+  const player=row.player, count=player.games;
+  if(!Number.isInteger(count)||count<sample.length||!history||history.length<count)return fallback('missingHistory');
+  // Match the exact captured season totals and recent match IDs/categories before using archive variance.
+  const prior=history.slice(0,count),recent=prior.slice(-sample.length);
+  if(!lineupExperimentFields.every((field,i)=>Number.isFinite(player[field])&&prior.reduce((sum,g)=>sum+g.stats[i],0)===player[field])||
+    !sample.every((game,i)=>String(game.gameId)===recent[i].gameId&&game.date===recent[i].date&&lineupExperimentFields.every((field,j)=>game[field]===recent[i].stats[j])))return fallback('historyMismatch');
+  const seasonVariance=lineupExperimentVariance(prior.map(game=>gameFpts(Object.fromEntries(lineupExperimentFields.map((field,i)=>[field,game.stats[i]])),weights)));
+  const formVariance=lineupExperimentVariance(sample.map(game=>gameFpts(game,weights)));
+  const df=sample.length-1;
+  const ratio=seasonVariance>0?(df*formVariance/seasonVariance+5)/(df+5):1;
+  return {weight:Math.min(.6,.6*sample.length/(sample.length+5*ratio)),reason:null,seasonVariance,formVariance,priorGames:prior.length};
+}
+function lineupExperimentScore(row,weight,factor=row.factor){
+  const blend=(season,form)=>season*(1-weight)+(form??0)*weight;
+  const base=blend(row.season,row.form),physical=blend(row.physicalSeason,row.physicalForm);
+  return (base-physical)*factor+physical+physical*.10;
+}
+function lineupExperimentCandidate(row,level,history){
+  const sample=row.formGames===0?[]:(row.player.last5??[]).filter(game=>!row.comeback||game.date>=row.comeback.returned);
+  const weights=weightsWithTraining(levelWeights[level],row.categoryTraining);
+  const risk=sample.length===row.formGames&&sample.length?lineupRiskSample(row.player,sample,row.comeback):[];
+  const adaptive=lineupExperimentFormWeight(row,sample,history,weights);
+  const compact=game=>[String(game.gameId??''),game.date,...lineupExperimentFields.map(field=>Number.isFinite(game[field])?game[field]:null)];
+  const forms=(row.player.formGames??sample).slice(-10).filter(game=>!row.comeback||game.date>=row.comeback.returned);
+  const sampleRows=[], sampleIndexes=new Map();
+  const indexes=games=>games.map(game=>{
+    const values=compact(game),key=JSON.stringify(values);
+    if(!sampleIndexes.has(key)){sampleIndexes.set(key,sampleRows.length);sampleRows.push(values);}
+    return sampleIndexes.get(key);
+  });
+  const formIndexes=indexes(sample),recentIndexes=indexes(forms),riskIndexes=indexes(risk);
+  return {id:String(row.player.id),weights,seasonGames:row.player.games??null,lastPlayed:row.player.lastPlayed??null,rosterStatus:row.player.rosterStatus??null,
+    seasonCategories:lineupExperimentFields.map(field=>Number.isFinite(row.player[field])?row.player[field]:null),
+    sampleRows,form:formIndexes,recent:recentIndexes,riskSample:riskIndexes,
+    range:row.forecastRange??null,adaptive,
+    scores:{current:row.score,season:row.season,halfOpponent:lineupExperimentScore(row,row.formWeight,1+(row.factor-1)/2),
+      form15:lineupExperimentScore(row,.15*Math.min(row.formGames,5)/5),adaptive5:lineupExperimentScore(row,adaptive.weight)}};
+}
+function buildLineupExperiment(ranked,locks,team,level,archive,date,proposals){
+  const pool=lineupTrialPool(ranked),byId=new Map(pool.map(row=>[String(row.player.id),row]));
+  const history=lineupExperimentHistory(archive,date,nhlUpdated,new Set(byId.keys()));
+  const candidates=pool.map(row=>lineupExperimentCandidate(row,level,history.get(String(row.player.id))));
+  const byCandidate=new Map(candidates.map(row=>[row.id,row]));
+  const slotsFor=(entries,score)=>entries.map(entry=>{
+    if(!entry)return null;
+    const row=byId.get(String(entry.id));
+    return {...entry,team:row.player.team,gameId:row.gameId,score:score(row),level,categoryTraining:row.categoryTraining??undefined};
+  });
+  const models=lineupExperimentModels.map(model=>{
+    const score=row=>byCandidate.get(String(row.player.id)).scores[model.id];
+    const ordered=pool.filter(row=>Number.isFinite(score(row))).sort((a,b)=>score(b)-score(a)||a.player.name.localeCompare(b.player.name,'sv'));
+    const slots=['current','season'].includes(model.id)?proposals.find(p=>p.id===model.id).slots:slotsFor(pickLineup(ordered,locks.slots),score);
+    return {id:model.id,slots:slots.every(slot=>slot&&Number.isFinite(slot.score))?slots:null};
+  });
+  const strategies=lineupStrategyPlans({rankedById:byId,locks,teamEntry:{code:team.team.code},rankedTeams:[team]})
+    .map(plan=>({id:plan.id,slots:Number.isFinite(plan.score)?slotsFor(plan.entries,row=>row.score):null,scenario:plan.totals}));
+  return {version:1,modelVersion:lineupExperimentVersion,appVersion:document.title?.match(/(\d+\.\d+\.\d+)$/)?.[1]??null,intervalModelVersion:'4.9.7',strategyModelVersion:'4.9.8',
+    source:{statsUpdated:nhlUpdated,archiveUpdated:archive?.updated??null,scheduleCheckedAt:lineupData.scheduleCheckedAt??null,
+      availabilityCheckedAt:lineupData.availabilityCheckedAt??null,matchesUpdatedAt:lineupData.updated??null},
+    dataQuality:{candidates:candidates.length,adaptiveFallbacks:candidates.filter(c=>c.adaptive.reason).length,missingRisk:candidates.filter(c=>!c.range).length},
+    parameters:{form15:.15,halfOpponentScale:.5,adaptiveMaxWeight:.6,adaptivePriorMatches:5,adaptiveVariancePrior:5,physicalBonus:.1},
+    categories:lineupExperimentFields,sampleRow:['gameId','date',...lineupExperimentFields],sampleEncoding:'indexes-into-sampleRows',candidates,models,strategies};
+}
+
 function buildLineupTrial(ranked,locks,team,level){
   const pool=lineupTrialPool(ranked);
   const byPlayer=new Map(pool.map(row=>[String(row.player.id),row]));
@@ -3085,7 +3299,8 @@ function buildLineupTrial(ranked,locks,team,level){
 function captureLineupTrial(now=Date.now()){
   const season=$('season').value;
   const statsAt=Date.parse(nhlUpdated);
-  if(document.hidden||nhlDataSeason!==season||!lineupData||!Number.isFinite(statsAt)||statsAt>now)return false;
+  if(document.hidden||nhlDataSeason!==season||!lineupData||!Number.isFinite(statsAt)||statsAt>now||
+    [lineupData.updated,lineupData.scheduleCheckedAt,lineupData.availabilityCheckedAt].some(time=>Date.parse(time)>now))return false;
   const rounds=new Map();
   for(const game of extendedLineupGames()){
     if(!rounds.has(game.date))rounds.set(game.date,[]);
@@ -3094,8 +3309,11 @@ function captureLineupTrial(now=Date.now()){
   const trials=readLineupTrials();
   for(const [date,games] of rounds){
     const key=season+':'+date,startsAt=Math.min(...games.map(game=>Date.parse(game.start)));
-    if(trials[key]||!Number.isFinite(startsAt)||startsAt<=now||startsAt-now>lineupReminderWindow||
+    if(trials[key]||lineupExperimentWrites.has(key)||!Number.isFinite(startsAt)||startsAt<=now||startsAt-now>lineupReminderWindow||
       games.some(game=>gameProgress(game,now)))continue;
+    if(typeof indexedDB!=='undefined'&&!lineupExperimentDiskReady){
+      loadLineupExperimentDisk().then(()=>captureLineupTrial());return false;
+    }
     const matchups=makeMatchups(games),owned=ownedLineupIds();
     const reports=new Map(games.map(game=>[game.id,lineupGameReport(game.id)]));
     const laterThanCapture=report=>[report?.published,report?.updated].some(time=>Date.parse(time)>now);
@@ -3109,18 +3327,28 @@ function captureLineupTrial(now=Date.now()){
     const teamCandidates=teamLineupCandidates(matchups);
     const selectedTeam=locks.team?teamCandidates.find(row=>row.team.code===locks.team.code):teamCandidates[0];
     const proposals=buildLineupTrial(ranked,locks.slots,selectedTeam,level);
-    if(!proposals)continue;
+    if(!proposals||ranked.some(row=>[...(row.player.last5??[]),...(row.player.formGames??[])].some(game=>game.date>=date)))continue;
+    // Fetch the existing results archive at most once in the capture window if it is not already fresh.
+    if(!lineupExperimentArchiveAttempts.has(key)&&startsAt-now>30000&&
+      (!lineupExperimentArchive(season,now)||now-lineupResultsCheckedAt>=60000)){
+      lineupExperimentArchiveAttempts.add(key);
+      if(!lineupResultsRequest)loadLineupResults(true).then(()=>{
+        if(captureLineupTrial())renderSavedLineupResults(activeLineup?.key);
+      });
+      return false;
+    }
+    if(lineupResultsRequest?.season===season&&startsAt-now>30000)return false;
+    const archive=lineupExperimentArchive(season,now);
     const team={code:selectedTeam.team.code,name:selectedTeam.team.name,gameId:selectedTeam.gameId,score:selectedTeam.score};
     const latest=readLineupTrials();
-    if(latest[key])continue;
+    if(latest[key]||Date.now()>=startsAt)continue;
     try{
-      localStorage.setItem(lineupTrialKey,JSON.stringify({...latest,[key]:{
-        capturedAt:now,startsAt,statsUpdated:nhlUpdated,modelVersion:skaterForecastModel.modelVersion,
+      const experiment=buildLineupExperiment(ranked,locks,selectedTeam,level,archive,date,proposals);
+      if(Date.now()>=startsAt)continue;
+      return saveLineupExperimentTrial(key,{capturedAt:now,startsAt,statsUpdated:nhlUpdated,modelVersion:skaterForecastModel.modelVersion,
         level,team,proposals,gameIds:games.map(game=>String(game.id)),
-        candidateSnapshot:lineupTrialCandidateSnapshot(ranked,locks,games,reports)
-      }}));
-      return true;
-    }catch(err){console.warn('Lagförslagen kunde inte sparas',err);return false;}
+        candidateSnapshot:lineupTrialCandidateSnapshot(ranked,locks,games,reports),experiment});
+    }catch(err){lineupExperimentCaptureStatus(false,'Testförslagen kunde inte skapas. Kontrollera NHL-underlaget.');console.warn('Lagförslagen kunde inte sparas',err);return false;}
   }
   return false;
 }
@@ -3137,6 +3365,48 @@ function scoreLineupTrial(trial,date,games){
   const selections=proposals.map(proposal=>proposal.slots.map(slot=>slot.id).sort().join(','));
   return {totals,different:new Set(selections).size>1};
 }
+function scoreLineupExperiment(trial,date,games){
+  const experiment=trial?.experiment;
+  if(experiment?.version!==1||!trial.team||!Object.hasOwn(levelWeights,trial.level))return null;
+  const ids=new Set(trial.gameIds?.map(String)??[]);
+  const finished=ids.size>0&&[...ids].every(id=>games[id]?.date===date&&completeOutcomeGame(games[id]));
+  const outcome=(proposal)=>{
+    const slots=proposal?.slots;
+    if(!Array.isArray(slots)||slots.length!==lineupSlots.length||slots.some(slot=>!slot||!ids.has(String(slot.gameId)))||
+      new Set(slots.map(slot=>String(slot.id))).size!==slots.length||!ids.has(String(trial.team.gameId)))return null;
+    if(!finished)return null;
+    const rows=savedLineupOutcomeRows({level:trial.level,team:trial.team,slots},date,games);
+    return rows.every(row=>Number.isFinite(row.actual))?rows.reduce((sum,row)=>sum+row.actual,0):null;
+  };
+  const group=(definitions,proposals,reference)=>{
+    const totals=Object.fromEntries(definitions.map(({id})=>[id,outcome(proposals?.find(p=>p.id===id))]));
+    const baseline=totals[reference];
+    return {comparable:Object.values(totals).every(Number.isFinite),results:Object.fromEntries(Object.entries(totals).map(([id,actualFpts])=>[id,{
+      actualFpts,status:Number.isFinite(actualFpts)?'complete':!proposals?.find(p=>p.id===id)?.slots?'missingProposal':finished?'missingOutcome':'pending',
+      differenceFromReference:Number.isFinite(actualFpts)&&Number.isFinite(baseline)?actualFpts-baseline:null,
+    }]))};
+  };
+  return {models:group(lineupExperimentModels,experiment.models,'current'),strategies:group(lineupExperimentStrategies,experiment.strategies,'balanced')};
+}
+function renderLineupExperiments(entries,games){
+  const trials=entries.filter(([,trial])=>trial.experiment?.version===1).map(([key,trial])=>({date:key.slice(9),trial,result:scoreLineupExperiment(trial,key.slice(9),games)}));
+  if(!trials.length)return '';
+  const group=(key,definitions)=>{
+    const complete=trials.filter(row=>row.result?.[key].comparable);
+    return `<p class="note">${esc(key==='models'?'Prognosmodeller':'Strategier')}: ${complete.length} av ${trials.length} jämförbara omgångar.</p>${complete.length?`<ul class="note">${definitions.map(({id,label})=>`<li>${esc(label)} · <strong>${fmt(complete.reduce((sum,row)=>sum+row.result[key].results[id].actualFpts,0))} FPTS</strong></li>`).join('')}</ul>`:''}`;
+  };
+  return `<details class="form-player"><summary>Testunderlag för nya prognosmodeller</summary>
+    <p class="note">${trials.length} sparade omgångar. Summeringar använder endast omgångar med komplett underlag inom respektive jämförelse.</p>
+    ${group('models',lineupExperimentModels)}${group('strategies',lineupExperimentStrategies)}
+    ${trials.map(({date,trial,result})=>`<details class="form-player"><summary>${esc(date)}</summary>
+      <p class="note">${trial.experiment.dataQuality.candidates} kandidater · ${trial.experiment.dataQuality.adaptiveFallbacks} med reservvikt · ${trial.experiment.dataQuality.missingRisk} utan intervall</p>
+      ${[['models',lineupExperimentModels],['strategies',lineupExperimentStrategies]].map(([key,definitions])=>`<ul class="note">${definitions.map(({id,label})=>{
+        const outcome=result?.[key].results[id];
+        const labelText=Number.isFinite(outcome?.actualFpts)?fmt(outcome.actualFpts)+' FPTS':outcome?.status==='missingProposal'?'Saknar komplett förslag':outcome?.status==='pending'?'Väntar på matchutfall':'Saknar komplett utfall';
+        return `<li>${esc(label)} · ${labelText}</li>`;
+      }).join('')}</ul>`).join('')}</details>`).join('')}</details>`;
+}
+
 function lineupTrialEntries(season){
   return Object.entries(readLineupTrials()).filter(([key,trial])=>key.startsWith(season+':')&&
     /^\d{4}-\d{2}-\d{2}$/.test(key.slice(9))&&isLineupObject(trial))
@@ -3150,6 +3420,7 @@ function lineupTrialExportPayload(season,data,exportedAt=new Date().toISOString(
     const {capturedAt,startsAt,statsUpdated,modelVersion,level,team,proposals,gameIds}=trial;
     return {date,capturedAt,startsAt,statsUpdated,modelVersion,level,team,proposals,gameIds,
       ...(trial.candidateSnapshot?{candidateSnapshot:trial.candidateSnapshot}:{}),
+      ...(trial.experiment?{experiment:trial.experiment,experimentOutcome:scoreLineupExperiment(trial,date,outcomes?.games??{})}:{}),
       outcome:result?{
         differentPlayers:result.different,
         models:Object.fromEntries(lineupTrialModels.map(({id},index)=>[id,{
@@ -3163,11 +3434,14 @@ function lineupTrialExportPayload(season,data,exportedAt=new Date().toISOString(
 }
 function renderLineupTrials(season,games){
   const entries=lineupTrialEntries(season);
-  $('exportLineupTrials').disabled=!entries.length;
+  for(const id of ['exportLineupTrials','dashboardExportTrials'])$(id).disabled=!entries.length;
   if(!entries.length){
-    $('downloadLineupTrials').hidden=true;
-    $('lineupTrialExportStatus').textContent='';
+    for(const id of ['downloadLineupTrials','dashboardDownloadTrials'])$(id).hidden=true;
+    for(const id of ['lineupTrialExportStatus','dashboardExportStatus'])$(id).textContent='';
   }
+  const latest=entries.find(([,trial])=>trial.experiment?.version===1);
+  $('dashboardCaptureSummary').textContent=(latest?`Senaste utökade testunderlag: ${latest[0].slice(9)}. `:'Inga utökade testunderlag sparade ännu. ')+
+    'Öppna appen under sista timmen före nedsläpp för att samla nästa omgång.';
   const results=entries.map(([key,trial])=>({date:key.slice(9),result:scoreLineupTrial(trial,key.slice(9),games)}));
   const complete=results.filter(row=>row.result);
   const average=index=>complete.reduce((sum,row)=>sum+row.result.totals[index]-row.result.totals[0],0)/complete.length;
@@ -3175,7 +3449,7 @@ function renderLineupTrials(season,games){
     ${complete.length?`<p class="note">Snitt mot dagens modell: utan extrapåslag <strong>${forecastDifference(0,average(1))} FPTS</strong> · säsongssnitt <strong>${forecastDifference(0,average(2))} FPTS</strong>.</p>`:''}
     ${results.length?`<ul class="note">${results.map(({date,result})=>`<li><strong>${esc(date)}</strong> · ${result?
       lineupTrialModels.map(({label},index)=>`${label}: ${fmt(result.totals[index])} FPTS${index?` (${forecastDifference(result.totals[0],result.totals[index])})`:''}`).join(' · '):
-      'Väntar på komplett utfall'}</li>`).join('')}</ul>`:''}`;
+      'Väntar på komplett utfall'}</li>`).join('')}</ul>`:''}${renderLineupExperiments(entries,games)}`;
 }
 function renderSavedLineupChanges(saved,date,games,now){
   const target=$('savedLineupChanges');
@@ -3345,7 +3619,9 @@ function lineupOutcomeItems(season){
     }
   }
   for(const [key,trial] of lineupTrialEntries(season)){
-    for(const proposal of trial.proposals??[])add({level:trial.level,team:trial.team,slots:proposal.slots},key.slice(9));
+    for(const proposal of [...(trial.proposals??[]),...(trial.experiment?.models??[]),...(trial.experiment?.strategies??[])]){
+      if(proposal.slots)add({level:trial.level,team:trial.team,slots:proposal.slots},key.slice(9));
+    }
   }
   return items;
 }
@@ -3441,10 +3717,204 @@ function forecastDifference(expected,observed){
   const delta=observed-expected;
   return Math.abs(delta)<0.05?'0':(delta>0?'+':'')+fmt(delta);
 }
+function dashboardTotals(rows){
+  if(!rows.length)return {count:0,expected:null,actual:null,mae:null,rmse:null,bias:null};
+  const errors=rows.map(row=>row.expected-row.actual), count=rows.length;
+  return {count,expected:rows.reduce((sum,row)=>sum+row.expected,0),actual:rows.reduce((sum,row)=>sum+row.actual,0),
+    mae:errors.reduce((sum,error)=>sum+Math.abs(error),0)/count,
+    rmse:Math.sqrt(errors.reduce((sum,error)=>sum+error**2,0)/count),bias:errors.reduce((sum,error)=>sum+error,0)/count};
+}
+function dashboardLineupShape(lineup){
+  return Array.isArray(lineup?.slots)&&lineup.slots.length===lineupSlots.length&&lineup.slots.every(slot=>slot?.id)&&
+    new Set(lineup.slots.map(slot=>String(slot.id))).size===lineupSlots.length&&Boolean(lineup.team?.code);
+}
+function dashboardCompleteLineup(lineup,date,games){
+  if(!dashboardLineupShape(lineup))return false;
+  return [...lineup.slots,lineup.team].every((entry,i)=>{
+    const game=resultGame(entry,date,games,i===lineupSlots.length);
+    const code=i===lineupSlots.length?entry.code:entry.team;
+    return game?.date===date&&completeOutcomeGame(game)&&(!code||Object.hasOwn(game.teams,code));
+  });
+}
+function dashboardMainRound(date,saved,games,basis){
+  const complete=dashboardCompleteLineup(saved,date,games);
+  const rows=dashboardLineupShape(saved)?savedLineupOutcomeRows(saved,date,games):[];
+  const actualComplete=complete&&rows.length===lineupSlots.length+1&&rows.every(row=>Number.isFinite(row.actual));
+  const validPregame=Number.isFinite(saved.pregame?.capturedAt)&&Number.isFinite(saved.pregame?.startsAt)&&saved.pregame.capturedAt<saved.pregame.startsAt;
+  const values=rows.map(row=>({...row,expected:basis==='pregame'?(validPregame?row.pregame:null):row.expected}));
+  const comparable=actualComplete&&values.every(row=>Number.isFinite(row.expected));
+  const status=comparable?'complete':actualComplete?'missingForecast':!dashboardLineupShape(saved)?'incompleteLineup':complete?'missingOutcome':'pending';
+  return {date,saved,actualComplete,comparable,status,rows:values,actual:actualComplete?rows.reduce((sum,row)=>sum+row.actual,0):null,
+    expected:comparable?values.reduce((sum,row)=>sum+row.expected,0):null};
+}
+function dashboardOracle(trial,lineup,date,games){
+  const snap=trial?.candidateSnapshot;
+  if(snap?.version!==1||snap.pool!=='owned'||!Object.hasOwn(levelWeights,trial.level)||trial.level!==lineup.level||!Number.isFinite(trial.capturedAt)||!Number.isFinite(trial.startsAt)||
+    trial.capturedAt>=trial.startsAt||!Number.isFinite(Date.parse(trial.statsUpdated))||Date.parse(trial.statsUpdated)>trial.capturedAt||
+    !Array.isArray(trial.gameIds)||!trial.gameIds.length||!trial.gameIds.every(id=>games[id]?.date===date&&completeOutcomeGame(games[id]))||
+    !dashboardCompleteLineup(lineup,date,games))return null;
+  const candidates=snap.candidates??[],byId=new Map(candidates.map(row=>[String(row.id),row]));
+  if(byId.size!==candidates.length||!Array.isArray(snap.lockedSlots))return null;
+  const trainingKey=entry=>JSON.stringify(Object.entries(categoryTrainingFor(entry)??{}).sort(([a],[b])=>a.localeCompare(b)));
+  const matchIds=new Set(trial.gameIds.map(String));
+  if(!Array.isArray(snap.matches)||snap.matches.length!==matchIds.size||new Set(snap.matches.map(match=>String(match.id))).size!==matchIds.size||!snap.matches.every(match=>matchIds.has(String(match.id)))||
+    Math.min(...snap.matches.map(match=>Date.parse(match.startsAt)))!==trial.startsAt)return null;
+  if(lineup.slots.some((entry,i)=>{
+    const row=byId.get(String(entry.id));
+    return !row||!matchIds.has(String(entry.gameId))||String(entry.gameId)!==String(row.gameId)||entry.team!==row.team||
+      (entry.level??lineup.level)!==trial.level||trainingKey(entry)!==trainingKey(row)||(lineupSlots[i]!=='Flex'&&lineupSlots[i]!==row.position);
+  })||!matchIds.has(String(lineup.team.gameId)))return null;
+  const locks=new Map(snap.lockedSlots.map(({index,id})=>[index,{id:String(id),name:byId.get(String(id))?.name}]));
+  const mainLocks=new Set(lineup.lockedSlots??[]);
+  if(locks.size!==snap.lockedSlots.length||mainLocks.size!==locks.size||[...locks].some(([index,entry])=>!mainLocks.has(index)||String(lineup.slots[index]?.id)!==entry.id)||
+    Boolean(snap.lockedTeam)!==Boolean(lineup.teamLocked)||(snap.lockedTeam&&snap.lockedTeam!==lineup.team.code))return null;
+  const ranked=candidates.map(row=>{
+    if(!matchIds.has(String(row.gameId))||!['D','RW','C','LW'].includes(row.position)||!Object.hasOwn(games[String(row.gameId)].teams,row.team)||availabilityExcludesPlayer(row.availability)||[row.availability?.publishedAt,row.availability?.updatedAt].some(time=>Date.parse(time)>trial.capturedAt))return null;
+    const weights=weightsWithTraining(levelWeights[trial.level],categoryTrainingFor(row));
+    return {player:{id:String(row.id),name:row.name},pos:row.position,score:savedSkaterResult(row,date,games,weights).actual};
+  });
+  if(ranked.some(row=>!Number.isFinite(row?.score)))return null;
+  ranked.sort((a,b)=>b.score-a.score||a.player.name.localeCompare(b.player.name,'sv'));
+  const entries=pickLineup(ranked,locks),points=new Map(ranked.map(row=>[String(row.player.id),row.score]));
+  const actual=savedLineupOutcomeRows(lineup,date,games);
+  if(entries.some(entry=>!entry)||new Set(entries.map(entry=>entry.id)).size!==lineupSlots.length||actual.some(row=>!Number.isFinite(row.actual)))return null;
+  const current=actual.reduce((sum,row)=>sum+row.actual,0),best=entries.reduce((sum,entry)=>sum+points.get(String(entry.id)),actual.at(-1).actual);
+  return {date,current,best,missed:Math.max(0,best-current),changes:entries.filter(entry=>!lineup.slots.some(slot=>String(slot.id)===entry.id)).map(entry=>entry.name)};
+}
+function dashboardTrialGroups(entries,games){
+  const groups=new Map();
+  const add=(id,label,version,definitions,baseline,date,trial,proposals,result)=>{
+    const key=id+':'+version;
+    if(!groups.has(key))groups.set(key,{id,label,version,definitions,baseline,rounds:[]});
+    const values=definitions.map(({id})=>{
+      const proposal=proposals?.find(p=>p.id===id),actual=result?.[id]?.actualFpts;
+      if(!Number.isFinite(actual)||!Number.isFinite(trial.team?.score)||!dashboardCompleteLineup({team:trial.team,slots:proposal?.slots},date,games)||!proposal.slots.every(slot=>Number.isFinite(slot?.score)))return null;
+      return {id,actual,expected:proposal.slots.reduce((sum,slot)=>sum+slot.score,trial.team.score),players:proposal.slots.map(slot=>String(slot.id)).sort().join(',')};
+    });
+    groups.get(key).rounds.push({date,values:values.every(Boolean)?values:null,quality:trial.experiment?.dataQuality??null});
+  };
+  for(const [key,trial] of entries){
+    const date=key.slice(9),finished=Array.isArray(trial.gameIds)&&trial.gameIds.length&&trial.gameIds.every(id=>games[id]?.date===date&&completeOutcomeGame(games[id]));
+    const old=finished?scoreLineupTrial(trial,date,games):null;
+    // Older tests are retained as their own cohort, never combined with five-model experiments.
+    if(!trial.experiment){
+      add('legacy','Tidigare modelltester',trial.modelVersion??'Okänd modell',lineupTrialModels,'current',date,trial,trial.proposals,
+        old?Object.fromEntries(lineupTrialModels.map(({id},i)=>[id,{actualFpts:old.totals[i]}])):null);
+      continue;
+    }
+    if(trial.experiment.version!==1)continue;
+    const experiment=trial.experiment,result=scoreLineupExperiment(trial,date,games);
+    const version=`${experiment.modelVersion??'Okänd modell'} / basmodell ${trial.modelVersion??'okänd'}`;
+    add('models','Prognosmodeller',version,lineupExperimentModels,'current',date,trial,experiment.models,result?.models.results);
+    add('strategies','Lagbyggarstrategier',`${version} / ${experiment.strategyModelVersion??'okänd strategi'} / ${experiment.intervalModelVersion??'okänt intervall'}`,lineupExperimentStrategies,'balanced',date,trial,experiment.strategies,result?.strategies.results);
+  }
+  return [...groups.values()].map(group=>{
+    const complete=group.rounds.filter(row=>row.values);
+    const quality=group.rounds.filter(row=>row.quality&&['candidates','adaptiveFallbacks','missingRisk'].every(key=>Number.isFinite(row.quality[key]))).reduce((sum,row)=>({candidates:sum.candidates+row.quality.candidates,adaptiveFallbacks:sum.adaptiveFallbacks+row.quality.adaptiveFallbacks,missingRisk:sum.missingRisk+row.quality.missingRisk}),{candidates:0,adaptiveFallbacks:0,missingRisk:0});
+    return {...group,quality,complete:complete.length,metrics:group.definitions.map(({id,label})=>{
+      const rows=complete.map(round=>round.values.find(row=>row.id===id));
+      const reference=complete.map(round=>round.values.find(row=>row.id===group.baseline));
+      return {id,label,...dashboardTotals(rows),delta:rows.length?rows.reduce((sum,row,i)=>sum+row.actual-reference[i].actual,0):null,
+        changes:rows.filter((row,i)=>row.players!==reference[i].players).length};
+    })};
+  });
+}
+function dashboardAnalysis(season,lineups,trials,games,period='all',basis='saved'){
+  const prefix=season+':',validKey=key=>key.startsWith(prefix)&&/^\d{4}-\d{2}-\d{2}$/.test(key.slice(prefix.length));
+  const mains=Object.entries(lineups).filter(([key])=>validKey(key)),tests=trials.filter(([key])=>validKey(key));
+  const dates=[...new Set([...mains,...tests].map(([key])=>key.slice(prefix.length)))].sort().reverse();
+  const selected=new Set(dates.slice(0,['5','10','30'].includes(period)?Number(period):dates.length));
+  const main=mains.filter(([key])=>selected.has(key.slice(prefix.length))).map(([key,lineup])=>dashboardMainRound(key.slice(prefix.length),lineup,games,basis)).sort((a,b)=>b.date.localeCompare(a.date));
+  const selectedTrials=tests.filter(([key])=>selected.has(key.slice(prefix.length))).sort(([a],[b])=>b.localeCompare(a));
+  const comparable=main.filter(row=>row.comparable),actualComplete=main.filter(row=>row.actualComplete),bySlot=new Map(),byCard=new Map();
+  for(const round of comparable)for(const row of round.rows){
+    if(!bySlot.has(row.slot))bySlot.set(row.slot,[]);
+    bySlot.get(row.slot).push(row);
+    if(!byCard.has(row.id))byCard.set(row.id,{name:row.name,rows:[]});
+    byCard.get(row.id).rows.push(row);
+  }
+  const mainMissed=actualComplete.map(row=>dashboardOracle(selectedTrials.find(([key])=>key===prefix+row.date)?.[1],row.saved,row.date,games)).filter(Boolean);
+  const testMissed=selectedTrials.map(([key,trial])=>{
+    const base=trial.proposals?.find(p=>p.id==='current');
+    if(!base)return null;
+    const snap=trial.candidateSnapshot;
+    return dashboardOracle(trial,{level:trial.level,team:trial.team,slots:base.slots,lockedSlots:snap?.lockedSlots?.map(lock=>lock.index),teamLocked:Boolean(snap?.lockedTeam)},key.slice(prefix.length),games);
+  }).filter(Boolean);
+  return {dates:[...selected],main,comparable,actualComplete:actualComplete.length,totals:dashboardTotals(comparable),
+    positions:[...bySlot].map(([label,rows])=>({label,...dashboardTotals(rows)})),
+    cards:[...byCard.values()].map(card=>({label:card.name,...dashboardTotals(card.rows)})).sort((a,b)=>b.count-a.count||a.label.localeCompare(b.label,'sv')),
+    groups:dashboardTrialGroups(selectedTrials,games),trials:selectedTrials.length,mainMissed,testMissed};
+}
+function dashboardMetric(label,value,detail=''){
+  return `<div class="dashboard-metric"><small>${esc(label)}</small><strong>${esc(value)}</strong>${detail?`<span>${esc(detail)}</span>`:''}</div>`;
+}
+function dashboardBias(value){
+  return Number.isFinite(value)?`${value>0?'+':''}${fmt(value)}`:'–';
+}
+function dashboardBar(value,max,kind){
+  const width=max>0?Math.min(100,Math.abs(value)/max*100):0;
+  return `<span class="dashboard-bar-track"><span class="dashboard-bar ${kind}${value<0?' negative':''}" style="width:${width}%"></span></span>`;
+}
+function dashboardTrend(rows){
+  if(!rows.length)return '<p class="note">Här visas prognos och faktiskt utfall när ett komplett huvudlag har spelats.</p>';
+  const recent=rows.slice(0,7).slice().reverse(),max=Math.max(1,...recent.flatMap(row=>[Math.abs(row.actual),Math.abs(row.expected)]));
+  return `<div class="dashboard-legend"><span><i class="dashboard-dot forecast"></i>Prognos</span><span><i class="dashboard-dot actual"></i>Faktiskt FPTS</span></div>
+    <div class="dashboard-chart" role="group" aria-label="Prognos och faktiska FPTS per omgång">${recent.map(row=>`<div class="dashboard-chart-row"><span class="dashboard-date">${esc(row.date.slice(5))}</span><div class="dashboard-pair">${dashboardBar(row.expected,max,'forecast')}${dashboardBar(row.actual,max,'actual')}</div><span class="dashboard-values"><span>${fmt(row.expected)}</span><strong>${fmt(row.actual)}</strong></span></div>`).join('')}</div>`;
+}
+function dashboardMissed(label,rows){
+  if(!rows.length)return `<p class="note">${esc(label)} · Saknar jämförbar kandidatbild med komplett utfall.</p>`;
+  const total=rows.reduce((sum,row)=>sum+row.missed,0);
+  return `<details class="dashboard-detail" data-dashboard-detail="missed-${esc(label)}"><summary>${esc(label)} · ${fmt(total)} FPTS i efterhand</summary><p class="note">${rows.length} omgångar med sparat urval och samma lagkort och lås.</p><ul class="dashboard-list">${rows.map(row=>`<li><strong>${esc(row.date)}</strong><span>${fmt(row.current)} → ${fmt(row.best)} FPTS · +${fmt(row.missed)}${row.changes.length?`<small>Alternativ: ${esc(row.changes.join(', '))}</small>`:''}</span></li>`).join('')}</ul></details>`;
+}
+function dashboardAccuracy(label,rows){
+  if(!rows.length)return '';
+  return `<details class="dashboard-detail" data-dashboard-detail="accuracy-${esc(label)}"><summary>${esc(label)}</summary><div class="dashboard-accuracy">${rows.map(row=>`<div><strong>${esc(row.label)}</strong><small>${row.count} utfall</small><span>MAE ${fmt(row.mae)}</span><span>Bias ${dashboardBias(row.bias)}</span></div>`).join('')}</div></details>`;
+}
+function dashboardGroup(group){
+  const max=Math.max(1,...group.metrics.map(row=>Math.abs(row.actual??0)));
+  return `<section class="dashboard-block"><div class="dashboard-block-heading"><h4>${esc(group.label)}</h4><small>${group.complete}/${group.rounds.length} jämförbara</small></div>
+    <p class="note dashboard-version">${esc(group.version)}</p>
+    ${group.quality.candidates?`<p class="note">${group.quality.candidates} kandidatposter · ${group.id==='models'?group.quality.adaptiveFallbacks+' med reservvikt':group.quality.missingRisk+' utan riskintervall'}</p>`:''}
+    ${group.complete?`<div class="dashboard-model-list">${group.metrics.map(row=>`<div class="dashboard-model-row"><span>${esc(row.label)}</span><strong>${fmt(row.actual)} FPTS</strong>${dashboardBar(row.actual,max,row.id===group.baseline?'forecast':'actual')}<small>${row.id===group.baseline?'Referens':dashboardBias(row.delta)+' FPTS · '+row.changes+' ändrade lag'}</small></div>`).join('')}</div>
+      <details class="dashboard-detail" data-dashboard-detail="${esc(group.id+group.version)}"><summary>Prognosprecision och omgångar</summary><div class="dashboard-accuracy">${group.metrics.map(row=>`<div><strong>${esc(row.label)}</strong><span>MAE ${fmt(row.mae)}</span><span>Bias ${dashboardBias(row.bias)}</span></div>`).join('')}</div><ul class="dashboard-list">${group.rounds.map(round=>`<li><strong>${esc(round.date)}</strong><span>${round.values?round.values.map(row=>`${esc(group.definitions.find(m=>m.id===row.id).label)} ${fmt(row.actual)}`).join(' · '):'Saknar komplett jämförbart utfall'}</span></li>`).join('')}</ul></details>`:'<p class="note">Väntar på komplett jämförbart utfall.</p>'}
+    ${group.complete<30?'<p class="note">Begränsat underlag för att bedöma vilken modell som fungerar bäst över tid.</p>':''}</section>`;
+}
+function renderPersonalDashboardData(season,lineups,trials,games,updated,error=''){
+  const panel=$('personalDashboardContent'),period=$('dashboardPeriod').value,basis=$('dashboardForecastBasis').value;
+  const data=dashboardAnalysis(season,lineups,trials,games,period,basis),total=data.totals;
+  const expanded=new Set([...panel.querySelectorAll('[data-dashboard-detail][open]')].map(detail=>detail.dataset.dashboardDetail));
+  const selectedDates=data.dates.length?`${data.dates.at(-1)} – ${data.dates[0]}`:'Inga sparade omgångar';
+  $('dashboardPeriodStatus').textContent=selectedDates;
+  panel.innerHTML=`<div class="dashboard-heading"><div><h3>Resultatöversikt</h3><span>${esc(season.slice(0,4)+'/'+season.slice(-2))} · ${data.dates.length} omgångar med sparat underlag</span></div></div>
+    ${error?`<p class="note error">${esc(error)}</p>`:''}
+    <section class="dashboard-block dashboard-main"><div class="dashboard-block-heading"><h4>Mina huvudlag</h4><small>${data.comparable.length}/${data.main.length} jämförbara</small></div>
+      <div class="dashboard-metrics">${dashboardMetric('Faktiskt FPTS',fmt(total.actual),'Jämförbara huvudlag')}${dashboardMetric('Prognos FPTS',fmt(total.expected),'Samma omgångar')}${dashboardMetric('MAE',fmt(total.mae),'Absolut fel/omgång')}${dashboardMetric('Bias',dashboardBias(total.bias),'Prognos minus utfall')}</div>
+      <p class="note">${data.actualComplete} av ${data.main.length} huvudlag har komplett faktiskt utfall. ${data.actualComplete-data.comparable.length} har komplett utfall men saknar vald prognos.</p>
+      ${dashboardTrend(data.comparable)}
+      ${data.main.length?`<details class="dashboard-detail" data-dashboard-detail="main-rounds"><summary>Alla huvudlag i perioden</summary><ul class="dashboard-list">${data.main.map(row=>`<li><strong>${esc(row.date)}</strong><span>${row.comparable?`${fmt(row.expected)} → ${fmt(row.actual)} FPTS (${forecastDifference(row.expected,row.actual)})`:row.actualComplete?`${fmt(row.actual)} FPTS · saknar prognos`:row.status==='incompleteLineup'?'Ofullständigt sparat lag':row.status==='missingOutcome'?'Saknar verifierat utfall':'Väntar på komplett matchutfall'}</span></li>`).join('')}</ul></details>`:''}
+      ${dashboardAccuracy('Prognosprecision per lagplats',data.positions)}${dashboardAccuracy('Prognosprecision per kort',data.cards)}
+      ${dashboardMissed('Mina huvudlag',data.mainMissed)}</section>
+    <div class="dashboard-heading secondary"><div><h3>Modelltest</h3><span>${data.trials} omgångar med sparade testförslag</span></div></div>
+    ${data.groups.length?data.groups.map(dashboardGroup).join(''):'<p class="note">Modelltest och strategier visas här när automatiska testförslag finns sparade.</p>'}
+    ${dashboardMissed('Testförslagets efterhandsreferens',data.testMissed)}
+    <p class="note dashboard-source">Efterhandsreferens använder endast den ägda kandidatmängd som sparades före nedsläpp med samma lås och lagkort. Den beskriver möjliga extra FPTS med facit känt. Matchutfall uppdaterat ${updated?nhlTime(updated):'–'}.</p>`;
+  for(const detail of panel.querySelectorAll('[data-dashboard-detail]'))if(expanded.has(detail.dataset.dashboardDetail))detail.open=true;
+}
+function renderPersonalDashboard(){
+  if(!$('personalDashboard').open)return;
+  const season=$('season').value, selector=$('dashboardSeason');
+  const options=Array.from($('season').options).map(option=>`<option value="${esc(option.value)}">${esc(option.textContent)}</option>`).join('');
+  if(selector.innerHTML!==options)selector.innerHTML=options;
+  if(selector.value!==season)selector.value=season;
+  const results=lineupResultsData?.season===season?lineupResultsData:null;
+  renderPersonalDashboardData(season,savedLineups,lineupTrialEntries(season),results?.games??{},results?.updated??null,lineupResultsError);
+}
+
 function renderLineupHistory(){
   const season=$('season').value;
   const games=lineupResultsData?.season===season?lineupResultsData.games:{};
   renderLineupTrials(season,games);
+  renderPersonalDashboard();
   const pending=new Map();
   for(const [key,trial] of lineupTrialEntries(season)){
     for(const id of trial.gameIds??[]){
@@ -4480,6 +4950,14 @@ $('lineupAvailableList').addEventListener('click',event=>{
   if(button)showAvailableCardComparison(button.dataset.compareAvailable);
 });
 $('lineupHistorySort').addEventListener('change',renderLineupHistory);
+$('personalDashboard').addEventListener('toggle',()=>{
+  if($('personalDashboard').open){renderPersonalDashboard();loadLineupResults();}
+});
+$('dashboardPeriod').addEventListener('change',()=>renderPersonalDashboard());
+$('dashboardForecastBasis').addEventListener('change',()=>renderPersonalDashboard());
+$('dashboardSeason').addEventListener('change',()=>{
+  if($('dashboardSeason').value!==$('season').value){$('season').value=$('dashboardSeason').value;$('season').dispatchEvent(new Event('change'));}
+});
 $('lineupFlexOptions').addEventListener('click',event=>{
   const button=event.target.closest('[data-apply-flex]');
   const option=button&&activeLineup?.flexOptions?.[button.dataset.applyFlex];
@@ -4643,20 +5121,22 @@ async function exportPositionCorrections(forceDownload=false){
   }[result];
 }
 async function exportLineupTrials(forceDownload=false){
+  await loadLineupExperimentDisk();
   const payload=lineupTrialExportPayload($('season').value,lineupResultsData);
   if(!payload.rounds.length)return;
   const name=`fantasy-stars-testforslag-${payload.season}-${payload.exportedAt.slice(0,10)}.json`;
   const file=new File([JSON.stringify(payload,null,2)],name,{type:'application/json'});
-  const fallback=$('downloadLineupTrials'),status=$('lineupTrialExportStatus');
-  fallback.hidden=true;
+  const fallbackIds=['downloadLineupTrials','dashboardDownloadTrials'];
+  for(const id of fallbackIds)$(id).hidden=true;
   const result=await deliverJsonFile(file,forceDownload);
-  fallback.hidden=result!=='failed';
-  status.textContent={
+  for(const id of fallbackIds)$(id).hidden=result!=='failed';
+  const message={
     shared:'Testförslagen har delats.',
     downloaded:'Hämtningen av testförslagen har startat.',
     aborted:'Delningen avbröts.',
     failed:'Delningen misslyckades. Du kan hämta JSON-filen i stället.',
   }[result];
+  for(const id of ['lineupTrialExportStatus','dashboardExportStatus'])$(id).textContent=message;
 }
 let backupVerificationRequest=0;
 async function verifyBackupFile(file){
@@ -4938,6 +5418,8 @@ $('export').addEventListener('click',()=>exportBackup());
 $('downloadBackupFile').addEventListener('click',()=>exportBackup(true));
 $('exportLineupTrials').addEventListener('click',()=>exportLineupTrials());
 $('downloadLineupTrials').addEventListener('click',()=>exportLineupTrials(true));
+$('dashboardExportTrials').addEventListener('click',()=>exportLineupTrials());
+$('dashboardDownloadTrials').addEventListener('click',()=>exportLineupTrials(true));
 $('exportPositionCorrections').addEventListener('click',()=>exportPositionCorrections());
 $('downloadPositionCorrections').addEventListener('click',()=>exportPositionCorrections(true));
 $('verifyBackup').addEventListener('change',event=>{
@@ -5113,6 +5595,9 @@ for(const id of trainingLevelControls){
   });
 }
 render();renderCards();renderOverrides();load();
+loadLineupExperimentDisk().then(()=>{
+  if(activeRoute?.view==='lineup'){renderSavedLineupResults(activeLineup?.key);loadLineupResults();}
+});
 if(window.location){
   syncRoute();
   enableStandaloneBackSwipe();
