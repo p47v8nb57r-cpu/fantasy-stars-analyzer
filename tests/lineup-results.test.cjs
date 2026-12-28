@@ -143,10 +143,13 @@ test('export offers download after failed share, handles cancellation and downlo
   const app=setup({trials:{[key]:trial}});
   await app.loadLineupResults();
   assert.equal(app.node('exportLineupTrials').disabled,false);
+  assert.equal(app.node('dashboardExportTrials').disabled,false);
   let shared;
   app.ctx.navigator={canShare:()=>true,share:async input=>{shared=input.files[0];throw Error('share failed');}};
   await app.exportLineupTrials();
   assert.equal(app.node('downloadLineupTrials').hidden,false);
+  assert.equal(app.node('dashboardDownloadTrials').hidden,false);
+  assert.equal(app.node('dashboardExportStatus').textContent,app.node('lineupTrialExportStatus').textContent);
   assert.match(shared.name,/fantasy-stars-testforslag-20262027-.*\.json/);
   await app.exportLineupTrials(true);
   assert.equal(app.downloads.length,1);
@@ -155,10 +158,13 @@ test('export offers download after failed share, handles cancellation and downlo
   app.ctx.navigator.share=async()=>{throw Object.assign(Error('cancelled'),{name:'AbortError'});};
   await app.exportLineupTrials();
   assert.equal(app.node('downloadLineupTrials').hidden,true);
+  assert.equal(app.node('dashboardDownloadTrials').hidden,true);
   assert.equal(app.node('lineupTrialExportStatus').textContent,'Delningen avbröts.');
+  assert.equal(app.node('dashboardExportStatus').textContent,'Delningen avbröts.');
   app.ctx.navigator.share=async()=>{};
   await app.exportLineupTrials();
   assert.equal(app.node('lineupTrialExportStatus').textContent,'Testförslagen har delats.');
+  assert.equal(app.node('dashboardExportStatus').textContent,'Testförslagen har delats.');
   const empty=setup();
   await empty.exportLineupTrials();
   assert.equal(empty.downloads.length,0);
@@ -178,6 +184,8 @@ test('a captured round exports all eligible alternatives and can replay its line
   app.node('lineupPool').value='owned';
   Object.assign(app.ctx,{
     nhlDataSeason:season,nhlUpdated:'2026-11-28T15:00:00Z',
+    Date:class extends Date {static now(){return now;}},
+    lineupResultsData:{season,updated:'2026-11-28T15:00:00Z',games:{}},lineupResultsCheckedAt:now,
     extendedLineupGames:()=>[{id:gameId,date,start}], gameProgress:()=>false,makeMatchups:()=>new Map(),
     ownedLineupDraftKey:key=>key+':owned',ownedLineupIds:()=>new Set(ranked.map(row=>String(row.player.id))),
     lineupGameReport:()=>({source:'NHL',published:'2026-11-28T15:05:00Z'}),
@@ -203,6 +211,30 @@ test('a captured round exports all eligible alternatives and can replay its line
   assert.equal(snapshot.candidates.length,7);
   assert.equal(snapshot.candidates[6].availability.source,'NHL');
   assert.equal(snapshot.candidates[0].availability,null);
+  assert.equal(round.experiment.modelVersion,'fsa5-04-v1');
+  assert.equal(round.experiment.candidates.length,7);
+  assert.equal(round.experiment.dataQuality.adaptiveFallbacks,7);
+  assert.equal(round.experiment.dataQuality.missingRisk,7);
+  assert.equal(round.experiment.models.length,5);
+  assert.equal(round.experiment.strategies.length,3);
+  assert.deepEqual(Array.from(round.experiment.models,model=>model.slots[0].id),['1','1','1','1','1']);
+  assert.equal(round.experiment.strategies.find(p=>p.id==='safe').slots,null);
+  assert.equal(round.experiment.strategies.find(p=>p.id==='offensive').slots,null);
+  assert.equal(round.experiment.strategies.find(p=>p.id==='balanced').slots[0].id,'1');
+  assert.equal(round.experimentOutcome.models.comparable,false);
+  assert.equal(round.experimentOutcome.models.results.current.actualFpts,null);
+  const completed={season,updated:'2026-11-29T12:00:00Z',games:{[gameId]:{...game,teams:{...game.teams,SJS:[0,0,0,4,0,20]}}}};
+  const after=app.lineupTrialExportPayload(season,completed).rounds[0];
+  // The chosen seventh card did not play in the complete match, so its score is a verified zero.
+  assert.equal(after.experimentOutcome.models.comparable,true);
+  assert.equal(after.experimentOutcome.models.results.current.actualFpts,80);
+  assert.equal(after.experimentOutcome.models.results.season.actualFpts,70);
+  assert.equal(after.experimentOutcome.strategies.comparable,false);
+  assert.equal(after.experimentOutcome.strategies.results.safe.actualFpts,null);
+  assert.equal(after.experimentOutcome.strategies.results.balanced.actualFpts,80);
+  assert.equal(after.experimentOutcome.strategies.results.offensive.actualFpts,null);
+  assert.deepEqual(JSON.parse(JSON.stringify(after.experiment)),JSON.parse(JSON.stringify(round.experiment)));
+
 
   const locks=new Map(snapshot.lockedSlots.map(({index,id})=>[index,{id}]));
   const replay=weight=>{
@@ -218,6 +250,21 @@ test('a captured round exports all eligible alternatives and can replay its line
   assert.deepEqual(replay(0.60),Array.from(round.proposals[0].slots,slot=>slot.id));
   assert.deepEqual(replay(0.15),['1','2','3','4','7','5']);
   assert.deepEqual(replay(0),replay(0.15));
+  const original=JSON.stringify(stored);
+  stored={};
+  app.ctx.document.hidden=true;
+  assert.equal(api.captureLineupTrial(now),false);assert.deepEqual(stored,{});
+  app.ctx.document.hidden=false;
+  assert.equal(api.captureLineupTrial(Date.parse(start)),false);assert.deepEqual(stored,{});
+  app.ctx.nhlUpdated='2026-11-28T15:30:00Z';
+  assert.equal(api.captureLineupTrial(now),false);assert.deepEqual(stored,{});
+  app.ctx.nhlUpdated='2026-11-28T15:00:00Z';
+  app.ctx.localStorage.setItem=()=>{throw Error('quota');};
+  stored={'20262027:2026-11-27':JSON.parse(original)[key]};
+  const old=JSON.stringify(stored);
+  assert.equal(api.captureLineupTrial(now),false);assert.equal(JSON.stringify(stored),old);
+  assert.match(app.node('lineupTrialCaptureStatus').textContent,/kunde inte sparas/);
+  assert.equal(app.node('dashboardCaptureStatus').textContent,app.node('lineupTrialCaptureStatus').textContent);
 });
 
 test('outcome corrections survive reload, preserve missing data and use each saved card’s training', async()=>{

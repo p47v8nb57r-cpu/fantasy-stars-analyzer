@@ -1,6 +1,10 @@
 {
-  "version": "4.9.9",
+  "version": "5.0.0",
   "releases": [
+    {
+      "version": "5.0.0",
+      "summary": "Min analys i Lagbygge visar resultat, prognosprecision och strategijämförelser. Automatisk insamling före nedsläpp sparar fem prognosmodeller och tre strategier för framtida utvärdering. Befintlig prognosmodell används fortsatt."
+    },
     {
       "version": "4.9.9",
       "summary": "Gott nytt år från FSA! Purple Celebration med lila, fyrverkerier och stjärnor. Ordinarie design återkommer automatiskt den 2 januari 2027."
