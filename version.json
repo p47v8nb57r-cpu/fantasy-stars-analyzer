@@ -1,6 +1,10 @@
 {
-  "version": "4.9.7",
+  "version": "4.9.8",
   "releases": [
+    {
+      "version": "4.9.8",
+      "summary": "Lagbygge visar tre alternativa uppställningar utifrån försiktigt, normalt och starkt FPTS-utfall. Jämför spelare och scenarioprognoser med samma lagkort och låsta val före byte av utkast."
+    },
     {
       "version": "4.9.7",
       "summary": "Försiktigt och starkt utfall anpassas individuellt efter spelarens prestationsvariation över upp till tio matcher, prognosnivå och träning. Normalprognosen och lagförslagen bevaras."
