@@ -99,3 +99,19 @@ test('Robertson is excluded on official between-game injury news, including with
   assert.equal(api.playerAvailabilityForMatch({...player,lastPlayed:'2026-12-26'},null).status.state,'out');
   assert.equal(api.playerAvailabilityForMatch({...player,team:'MTL'},null),null);
 });
+
+test('confirmed comeback clears older reports but preserves a new injury after puck drop',()=>{
+  const player={id:8479345,team:'WSH',lastPlayed:'2026-12-28',lastPlayedStart:'2026-12-29T00:00:00Z'};
+  const injury={team:'WSH',kind:'news',date:'2026-12-26',source:sourceUrl,published:'2026-12-26T17:14:20Z',state:'out'};
+  const data={recentInjuries:{[player.id]:injury}};
+  class FixedDate extends Date {static now(){return Date.parse('2026-12-29T08:00:00Z');}}
+  const api=vm.runInNewContext([
+    section('const validNhlReport=', '\n'),
+    section('function gamePlayerAvailability(', '\nfunction availabilityReportTime('),
+    '({playerAvailabilityForMatch})',
+  ].join('\n'),{lineupData:data,teamCards:[],Date:FixedDate});
+  const oldReport={source:sourceUrl,players:{[player.id]:{state:'out',reason:'injured'}},published:'2026-12-28T18:00:00Z'};
+  assert.equal(api.playerAvailabilityForMatch(player,oldReport),null);
+  injury.date='2026-12-28'; injury.updated='2026-12-29T04:30:00Z';
+  assert.equal(api.playerAvailabilityForMatch(player,oldReport).status.state,'out');
+});

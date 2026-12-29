@@ -66,3 +66,30 @@ class PlayerFormImportTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AppearanceReconciliationTest(unittest.TestCase):
+    def test_comeback_clears_old_report_but_keeps_newer_report(self):
+        players = [{"id": 8479345, "lastPlayed": "2026-11-28"},
+                   {"id": 2, "lastPlayed": "2026-12-27"},
+                   {"id": 3, "lastPlayed": "2026-12-27"}]
+        injuries = {"8479345": {"date": "2026-12-26", "published": "2026-12-26T17:14:20Z"},
+                    "2": {"date": "2026-12-28", "published": "2026-12-29T04:30:00Z"},
+                    "3": {"date": "2026-12-28", "published": "2026-12-28T20:00:00Z"}}
+        games = {"2026020622": {"date": "2026-12-28", "start": "2026-12-29T00:00:00Z",
+                                "skaters": {"8479345": [1, 0, 1, 0, 1], "2": [0]*5}}}
+        update_nhl.reconcile_appearances(players, {"recentInjuries": injuries}, games)
+        self.assertEqual(players[0]["lastPlayed"], "2026-12-28")
+        self.assertNotIn("8479345", injuries)
+        self.assertIn("2", injuries)
+        self.assertIn("3", injuries)
+        self.assertEqual(players[2]["lastPlayed"], "2026-12-27")
+
+    def test_results_only_refreshes_player_snapshot_after_archiving(self):
+        cards, games = [{"code": "WSH"}], {"2026020622": {}}
+        with patch.object(update_nhl, "get_team_cards", return_value=(cards, games)), \
+             patch.object(update_nhl, "write_round_results") as archive, \
+             patch.object(update_nhl, "refresh_player_appearances") as refresh:
+            self.assertEqual(update_nhl.refresh_team_cards("20262027", results_only=True), cards)
+            archive.assert_called_once_with("20262027", games)
+            refresh.assert_called_once_with("20262027", cards)

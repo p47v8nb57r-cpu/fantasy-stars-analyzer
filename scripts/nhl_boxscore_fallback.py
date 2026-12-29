@@ -252,6 +252,7 @@ def refresh(nhl, season, results_only=False):
     result={**previous,"updated":stamp,"players":players,"teamCards":cards,
             "teamChanges":nhl.detect_team_changes(players,previous,recent_teams,stamp),
             "lineup":nhl.get_lineup_data(season,standings,players,previous.get("lineup",{}).get("recentInjuries"))}
+    nhl.reconcile_appearances(players, result["lineup"], games)
     if games!=archive["games"]:
         write_snapshot(archive_path,{**archive,"updated":stamp,"games":games})
     write_snapshot(players_path,result)

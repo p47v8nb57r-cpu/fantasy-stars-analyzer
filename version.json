@@ -1,6 +1,10 @@
 {
-  "version": "5.0.0",
+  "version": "5.0.1",
   "releases": [
+    {
+      "version": "5.0.1",
+      "summary": "Spelstatus uppdateras efter färdigspelade matcher. Bekräftad comeback uppdaterar senaste match och form samt rensar äldre skadebesked, medan nyare besked bevaras."
+    },
     {
       "version": "5.0.0",
       "summary": "Min analys i Lagbygge visar resultat, prognosprecision och strategijämförelser. Automatisk insamling före nedsläpp sparar fem prognosmodeller och tre strategier för framtida utvärdering. Befintlig prognosmodell används fortsatt."

@@ -11,7 +11,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
-from nhl_availability import forecast_availability
+from nhl_availability import forecast_availability, evidence_time
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "data"
@@ -653,6 +653,7 @@ def get_team_cards(season):
             }
             team["results"].append(result)
             outcome = outcomes.setdefault(str(game), {"date": row["gameDate"], "teams": {}})
+            outcome.setdefault("shotsFor", {})[code] = result["shotsFor"]
             outcome["teams"][code] = [result[key] for key in ("win", "ppg", "shg", "against", "shutout", "saves")]
 
     team_cards = []
@@ -679,6 +680,7 @@ def get_result_boxscore(game_id, season, team_codes):
     ):
         raise ValueError(f"No final boxscore for game {game_id}")
     skaters = {}
+    memberships = {}
     codes = set()
     for side, groups in payload["playerByGameStats"].items():
         code = payload[side]["abbrev"]
@@ -692,9 +694,10 @@ def get_result_boxscore(game_id, season, team_codes):
             if not pid.isdigit() or pid in skaters or any(type(value) is not int or value < 0 for value in values):
                 raise ValueError(f"Incomplete skater statistics for {pid} in game {game_id}")
             skaters[pid] = values
+            memberships[pid] = code
     if codes != set(team_codes):
         raise ValueError(f"Team mismatch in game {game_id}")
-    result = {"skaters": skaters}
+    result = {"skaters": skaters, "skaterTeams": memberships, "homeTeam": payload["homeTeam"]["abbrev"]}
     start = payload.get("startTimeUTC")
     if isinstance(start, str) and start.endswith("Z"):
         try:
@@ -713,7 +716,7 @@ def write_round_results(season, games):
 
     def complete_game(game_id, entry):
         previous = old.get(game_id, {})
-        saved = {field: previous[field] for field in ("skaters", "start") if field in previous}
+        saved = {field: previous[field] for field in ("skaters", "start", "skaterTeams", "homeTeam") if field in previous}
         if saved.get("skaters") and entry["date"] < refresh_since:
             return game_id, {**entry, **saved}
         try:
@@ -744,25 +747,92 @@ def refresh_team_cards(season, results_only=False):
         from nhl_boxscore_fallback import refresh, rebuild_team_cards, read_snapshot
         print(f"::warning::NHL team reports unavailable: {error}. Using gamecenter fallback.", flush=True)
         refresh(sys.modules[__name__], season, results_only=True)
-        if results_only:
-            return None
         previous = read_snapshot(OUT / f"nhl-{season}.json", season)
         archive = read_snapshot(OUT / f"nhl-results-{season}.json", season)
-        return rebuild_team_cards(previous, archive["games"])
-    write_round_results(season, results)
+        cards = rebuild_team_cards(previous, archive["games"])
+    else:
+        write_round_results(season, results)
+    if results_only:
+        refresh_player_appearances(season, cards)
     return cards
 
 
-def fill_missing_last_played(players, games):
-    """Use final NHL box scores when a player's regular-season game log is unavailable."""
-    missing = {str(player["id"]): player for player in players if not player.get("lastPlayed")}
-    if not missing:
+def archive_appearances(games):
+    """Latest verified final appearance for each skater, irrespective of team."""
+    latest = {}
+    for game in sorted(games.values(), key=lambda row: (row["date"], row.get("start", ""))):
+        for pid in game.get("skaters", {}):
+            latest[pid] = game
+    return latest
+
+
+def reconcile_appearances(players, lineup, games):
+    latest = archive_appearances(games)
+    injuries = lineup.get("recentInjuries", {})
+    for player in players:
+        pid = str(player["id"])
+        game = latest.get(pid)
+        if not game:
+            continue
+        last = player.get("lastPlayed") or ""
+        if game["date"] >= last:
+            player["lastPlayed"] = game["date"]
+            if game.get("start"):
+                player["lastPlayedStart"] = game["start"]
+        injury = injuries.get(pid)
+        if injury and injury.get("date"):
+            played_after = player.get("lastPlayed", "") > injury["date"]
+            if game["date"] >= injury["date"] and game.get("start"):
+                start = datetime.fromisoformat(game["start"].replace("Z", "+00:00"))
+                reported = evidence_time(injury)
+                if reported.year > 1:
+                    played_after = start > reported
+            if played_after:
+                injuries.pop(pid)
+
+
+def refresh_player_appearances(season, cards):
+    """Publish a coherent player/form snapshot when final results contain newer appearances."""
+    import sys
+    from nhl_boxscore_fallback import read_snapshot, rebuild_players, write_snapshot
+
+    path = OUT / f"nhl-{season}.json"
+    if not path.exists():
         return
-    for game in sorted(games.values(), key=lambda game: game["date"], reverse=True):
-        for player_id in missing.keys() & (game.get("skaters") or {}).keys():
-            missing.pop(player_id)["lastPlayed"] = game["date"]
-        if not missing:
-            break
+    previous = read_snapshot(path, season)
+    archive_path = OUT / f"nhl-results-{season}.json"
+    archive = read_snapshot(archive_path, season)
+    games = archive["games"]
+    old = {str(player["id"]): player for player in previous["players"]}
+    latest = archive_appearances(games)
+    if not any(pid not in old or game["date"] > (old[pid].get("lastPlayed") or "")
+               or game["date"] > (old[pid].get("last10") or old[pid].get("last5") or [{}])[-1].get("date", "")
+               for pid, game in latest.items()):
+        return
+    standings = fetch_json(f"{WEB_BASE}/standings/now")["standings"]
+    teams = get_current_teams(standings)
+    players, recent_teams = rebuild_players(sys.modules[__name__], season, previous, games, teams)
+    by_id = {str(player["id"]): player for player in players}
+    if any(pid not in by_id or by_id[pid]["games"] < player["games"] or
+           (by_id[pid].get("lastPlayed") or "") < (player.get("lastPlayed") or "")
+           for pid, player in old.items()):
+        raise ValueError("Final archive is not complete enough to replace player statistics")
+    old_lineup = previous.get("lineup", {})
+    try:
+        lineup = get_lineup_data(season, standings, players, old_lineup.get("recentInjuries"))
+    except (ValueError, RuntimeError, KeyError, TypeError, OSError) as exc:
+        print(f"::warning::Availability refresh unavailable: {exc}", flush=True)
+        lineup = old_lineup
+    for pid, injury in old_lineup.get("recentInjuries", {}).items():
+        current = lineup.setdefault("recentInjuries", {}).get(pid)
+        if not current or evidence_time(injury) > evidence_time(current):
+            lineup["recentInjuries"][pid] = injury
+    reconcile_appearances(players, lineup, games)
+    stamp = datetime.now(timezone.utc).isoformat()
+    result = {**previous, "updated": stamp, "players": players, "teamCards": cards,
+              "teamChanges": detect_team_changes(players, previous, recent_teams, stamp), "lineup": lineup}
+    write_snapshot(path, result)
+    print(f"Updated player appearances from final results: {len(players)} skaters", flush=True)
 
 
 def normalize(season):
@@ -905,8 +975,8 @@ def normalize(season):
     result["teamChanges"] = detect_team_changes(players, previous, recent_game_teams, result["updated"])
 
     for field, fetch in (
-        ("lineup", lambda: get_lineup_data(season, standings, players, previous.get("lineup", {}).get("recentInjuries"))),
         ("teamCards", lambda: refresh_team_cards(season)),
+        ("lineup", lambda: get_lineup_data(season, standings, players, previous.get("lineup", {}).get("recentInjuries"))),
     ):
         try:
             result[field] = fetch()
@@ -920,7 +990,7 @@ def normalize(season):
         try:
             outcomes = json.loads(results_path.read_text(encoding="utf-8"))
             if isinstance(outcomes, dict) and outcomes.get("season") == season and isinstance(outcomes.get("games"), dict):
-                fill_missing_last_played(players, outcomes["games"])
+                reconcile_appearances(players, result.get("lineup", {}), outcomes["games"])
         except (ValueError, OSError, KeyError, TypeError) as exc:
             print(f"::warning::Last appearance fallback unavailable: {exc}", flush=True)
 
@@ -938,6 +1008,9 @@ def normalize(season):
     )
 
     temp.replace(target)
+
+    if "teamCards" in result and results_path.exists():
+        refresh_player_appearances(season, result["teamCards"])
 
     print(
         f"Wrote {target}: "
