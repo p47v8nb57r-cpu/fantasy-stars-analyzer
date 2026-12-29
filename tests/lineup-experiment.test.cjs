@@ -7,7 +7,7 @@ const section=(start,end)=>source.slice(source.indexOf(start),source.indexOf(end
 const fields=['goals','assists','shots','hits','blocks'];
 const api=new Function([
   section('const levelWeights=','\nconst trainingLevelControls='),
-  section('const gameFpts=','\n'),section('const lineupIntervalCalibration=','\nfunction lineupForecastLabel('),
+  section('const gameFpts=','\n'),section('const teamCardWeights=','\nfunction teamForm('),section('const lineupIntervalCalibration=','\nfunction lineupForecastLabel('),
   section('const finiteStats=','\n'),section('function completeOutcomeGame(','\nfunction outcomeFreshness('),
   section('const lineupExperimentVersion=','\nfunction buildLineupTrial('),
   'return {lineupExperimentHistory,lineupExperimentFormWeight,lineupExperimentCandidate,lineupExperimentScore,levelWeights};'

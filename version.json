@@ -1,6 +1,10 @@
 {
-  "version": "5.0.1",
+  "version": "5.0.2",
   "releases": [
+    {
+      "version": "5.0.2",
+      "summary": "Min analys sparar automatiskt lagkortsprognoser före nedsläpp och jämför nuvarande modell, hemma/borta och förbättrad nollsannolikhet mot faktiskt FPTS. Lagkortstester ingår i befintlig JSON-export."
+    },
     {
       "version": "5.0.1",
       "summary": "Spelstatus uppdateras efter färdigspelade matcher. Bekräftad comeback uppdaterar senaste match och form samt rensar äldre skadebesked, medan nyare besked bevaras."

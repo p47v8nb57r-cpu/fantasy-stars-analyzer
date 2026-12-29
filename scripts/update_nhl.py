@@ -654,6 +654,8 @@ def get_team_cards(season):
             team["results"].append(result)
             outcome = outcomes.setdefault(str(game), {"date": row["gameDate"], "teams": {}})
             outcome.setdefault("shotsFor", {})[code] = result["shotsFor"]
+            if row.get("homeRoad") == "H":
+                outcome["homeTeam"] = code
             outcome["teams"][code] = [result[key] for key in ("win", "ppg", "shg", "against", "shutout", "saves")]
 
     team_cards = []
@@ -718,7 +720,7 @@ def write_round_results(season, games):
         previous = old.get(game_id, {})
         saved = {field: previous[field] for field in ("skaters", "start", "skaterTeams", "homeTeam") if field in previous}
         if saved.get("skaters") and entry["date"] < refresh_since:
-            return game_id, {**entry, **saved}
+            return game_id, {**saved, **entry}
         try:
             return game_id, {**entry, **saved, **get_result_boxscore(game_id, season, entry["teams"])}
         except (KeyError, TypeError, RuntimeError, ValueError) as exc:
