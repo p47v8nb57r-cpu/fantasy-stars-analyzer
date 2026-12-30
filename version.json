@@ -1,6 +1,10 @@
 {
-  "version": "5.0.2",
+  "version": "5.0.3",
   "releases": [
+    {
+      "version": "5.0.3",
+      "summary": "Top 50 kan sorteras på totalt intjänade FPTS under säsongen för både spelare och lagkort. Välj träningsnivå och jämför spelare med samma eller olika antal matcher."
+    },
     {
       "version": "5.0.2",
       "summary": "Min analys sparar automatiskt lagkortsprognoser före nedsläpp och jämför nuvarande modell, hemma/borta och förbättrad nollsannolikhet mot faktiskt FPTS. Lagkortstester ingår i befintlig JSON-export."
