@@ -25,8 +25,23 @@ def outcome(day, pid="1"):
     return {"date": day, "teams": {"COL": [1, 0, 0, 1, 0, 20], "SJS": [0, 0, 0, 2, 0, 20]}, "skaters": {pid: [1, 0, 2, 0, 0]}}
 
 
-def snapshot(day):
-    return {"season": SEASON, "players": [{"id": 1, "lastPlayed": day, "last10": [{"date": day}]}], "teamCards": []}
+def snapshot(day, games=None):
+    from nhl_boxscore_fallback import FIELDS, TEAM_FIELDS
+    games = games or {'2026020626': outcome(day)}
+    form = [{'gameId': int(gid), 'date': game['date'], **dict(zip(FIELDS, game['skaters']['1']))}
+            for gid, game in sorted(games.items())]
+    player = {'id': 1, 'lastPlayed': day, 'games': len(form), 'last10': form, 'last5': form[-5:],
+              **{field: sum(row[field] for row in form) for field in FIELDS}}
+    cards = []
+    for code in ('COL', 'SJS'):
+        other = 'SJS' if code == 'COL' else 'COL'
+        rows = [{'game': int(gid), 'date': game['date'], **dict(zip(TEAM_FIELDS, game['teams'][code])),
+                 'goalsFor': game['teams'][other][3], 'ppAgainst': game['teams'][other][1],
+                 'shAgainst': game['teams'][other][2], 'scoreless': game['teams'][other][4]}
+                for gid, game in sorted(games.items())]
+        cards.append({'code': code, 'games': len(rows), 'last5': rows[-5:],
+                      'season': {key: sum(r[key] for r in rows)/len(rows) for key in rows[0] if key not in ('game','date')}})
+    return {'season': SEASON, 'players': [player], 'teamCards': cards}
 
 
 class RecoveryTests(unittest.TestCase):
@@ -70,15 +85,34 @@ class RecoveryTests(unittest.TestCase):
                 complete = copy.deepcopy(prior);complete["games"]["2026020626"] = outcome(DAY);calls = []
                 def primary(season, results_only):
                     self.assertTrue(results_only);calls.append("primary")
-                    if not primary_lags:ap.write_text(json.dumps(complete));pp.write_text(json.dumps(snapshot(DAY)))
+                    if not primary_lags:ap.write_text(json.dumps(complete));pp.write_text(json.dumps(snapshot(DAY, complete["games"])))
                 def fallback(nhl, season, results_only):
                     self.assertTrue(results_only);calls.append("fallback");ap.write_text(json.dumps(complete))
-                def players(season, cards):calls.append("players");pp.write_text(json.dumps(snapshot(DAY)))
+                def players(season, cards):calls.append("players");pp.write_text(json.dumps(snapshot(DAY, complete["games"])))
                 nhl = SimpleNamespace(OUT=path, WEB_BASE="fake", fetch_json=lambda url: {"games": [official("2026020626")] if url.endswith(DAY) else []},
                                       refresh_team_cards=primary, refresh_player_appearances=players)
                 with patch("nhl_boxscore_fallback.refresh", side_effect=fallback), patch("nhl_boxscore_fallback.rebuild_team_cards", return_value=[]):
                     recovery.recover(nhl, SEASON, NOW);recovery.recover(nhl, SEASON, NOW)
                 self.assertEqual(calls, ["primary", "fallback", "players"] if primary_lags else ["primary"])
+
+    def test_revision_without_new_match_triggers_recovery(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)
+            ap = path / f"nhl-results-{SEASON}.json"
+            pp = path / f"nhl-{SEASON}.json"
+            games = {'2026020626': outcome(DAY)}
+            pp.write_text(json.dumps(snapshot(DAY, games)))
+            games['2026020626']['skaters']['1'][2] += 1
+            games['2026020626']['teams']['COL'][5] += 1
+            ap.write_text(json.dumps({'season': SEASON, 'games': games}))
+            def fix(season, cards):
+                pp.write_text(json.dumps(snapshot(DAY, games)))
+            nhl = SimpleNamespace(OUT=path, WEB_BASE='fake', fetch_json=lambda url: {'games': [official('2026020626')] if url.endswith(DAY) else []},
+                                  refresh_player_appearances=fix)
+            with patch('nhl_boxscore_fallback.rebuild_team_cards', return_value=[]):
+                result = recovery.recover(nhl, SEASON, NOW)
+                self.assertEqual(result['revisions'], ['player:1', 'team:COL'])
+                self.assertEqual(recovery.recover(nhl, SEASON, NOW)['revisions'], [])
 
     def test_unresolved_final_fails_before_publication(self):
         with tempfile.TemporaryDirectory() as tmp:

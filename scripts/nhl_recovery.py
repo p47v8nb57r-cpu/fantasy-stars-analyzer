@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone
 from math import isfinite
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from nhl_boxscore_fallback import snapshot_mismatches
 
 NHL_DAY = ZoneInfo("America/New_York")
 LOOKBACK_DAYS = 7
@@ -90,7 +91,8 @@ def check(archive, players, season, fetch_score, now):
     for day in dates:
         finals.update(official_finals(fetch_score(day), day, season))
     return {"dates": dates, "finals": finals, "missing": missing_finals(archive, finals),
-            "stalePlayers": stale_player_ids(players, archive)}
+            "stalePlayers": stale_player_ids(players, archive),
+            "revisions": snapshot_mismatches(players, {gid: game for gid, game in archive["games"].items() if complete_result(game)})}
 
 
 def recover(nhl, season, now, check_only=False):
@@ -103,14 +105,18 @@ def recover(nhl, season, now, check_only=False):
     archive, players = read()
     before = check(archive, players, season, lambda day: nhl.fetch_json(f"{nhl.WEB_BASE}/score/{day}"), now)
     print(f"NHL recovery: checked {len(before['dates'])} NHL dates, {len(before['finals'])} confirmed finals, "
-          f"{len(before['missing'])} missing results, {len(before['stalePlayers'])} stale player appearances", flush=True)
+          f"{len(before['missing'])} missing results, {len(before['stalePlayers'])} stale player appearances, "
+          f"{len(before['revisions'])} inconsistent scoring records", flush=True)
     if before["missing"]:
         print("Missing confirmed finals: " + ", ".join(before["missing"]), flush=True)
-    if check_only or not (before["missing"] or before["stalePlayers"]):
+    if check_only or not (before["missing"] or before["stalePlayers"] or before["revisions"]):
         return before
 
     # The normal result-only entry point owns the scoring, roster and injury logic.
-    nhl.refresh_team_cards(season, results_only=True)
+    if before["missing"] or before["stalePlayers"]:
+        nhl.refresh_team_cards(season, results_only=True)
+    else:
+        nhl.refresh_player_appearances(season, rebuild_team_cards(players, archive["games"]))
     current, players = read()
     remaining = missing_finals(current, before["finals"])
     if remaining:
@@ -124,8 +130,9 @@ def recover(nhl, season, now, check_only=False):
     unresolved = missing_finals(current, before["finals"])
     stale = stale_player_ids(players, current)
     old_valid = {gid for gid, game in archive["games"].items() if complete_result(game)}
-    if unresolved or stale or any(not complete_result(current["games"].get(gid)) for gid in old_valid):
-        raise ValueError(f"Recovery verification failed: {len(unresolved)} missing finals, {len(stale)} stale player appearances")
+    revisions = snapshot_mismatches(players, current["games"])
+    if unresolved or stale or revisions or any(not complete_result(current["games"].get(gid)) for gid in old_valid):
+        raise ValueError(f"Recovery verification failed: {len(unresolved)} missing finals, {len(stale)} stale player appearances, {len(revisions)} inconsistent scoring records")
     print(f"NHL recovery verified: {len(current['games'])} archived games; all confirmed finals and player appearances present", flush=True)
     return before
 

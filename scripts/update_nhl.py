@@ -794,9 +794,9 @@ def reconcile_appearances(players, lineup, games):
 
 
 def refresh_player_appearances(season, cards):
-    """Publish a coherent player/form snapshot when final results contain newer appearances."""
+    """Reconcile player and team scoring with the complete final-results archive."""
     import sys
-    from nhl_boxscore_fallback import read_snapshot, rebuild_players, write_snapshot
+    from nhl_boxscore_fallback import read_snapshot, rebuild_players, write_snapshot, snapshot_mismatches, rebuild_team_cards
 
     path = OUT / f"nhl-{season}.json"
     if not path.exists():
@@ -807,12 +807,15 @@ def refresh_player_appearances(season, cards):
     games = archive["games"]
     old = {str(player["id"]): player for player in previous["players"]}
     latest = archive_appearances(games)
-    if not any(pid not in old or game["date"] > (old[pid].get("lastPlayed") or "")
-               or game["date"] > (old[pid].get("last10") or old[pid].get("last5") or [{}])[-1].get("date", "")
-               for pid, game in latest.items()):
+    differences = snapshot_mismatches(previous, games)
+    if not differences:
         return
-    standings = fetch_json(f"{WEB_BASE}/standings/now")["standings"]
-    teams = get_current_teams(standings)
+    print(f"Reconciling revised NHL statistics: {len(differences)} player/team records", flush=True)
+    new_appearances = any(pid not in old or game["date"] > (old[pid].get("lastPlayed") or "")
+                          for pid, game in latest.items())
+    standings = fetch_json(f"{WEB_BASE}/standings/now")["standings"] if new_appearances else None
+    teams = get_current_teams(standings) if new_appearances else {pid: p.get("team", "") for pid, p in old.items()}
+    cards = rebuild_team_cards(previous, games)
     players, recent_teams = rebuild_players(sys.modules[__name__], season, previous, games, teams)
     by_id = {str(player["id"]): player for player in players}
     if any(pid not in by_id or by_id[pid]["games"] < player["games"] or
@@ -821,7 +824,7 @@ def refresh_player_appearances(season, cards):
         raise ValueError("Final archive is not complete enough to replace player statistics")
     old_lineup = previous.get("lineup", {})
     try:
-        lineup = get_lineup_data(season, standings, players, old_lineup.get("recentInjuries"))
+        lineup = get_lineup_data(season, standings, players, old_lineup.get("recentInjuries")) if new_appearances else old_lineup
     except (ValueError, RuntimeError, KeyError, TypeError, OSError) as exc:
         print(f"::warning::Availability refresh unavailable: {exc}", flush=True)
         lineup = old_lineup
@@ -833,6 +836,9 @@ def refresh_player_appearances(season, cards):
     stamp = datetime.now(timezone.utc).isoformat()
     result = {**previous, "updated": stamp, "players": players, "teamCards": cards,
               "teamChanges": detect_team_changes(players, previous, recent_teams, stamp), "lineup": lineup}
+    unresolved = snapshot_mismatches(result, games)
+    if unresolved:
+        raise ValueError(f"NHL snapshot remains inconsistent: {unresolved[:10]}")
     write_snapshot(path, result)
     print(f"Updated player appearances from final results: {len(players)} skaters", flush=True)
 

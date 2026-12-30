@@ -18,7 +18,7 @@ def git(cwd, *args):
 
 
 def snapshot(hour):
-    return json.dumps({"updated": f"2026-12-11T{hour:02}:00:00+00:00"})
+    return json.dumps({"updated": f"2026-12-11T{hour:02}:00:00+00:00", "players": [], "teamCards": [], "games": {}})
 
 
 class PublishTest(unittest.TestCase):
@@ -79,6 +79,26 @@ class PublishTest(unittest.TestCase):
             self.assertEqual(git(remote, "show", f"main:{results}"), snapshot(11))
             self.assertEqual(git(remote, "show", "main:unrelated.txt"), "keep this")
             self.assertEqual((local / results).read_text(), snapshot(9))
+
+    def test_inconsistent_pair_is_rejected_before_push(self):
+        players = 'data/nhl-20262027.json'
+        results = 'data/nhl-results-20262027.json'
+        old = {players: 'old-player', results: 'old-results'}
+        revised = {'updated': '2026-12-11T11:00:00+00:00', 'games': {'1': {
+            'date': '2026-12-10', 'skaters': {'1': [1, 0, 0, 0, 0]},
+            'teams': {'COL': [1, 0, 0, 0, 1, 25], 'SJS': [0, 0, 0, 1, 0, 20]}}}}
+        bodies = {'old-player': snapshot(8).encode(), 'old-results': snapshot(8).encode(),
+                  'new-results': json.dumps(revised).encode()}
+        def fake_git(*args, **kwargs):
+            from types import SimpleNamespace
+            if args[0] == 'hash-object': return SimpleNamespace(stdout=b'new-results')
+            if args[0] == 'fetch': return None
+            if args[0] == 'rev-parse': return SimpleNamespace(stdout=b'base')
+            if args[0] == 'cat-file': return SimpleNamespace(stdout=bodies[args[-1]])
+            self.fail(f'Unexpected git operation: {args[0]}')
+        with patch.object(publish_nhl, 'git', side_effect=fake_git), patch.object(publish_nhl, 'tree_files', return_value=old):
+            with self.assertRaisesRegex(ValueError, 'Refusing inconsistent NHL publication'):
+                publish_nhl.publish({results: bodies['new-results']})
 
 
 if __name__ == "__main__":

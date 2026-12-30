@@ -9,6 +9,8 @@ import tempfile
 from datetime import datetime
 import time
 
+from nhl_boxscore_fallback import snapshot_mismatches
+
 VERIFIED = {"data/nhl-20262027.json", "data/nhl-results-20262027.json"}
 DATA_FILES = VERIFIED | {"data/nhl-20252026.json"}
 PORTRAIT_MANIFEST = "assets/players/portraits.json"
@@ -78,6 +80,12 @@ def publish(candidates):
                     for path in sorted(VERIFIED & winners.keys())}
         if not selected:
             return expected
+        if selected.keys() & VERIFIED and VERIFIED <= winners.keys():
+            players, results = (json.loads(git("cat-file", "blob", winners[path]).stdout)
+                                for path in ("data/nhl-20262027.json", "data/nhl-results-20262027.json"))
+            differences = snapshot_mismatches(players, results["games"])
+            if differences:
+                raise ValueError(f"Refusing inconsistent NHL publication: {differences[:10]}")
 
         with tempfile.TemporaryDirectory() as directory:
             env = dict(os.environ, GIT_INDEX_FILE=str(Path(directory) / "index"))

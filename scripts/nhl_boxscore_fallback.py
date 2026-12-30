@@ -5,6 +5,7 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
+from math import isclose
 
 FIELDS = ("goals", "assists", "shots", "hits", "blocks")
 TEAM_FIELDS = ("win", "ppg", "shg", "against", "shutout", "saves")
@@ -227,9 +228,62 @@ def rebuild_team_cards(previous, games):
             raise ValueError(f"Incomplete recent team form for {code}")
         season={field:sum(row[field] for row in results)/len(results)
                 for field in results[0] if field not in ("date","game","shotsFor")}
-        season["shotsFor"]=shot_total/len(results)
+        season["shotsFor"]=(sum(row["shotsFor"] for row in results) if all(row["shotsFor"] is not None for row in results) else shot_total)/len(results)
         cards.append({"code":code,"name":prior["name"],"games":len(results),"season":season,"last5":results[-5:]})
     return cards
+
+
+def snapshot_mismatches(snapshot, games):
+    """Detect scoring revisions even when no new appearance has been recorded."""
+    appearances = defaultdict(list)
+    team_rows = defaultdict(list)
+    for gid, game in sorted(games.items(), key=lambda pair: (pair[1]['date'], pair[0])):
+        for pid, row in game['skaters'].items():
+            appearances[pid].append((gid, game['date'], row))
+        for code, row in game['teams'].items():
+            other = next(values for team, values in game['teams'].items() if team != code)
+            metrics = {**dict(zip(TEAM_FIELDS, row)), 'goalsFor': other[3], 'ppAgainst': other[1],
+                       'shAgainst': other[2], 'scoreless': other[4], 'shotsFor': game.get('shotsFor', {}).get(code)}
+            team_rows[code].append((gid, game['date'], metrics))
+    players = {str(p['id']): p for p in snapshot['players']}
+    cards = {c['code']: c for c in snapshot['teamCards']}
+    mismatches = set()
+    for pid in players.keys() | appearances.keys():
+        p, rows = players.get(pid), appearances.get(pid, [])
+        if not p or not rows or p.get('games') != len(rows) or p.get('lastPlayed') != rows[-1][1]:
+            mismatches.add('player:' + pid)
+            continue
+        if any(p.get(field) != sum(r[2][i] for r in rows) for i, field in enumerate(FIELDS)):
+            mismatches.add('player:' + pid)
+        for window in (5, 10):
+            form = p.get(f'last{window}', [])
+            expected = rows[-window:]
+            if len(form) != len(expected) or any(str(g.get('gameId')) != gid or g.get('date') != day or
+                    any(g.get(k) != values[i] for i, k in enumerate(FIELDS))
+                    for g, (gid, day, values) in zip(form, expected)):
+                mismatches.add('player:' + pid)
+        history = {gid: values for gid, _, values in rows}
+        for section in ('before', 'after'):
+            for g in (p.get('teamForm') or {}).get(section, []):
+                values = history.get(str(g.get('gameId')))
+                if values is None or any(g.get(k) != values[i] for i, k in enumerate(FIELDS)):
+                    mismatches.add('player:' + pid)
+    for code in cards.keys() | team_rows.keys():
+        card, rows = cards.get(code), team_rows.get(code, [])
+        if not card or not rows or card.get('games') != len(rows):
+            mismatches.add('team:' + code)
+            continue
+        for key in rows[0][2]:
+            values = [r[2][key] for r in rows]
+            if all(v is not None for v in values) and not isclose(card['season'].get(key, float('inf')), sum(values)/len(values), abs_tol=1e-8):
+                mismatches.add('team:' + code)
+        form = card.get('last5', [])
+        expected = rows[-5:]
+        if len(form) != len(expected) or any(str(g.get('game')) != gid or g.get('date') != day or
+                any(v is not None and g.get(k) != v for k, v in metrics.items())
+                for g, (gid, day, metrics) in zip(form, expected)):
+            mismatches.add('team:' + code)
+    return sorted(mismatches)
 
 
 def refresh(nhl, season, results_only=False):
