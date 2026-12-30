@@ -1,6 +1,10 @@
 {
-  "version": "5.0.3",
+  "version": "5.0.4",
   "releases": [
+    {
+      "version": "5.0.4",
+      "summary": "Jämför lagkort i Top 50 med prognosens FPTS-bidrag från vinster, powerplaymål, mål i numerärt underläge, insläppta mål, nollor och räddningar. Alla delvärden och totalen visas i en mobilanpassad jämförelse."
+    },
     {
       "version": "5.0.3",
       "summary": "Top 50 kan sorteras på totalt intjänade FPTS under säsongen för både spelare och lagkort. Välj träningsnivå och jämför spelare med samma eller olika antal matcher."
