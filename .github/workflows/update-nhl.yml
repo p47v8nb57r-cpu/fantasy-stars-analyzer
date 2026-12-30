@@ -3,11 +3,17 @@ name: Uppdatera NHL-statistik
 
 on:
   workflow_dispatch:
+    inputs:
+      recovery:
+        description: Kontrollera och återställ saknade färdiga matcher
+        type: boolean
+        default: false
   push:
     branches:
       - main
     paths:
       - scripts/update_nhl.py
+      - scripts/nhl_recovery.py
       - scripts/nhl_boxscore_fallback.py
       - scripts/nhl_availability.py
       - scripts/update_portraits.py
@@ -16,6 +22,7 @@ on:
   schedule:
     - cron: '15 7,19 * * *'
     - cron: '35 0-12/2,16-22/2 * * *'
+    - cron: '47 5,7,9,11,13,17,21 * * *'
 
 permissions:
   contents: write
@@ -42,15 +49,18 @@ jobs:
       - name: Hamta NHL-statistik
         env:
           RESULTS_ONLY: ${{ github.event.schedule == '35 0-12/2,16-22/2 * * *' }}
+          RECOVERY: ${{ github.event.schedule == '47 5,7,9,11,13,17,21 * * *' || (github.event_name == 'workflow_dispatch' && inputs.recovery == true) }}
         run: |
-          if [ "$RESULTS_ONLY" = true ]; then
+          if [ "$RECOVERY" = true ]; then
+            python scripts/nhl_recovery.py
+          elif [ "$RESULTS_ONLY" = true ]; then
             python scripts/update_nhl.py --results-only
           else
             python scripts/update_nhl.py
           fi
 
       - name: Uppdatera spelarporträtt
-        if: github.event.schedule != '35 0-12/2,16-22/2 * * *'
+        if: ${{ github.event.schedule != '35 0-12/2,16-22/2 * * *' && github.event.schedule != '47 5,7,9,11,13,17,21 * * *' && (github.event_name != 'workflow_dispatch' || inputs.recovery != true) }}
         continue-on-error: true
         run: python scripts/update_portraits.py
 
