@@ -1,6 +1,10 @@
 {
-  "version": "5.0.4",
+  "version": "5.0.5",
   "releases": [
+    {
+      "version": "5.0.5",
+      "summary": "Lagbygge förklarar valet av lagkort mot bästa tillgängliga alternativ i samma omgång. Se FPTS-skillnaden totalt och per statistikkategori, även för manuella och låsta val."
+    },
     {
       "version": "5.0.4",
       "summary": "Jämför lagkort i Top 50 med prognosens FPTS-bidrag från vinster, powerplaymål, mål i numerärt underläge, insläppta mål, nollor och räddningar. Alla delvärden och totalen visas i en mobilanpassad jämförelse."
