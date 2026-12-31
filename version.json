@@ -1,6 +1,10 @@
 {
-  "version": "5.0.5",
+  "version": "5.0.6",
   "releases": [
+    {
+      "version": "5.0.6",
+      "summary": "Lagbygge visar hur mycket prognosen avviker från säsongssnittet och förklarar varje FPTS-bidrag, formvikt, motstånd och fysisk bonus med spelarens valda träningsnivåer."
+    },
     {
       "version": "5.0.5",
       "summary": "Lagbygge förklarar valet av lagkort mot bästa tillgängliga alternativ i samma omgång. Se FPTS-skillnaden totalt och per statistikkategori, även för manuella och låsta val."
