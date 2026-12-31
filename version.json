@@ -1,6 +1,10 @@
 {
-  "version": "5.0.6",
+  "version": "5.0.7",
   "releases": [
+    {
+      "version": "5.0.7",
+      "summary": "Lagbygge visar en helhetsanalys av utespelarnas prognos för mål, assist, skott, tacklingar och täckta skott. Se varje kategoris FPTS-bidrag, andel och skillnad mot samma uppställnings säsongsnivå."
+    },
     {
       "version": "5.0.6",
       "summary": "Lagbygge visar hur mycket prognosen avviker från säsongssnittet och förklarar varje FPTS-bidrag, formvikt, motstånd och fysisk bonus med spelarens valda träningsnivåer."
