@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-title" content="FSA"><title>Fantasy Stars Analyzer 5.0.7</title>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-title" content="FSA"><title>Fantasy Stars Analyzer 5.0.8</title>
 <style>
 :root{font-family:system-ui,-apple-system,sans-serif;color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0c1020;color:#eef0ff}header{padding:24px 17px;background:linear-gradient(120deg,#182345,#43206b)}h1{margin:0;font-size:1.7rem}.wrap{max-width:900px;margin:auto;padding:14px 14px 110px}.panel{background:#171e34;border:1px solid #354060;border-radius:17px;padding:16px;margin-bottom:15px}h2{font-size:1.16rem;margin:0 0 12px}h3{font-size:1rem;margin:15px 0 8px}button,input,select{font:inherit}button{border:0;border-radius:10px;background:#354066;color:#fff;padding:10px 13px;cursor:pointer}button.primary,.active{background:#9d2dd0}button.danger{background:#713046}button:disabled{opacity:.55}input,select{width:100%;min-width:0;background:#10172a;border:1px solid #475475;color:white;border-radius:9px;padding:11px}input:read-only{background:#202944;color:#c6d9ef}label{display:block;color:#c6c9df;font-size:.9rem;margin:8px 0 5px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.full{grid-column:1/-1}.tabs,.actions{display:flex;gap:7px;flex-wrap:wrap}.tabs{margin:12px 0}.note,.muted{color:#b9bfd8;font-size:.87rem;line-height:1.5}.status{margin:12px 0;color:#b8f0d1}.error{color:#ffb1b1}.player{border-top:1px solid #36405d;padding:13px 0;display:flex;justify-content:space-between;gap:12px}.player:first-child{border-top:0}.player strong{font-size:1rem}.score{font-size:1.4rem;font-weight:750;color:#a6f5c6;text-align:right;white-space:nowrap}.score small{display:block;font-size:.7rem;font-weight:400;color:#b9bfd8}.actions{justify-content:flex-end;margin-top:7px}.actions button{padding:7px 9px;font-size:.8rem}.check{display:flex;align-items:center;gap:8px}.check input{width:auto}.check label{margin:0}.pill{display:inline-block;background:#293553;border-radius:6px;padding:2px 6px;font-size:.75rem;margin-left:5px}.hide{display:none}.foot{padding:8px 0 20px}.rank{min-width:31px;font-size:1.05rem;font-weight:800;color:#e7c2ff}.top-player{align-items:center}.top-player .details{flex:1;min-width:0}.top-player .score{min-width:75px}.top-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.app-view{display:none}.app-view.current{display:block}.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:20;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;background:#12192d;border-top:1px solid #455171;padding:8px max(5px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left));box-shadow:0 -6px 22px #0005}.bottom-nav button{min-width:0;padding:9px 1px 7px;background:transparent;color:#b9bfd8;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:10px;font-size:.63rem;line-height:1.15}.bottom-nav button .nav-icon{font-size:1.3rem;line-height:1.2}.bottom-nav button.selected{background:#51246f;color:white}.form-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:15px 0}.metric{background:#222c49;border-radius:12px;padding:12px 7px;text-align:center}.metric strong{display:block;font-size:1.35rem;color:#a6f5c6}.metric small{display:block;font-size:.72rem;color:#c1c6df;margin-top:5px}.chart-wrap{background:#10172a;border:1px solid #354060;border-radius:13px;padding:12px 8px;margin:14px 0}.chart-wrap svg{width:100%;height:auto;display:block}.game-row{display:grid;grid-template-columns:75px 1fr 65px;gap:8px;align-items:center;border-top:1px solid #36405d;padding:12px 0}.game-row strong{color:#a6f5c6;text-align:right}.form-up{color:#a6f5c6}.form-down{color:#ffb1b1}.form-neutral{color:#c1c6df}.form-player{background:#222c49;border-radius:12px;padding:14px;margin-top:12px}.card-item{background:#202944;border:1px solid #3c4868;border-radius:13px;padding:13px;margin:10px 0}.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.card-head strong{font-size:1.05rem}.card-meta{margin-top:5px;color:#bdc7df;font-size:.84rem}.card-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}.card-stat{background:#111a30;border-radius:9px;padding:9px}.card-stat strong{display:block;color:#a6f5c6;font-size:1.1rem}.card-stat small{font-size:.72rem;color:#b9bfd8}.card-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.card-actions button{font-size:.8rem;padding:8px 10px}.card-count{font-size:1.7rem;font-weight:800;color:#a6f5c6}.section-line{border-top:1px solid #36405d;margin:19px 0}.team-pill{display:inline-block;background:#253e57;color:#b7e2ff;border:1px solid #42617c;border-radius:6px;padding:2px 7px;font-size:.76rem;font-weight:700}.team-note{font-size:.76rem;color:#a6f5c6;margin-top:4px}.position-note{color:#e7c2ff;font-size:.76rem;margin-top:4px}.position-editor{background:#222c49;border:1px solid #465378;border-radius:12px;padding:13px;margin:12px 0}.position-editor .actions{justify-content:flex-start}.position-editor button{font-size:.83rem}.inline-position{margin-top:5px}.inline-position button{padding:4px 7px;font-size:.74rem;background:#47315f}@media(max-width:480px){.grid{grid-template-columns:1fr}.score{font-size:1.2rem}.top-player{gap:8px}.rank{min-width:25px}.form-summary{gap:5px}.metric{padding:10px 4px}.metric strong{font-size:1.12rem}}@media(min-width:900px){.bottom-nav{max-width:900px;left:50%;transform:translateX(-50%);border-left:1px solid #455171;border-right:1px solid #455171;border-radius:14px 14px 0 0}}
 .player-availability{display:block;margin-top:4px;font-size:.82rem;font-weight:700;overflow-wrap:anywhere;color:#ffdc91}
@@ -60,6 +60,15 @@
 .lineup-date-control{min-width:0;overflow:hidden}
 #lineupDate{text-overflow:ellipsis}
 #lineupResults .player>div:first-child{min-width:0}
+.lineup-risk{margin-top:8px;min-width:0;overflow-wrap:anywhere}
+.lineup-risk-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;text-align:center;margin:8px 0}
+.lineup-risk-values span{background:#10172b;border-radius:8px;padding:5px 2px;min-width:0}
+.lineup-risk-values small{display:block;color:#c1c6df;font-size:.72rem}
+.lineup-risk-values strong{display:block;font-variant-numeric:tabular-nums;font-size:.94rem}
+.lineup-risk-values span:first-child strong{color:#ffb4a9}
+.lineup-risk-values span:last-child strong{color:#a6f5c6}
+.lineup-risk-track{position:relative;height:6px;border-radius:5px;background:linear-gradient(90deg,#ffb4a9,#a6f5c6);margin:7px 4px}
+.lineup-risk-track i{position:absolute;top:-3px;width:3px;height:12px;background:#fff;border-radius:2px;transform:translateX(-50%)}
 .lineup-prognosis-explanation{margin-top:8px;min-width:0;overflow-wrap:anywhere}
 .lineup-prognosis-explanation summary{font-weight:600}
 .lineup-prognosis-explanation dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;margin:10px 0}
@@ -589,6 +598,10 @@
 </dialog>
 <script id="appReleases" type="application/json">
 [
+  {
+    "version": "5.0.8",
+    "summary": "Lagbygge visar risk och potential med tydliga försiktiga, normala och starka scenarier, nedsida, uppsida och intervallbredd jämfört med andra tillgängliga spelare på samma position."
+  },
   {
     "version": "5.0.7",
     "summary": "Lagbygge visar en helhetsanalys av utespelarnas prognos för mål, assist, skott, tacklingar och täckta skott. Se varje kategoris FPTS-bidrag, andel och skillnad mot samma uppställnings säsongsnivå."
@@ -2054,6 +2067,38 @@ function lineupForecastLabel(pick){
   return range?`Försiktig ${fmt(range.low)} · Normal ${fmt(pick.score)} · Stark ${fmt(range.high)} FPTS · Individuellt intervall vid spel · ${range.games} riskmatcher`:
     'Prognosintervall kräver minst 3 kompletta matcher efter eventuell comeback.';
 }
+function lineupRiskProfile(row){
+  const range=row?.forecastRange,normal=row?.score;
+  if(!range||![range.low,normal,range.high].every(Number.isFinite)||range.low>normal||normal>range.high||range.low<0)return null;
+  return {low:range.low,normal,high:range.high,downside:normal-range.low,upside:range.high-normal,width:range.high-range.low,games:range.games};
+}
+function lineupRiskBenchmark(row,ranked){
+  const profile=lineupRiskProfile(row);
+  if(!profile||!row?.pos)return null;
+  const widths=ranked.filter(other=>other.pos===row.pos&&String(other.player.id)!==String(row.player.id))
+    .map(lineupRiskProfile).filter(Boolean).map(r=>r.width).sort((a,b)=>a-b);
+  if(widths.length<2)return null;
+  const mid=Math.floor(widths.length/2),median=widths.length%2?widths[mid]:(widths[mid-1]+widths[mid])/2;
+  const difference=Math.round(profile.width*10)-Math.round(median*10);
+  return {count:widths.length,median,relative:difference<0?'Smalare':difference>0?'Bredare':'Likvärdigt'};
+}
+function lineupRiskSummary(row){
+  const profile=lineupRiskProfile(row);
+  return profile?`Nedsida ${profile.downside>0?'−':''}${fmt(profile.downside)} · Uppsida ${profile.upside>0?'+':''}${fmt(profile.upside)} · Bredd ${fmt(profile.width)} FPTS`:'Saknar riskunderlag';
+}
+function renderLineupRisk(row,ranked){
+  const p=lineupRiskProfile(row);
+  if(!p)return `<p class="note">${row?.forecastRange?'Saknar tillförlitligt riskunderlag.':esc(lineupForecastLabel(row))}</p>`;
+  const benchmark=lineupRiskBenchmark(row,ranked);
+  const normalPosition=p.width>0?100*p.downside/p.width:50;
+  return `<div class="note lineup-risk"><div class="lineup-risk-values">${[['Försiktig',p.low],['Normal',p.normal],['Stark',p.high]].map(([label,value])=>`<span><small>${label}</small><strong>${esc(fmt(value))}</strong></span>`).join('')}</div>
+    <div class="lineup-risk-track" aria-hidden="true"><i style="left:${normalPosition}%"></i></div>
+    <details><summary>Risk och potential · ${esc(fmt(p.width))} FPTS bredd</summary>
+    <p class="note">${esc(lineupRiskSummary(row))}</p>
+    ${benchmark?`<p class="note"><strong>${esc(benchmark.relative)} intervall</strong> ${benchmark.relative==='Likvärdigt'?'med':'än'} medianen ${esc(fmt(benchmark.median))} FPTS för ${benchmark.count} andra tillgängliga ${esc(row.pos)} i aktivt urval. Smalare intervall innebär mindre prognostiserad variation i FPTS.</p>`:'<p class="note">För få jämförbara spelare på positionen för en relativ bedömning.</p>'}
+    <p class="muted">${esc(p.games)} av 10 spelade riskmatcher · historiskt kalibrerade scenarier vid spel. Spelstatus bedöms separat.</p>
+  </details></div>`;
+}
 const skaterForecastModel={modelId:'lineup-skater',modelVersion:'4.7.0'};
 function lineupScore(player,opponent,weights,data){
   const {season,form,sample,weight:formWeight,blended:base,comeback,value:formValue}=playerForm(player,weights);
@@ -2758,6 +2803,7 @@ function lineupComparisonTable(rows){
     ['Formunderlag för prognosen (5 matcher)',row=>row.forecast?esc(formIndicatorLabel(row.forecast.season,row.forecast.form,
       row.forecast.formGames,row.forecast.comeback))+(row.forecast.formGames?` · ${Math.round(row.forecast.formWeight*100)} % formvikt`:''):'Formunderlag saknas'],
     ['Prognosintervall',row=>Number.isFinite(row.score)?lineupForecastLabel(row):'–'],
+    ['Risk och potential',row=>lineupRiskSummary(row)],
     ...lineupForecastComponents({}).map(([label],index)=>[label,row=>{
       if(!row.explanation)return '–';
       const [,value,note]=lineupForecastComponents(row.explanation)[index];
@@ -3076,7 +3122,7 @@ function renderLineup(requestedDate,readOnly=false,preserveSelection=readOnly){
       <div class="muted">Motstånd på mål, assist och skott ${adjustment>0?'+':''}${adjustment} %</div>
       ${lineupForecastExplanation(pick,level)}
       ${choice}
-      <div class="muted">${lineupForecastLabel(pick)}</div>
+      ${renderLineupRisk(pick,ranked)}
       ${comeback?`<div class="muted">Viktad form efter comeback: ${fmt(pick.formValue)} FPTS/match · ${Math.round(pick.formWeight*100)} % formvikt</div>`:''}
       ${changed?`<div class="muted">Ändrad prognos sedan sparning: ${fmt(old.score)} → ${fmt(score)} FPTS</div>`:''}
       <div class="muted">Position: ${esc(pos)} · ${esc(source)}</div>
