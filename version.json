@@ -1,6 +1,10 @@
 {
-  "version": "5.0.9",
+  "version": "5.1.0",
   "releases": [
+    {
+      "version": "5.1.0",
+      "summary": "Lagbygge skiljer tydligt mellan strategins förhandsvisning och den aktuella uppställningen. Se vilka av Säker, Balanserad och Offensiv som faktiskt matchar laget, även efter manuella val."
+    },
     {
       "version": "5.0.9",
       "summary": "Form visar formraketer och svag form med en trendbedömning som tar hänsyn till antal spelade matcher, prestationsvariation, sammanhängande prestationer och individuell träning."
