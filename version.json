@@ -1,6 +1,10 @@
 {
-  "version": "5.0.8",
+  "version": "5.0.9",
   "releases": [
+    {
+      "version": "5.0.9",
+      "summary": "Form visar formraketer och svag form med en trendbedömning som tar hänsyn till antal spelade matcher, prestationsvariation, sammanhängande prestationer och individuell träning."
+    },
     {
       "version": "5.0.8",
       "summary": "Lagbygge visar risk och potential med tydliga försiktiga, normala och starka scenarier, nedsida, uppsida och intervallbredd jämfört med andra tillgängliga spelare på samma position."
